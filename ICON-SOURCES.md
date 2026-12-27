@@ -6,6 +6,9 @@
 
 | 产品官网 | 本地 PNG | 资源依据 |
 |---|---|---|
+| [MiniMax Code](https://code.minimax.io/about) | `minimax.png` | 3.1.29 · MiniMax Code.app · com.minimax.agent.cn |
+| [百度 Comate](https://comate.baidu.com/zh/download/ai-ide) | `comate.png` | 3.13.0 · Comate.app · com.baidu.comate.x |
+| [JetBrains Junie](https://github.com/JetBrains/junie/releases/tag/4327.12) | `junie.png` | 4327.12 · junie.app · com.intellij.ml.llm.matterhorn.ej.app.cli.standalone |
 | [千问](https://www.qianwen.com/download) | `qianwen.png` | 2.3.1 · Qianwen.app · com.alibaba.tongyi |
 | [腾讯 ima](https://ima.qq.com/download) | `ima.png` | 2.3.0 · ima.copilot.app · com.tencent.imamac |
 | [Manus](https://manus.im/desktop) | `manus.png` | 2.1.15 · Manus Studio.app · im.manus.desktop |
