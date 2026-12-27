@@ -1,13 +1,16 @@
 // A fixed Sunday sample. Quota windows are independent of the local token totals.
+// https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits
+// https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan
 const demoClients = [
   {id:"codex", name:"ChatGPT / Codex", source:"Codex", accounts:[
-    {label:"Pro · A7F2", recorded:"14:30", limits:[[76,"12/27 17:00"],[54,"12/30 09:00"]], days:[136,68,192,147,224,98,168]},
-    {label:"Plus · 3C8B", recorded:"13:12", limits:[[35,"12/27 16:20"],[82,"01/01 12:00"]], days:[38,115,46,84,53,92,60]},
-    {label:"Business · F681", recorded:"10:46", limits:[[94,"12/27 15:30"],[23,"12/28 08:00"]], days:[90,142,109,195,256,119,24]}
+    {label:"Pro · A7F2", recorded:"14:30", limits:[["week",76,"12/30 09:00"]], days:[136,68,192,147,224,98,168]},
+    {label:"Plus · 3C8B", recorded:"13:12", limits:[["5h",35,"12/27 16:20"],["week",82,"01/01 12:00"]], days:[38,115,46,84,53,92,60]},
+    // Standard seat. Premium has a weekly window only.
+    {label:"Business · F681", seat:"standard", recorded:"10:46", limits:[["5h",94,"12/27 15:30"],["week",23,"12/28 08:00"]], days:[90,142,109,195,256,119,24]}
   ]},
   {id:"claude-code", name:"Claude", source:"Claude Code", accounts:[
-    {label:"Pro · 75DE", recorded:"14:27", limits:[[62,"12/27 18:00"],[48,"12/29 09:00"]], days:[113,185,135,72,94,148,215]},
-    {label:"Max · 09A4", recorded:"11:54", limits:[[88,"12/27 15:45"],[71,"12/31 10:00"]], days:[58,36,102,32,61,95,49]},
+    {label:"Pro · 75DE", recorded:"14:27", limits:[["5h",62,"12/27 18:00"],["week",48,"12/29 09:00"]], days:[113,185,135,72,94,148,215]},
+    {label:"Max · 09A4", recorded:"11:54", limits:[["5h",88,"12/27 15:45"],["week",71,"12/31 10:00"]], days:[58,36,102,32,61,95,49]},
     {label:"Free · 6CA0", limits:[], days:[8,2,0,7,2,5,3]}
   ]}
 ];
@@ -55,10 +58,10 @@ function render() {
         note.textContent = t("免费版暂无可用的额度记录","No quota records for Free");
         group.append(note);
       }
-      account.limits.forEach(([remaining,reset],i)=>{
+      account.limits.forEach(([windowType,remaining,reset])=>{
         const row = document.createElement("div");
         row.className = "window";
-        row.innerHTML = `<span>${i?t("每周","Weekly"):t("5 小时","5 hr")}</span>
+        row.innerHTML = `<span>${windowType==="week"?t("每周","Weekly"):t("5 小时","5 hr")}</span>
           <span class="track"><i style="width:${remaining}%"></i></span>
           <span>${t("剩余 ","Left ")}${remaining}%</span><span>${reset}${t(" 重置"," reset")}</span>`;
         group.append(row);
