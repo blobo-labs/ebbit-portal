@@ -23,3 +23,17 @@ for (const client of clients) {
     assert.equal(account.days.length, 7);
   }
 }
+
+// Overview compares one window across accounts, never different billing units.
+const codex = clients.find(client=>client.id==="codex");
+assert(codex.accounts.length > 1);
+for (const account of codex.accounts) assert(account.limits.some(([type])=>type==="week"));
+const balances = script.slice(script.indexOf("const balances ="),script.indexOf("balances.forEach"));
+const examples = JSON.parse(vm.runInNewContext("const t = zh=>zh;"+balances+"JSON.stringify(balances)"));
+const cn = examples.find(row=>row.id==="trae");
+const global = examples.find(row=>row.id==="trae-intl");
+assert.match(cn.amount,/积分/);
+assert.match(cn.subscription,/%.*到期/);
+assert.equal(cn.reset,undefined);
+assert.match(global.amount,/\$[0-9.]+ \/ \$[0-9.]+/);
+assert.match(global.source,/美元/);

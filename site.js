@@ -19,6 +19,23 @@ const trend = document.querySelector("#trend");
 const bars = document.querySelector("#bars");
 const formatCount = value => value.toLocaleString("en-US");
 const sum = values => values.reduce((a,b) => a+b, 0);
+// The two feature previews use the same accounts and reporting week as the hero.
+const codexAccounts = demoClients.find(client=>client.id==="codex").accounts;
+const codexWeek = codexAccounts[0].days.map((_,day)=>sum(codexAccounts.map(account=>account.days[day])));
+document.querySelector("#feature-total").textContent = formatCount(sum(codexWeek)*1000);
+for (const value of codexWeek) {
+  const bar = document.createElement("i");
+  bar.style.height = value / Math.max(...codexWeek) * 100 + "%";
+  document.querySelector("#feature-week").append(bar);
+}
+for (const account of codexAccounts) {
+  const weekly = account.limits.find(([type])=>type==="week");
+  if (!weekly) continue;
+  const row = document.createElement("div");
+  row.className = "pair";
+  row.innerHTML = `<span>${account.label}</span><b>${weekly[1]}%</b>`;
+  document.querySelector("#weekly-accounts").append(row);
+}
 const traeWeek = [185,130,85,98,183,124,66];
 document.querySelector("#trae-total").textContent = formatCount(sum(traeWeek)*1000);
 for (const value of traeWeek) {
@@ -90,17 +107,21 @@ function render() {
     {id:"kiro", name:"Kiro", plan:"Pro · C4D2", source:t("Kiro IDE · 本机积分记录","Kiro IDE · Cached credits"),
      amount:t("剩余 640 / 1,000 积分","640 / 1,000 credits left"), reset:"01/01 08:00",
      note:t("Kiro IDE 的积分记录不含每日 Token 数，无法从积分推算 Token 趋势。","Kiro IDE credits cannot be converted to daily token counts.")},
-    {id:"trae-intl", name:t("Trae 国际版","Trae Global"), plan:"Pro · 42B1", source:t("官网账号与额度","Website account and quota"),
+    {id:"trae", name:t("Trae 国内版","Trae CN"), plan:t("账号 · 83A2","Account · 83A2"), source:t("官方 CLI · 钱包与订阅","Official CLI · Wallet and subscription"),
+     amount:t("钱包剩余 866.11 积分","866.11 wallet credits left"),
+     subscription:t("订阅剩余 72% · 01/08 到期","Subscription 72% left · Ends Jan 8"),
+     note:t("钱包积分和订阅额度分开计算，订阅到期日不是积分重置日。Lite 不统计 Trae 本机 Token。","Wallet credits and subscription quota are separate. The subscription end date is not a credit reset. Lite does not count local Trae tokens.")},
+    {id:"trae-intl", name:t("Trae 国际版","Trae Global"), plan:"Pro · 42B1", source:t("官网账号 · 美元额度","Web account · USD allowance"),
      amount:t("剩余 $12.80 / $20.00","Remaining $12.80 / $20.00"), reset:"01/03 09:00",
      note:t("Lite 只能查询 Trae 额度。Full 可按天统计这台 Mac 上保留的 Trae 项目记录。","Lite shows Trae quota. Full can chart daily tokens from Trae projects saved on this Mac.")}
   ];
-  balances.forEach(({id,name,plan,source,amount,reset,note},i)=>{
+  balances.forEach(({id,name,plan,source,amount,reset,subscription,note},i)=>{
     const card=document.createElement("details");
     card.open=expanded[demoClients.length+i] ?? false;
     card.innerHTML=`<summary><img width="24" height="24" alt="" src="./assets/${id}.png">${name}</summary>
       <div class="source-note">${source}</div>
       <div class="demo-account"><div class="line"><b>${plan}</b><small>${t("读取于 ","Checked ")}12/27 14:20</small></div>
-      <div>${amount}</div><small>${t("重置时间 ","Resets ")}${reset}</small></div>
+      <div>${amount}</div><small>${subscription ?? (t("重置时间 ","Resets ") + reset)}</small></div>
       <button class="show-trend" popovertarget="usage-note">${t("Token 趋势","Token trends")}</button>`;
     card.querySelector("button").onclick=()=>document.querySelector("#usage-note").textContent=note;
     list.append(card);
@@ -193,8 +214,8 @@ const usageClients = [
   ["claude-code", "Claude Code", ["record","record",null], "all"],
   ["antigravity", "Antigravity", ["model","model",null], "all"],
   ["dsh", "DeepSeek Harness", ["balance","balance",null], "all"],
-  ["trae", "Trae CN", ["credits","credits",null], "full-win"],
-  ["trae-intl", "Trae Global", ["yes","yes",null], "full-win"],
+  ["trae", "Trae CN", ["walletPlan","walletPlan",null], "full-win"],
+  ["trae-intl", "Trae Global", ["dollarQuota","dollarQuota",null], "full-win"],
   ["workbuddy", "WorkBuddy", [null,"credits",null], "all"],
   ["workbuddy-ai", "WorkBuddy AI", [null,"credits",null], "all"],
   ["codebuddy", "WorkBuddy Code", [null,"credits",null], "all"],
@@ -330,6 +351,7 @@ function renderCatalog() {
   const windows = platform === 2;
   const quotas = {
     yes: t("额度","Quota"), record: t("额度记录","Saved quota"), model: t("模型额度","Model quota"),
+    walletPlan: t("积分与订阅额度","Credits and plan quota"), dollarQuota: t("美元额度","USD allowance"),
     balance: t("余额","Balance"), credits: t("积分","Credits"), shared: t("共享额度","Shared quota"),
     member: t("会员额度","Member quota"), link: t("额度官网入口","Quota link"),
     cost: t("记录费用","Recorded cost"), cliUsage: t("CLI 积分消耗","CLI credits used"),

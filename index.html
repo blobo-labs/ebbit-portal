@@ -6,8 +6,8 @@
 <title>Ebbit · 适用于 macOS 和 Windows 的 AI 用量助手</title>
 <meta name="description" content="查看 AI 客户端的用量和 Token 历史趋势。了解 Mac 版 Lite、Full 和开发中的 Windows 版。">
 <link rel="icon" href="./assets/ebbit-icon.png">
-<link rel="stylesheet" href="./style.css?v=accounts-2">
-<script defer src="./site.js?v=accounts-3"></script>
+<link rel="stylesheet" href="./style.css?v=usage-4">
+<script defer src="./site.js?v=usage-4"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -74,24 +74,22 @@
 <div class="features">
 <article>
 <div class="sample" aria-hidden="true"><div class="mini">
-<div class="pair"><b>Token</b><small data-en="Last 7 days">近 7 天</small></div>
-<strong>1,024,000</strong>
-<div class="week"><i style="height:42%"></i><i style="height:67%"></i><i style="height:32%"></i><i style="height:78%"></i><i style="height:54%"></i><i style="height:86%"></i><i style="height:100%"></i></div>
+<div class="pair"><b>Codex</b><small data-en="This week · Tokens">本周 · Token</small></div>
+<strong id="feature-total"></strong>
+<div class="week" id="feature-week"></div>
 </div></div>
-<h3 data-en="Token history">Token 历史趋势</h3><p data-en="Compare input, output and cache hit rates by week, month or year.">按周、月或年对比输入、输出和缓存命中率。</p>
+<h3 data-en="Token history">Token 历史趋势</h3><p data-en="The 7-day view runs Monday to Sunday. Compare input, output and cache hit rates.">「7 日」按本周一至周日统计，可查看输入、输出和缓存命中率。</p>
 </article>
 <article>
 <div class="sample" aria-hidden="true"><div class="mini">
-<div class="pair"><b data-en="Remaining">剩余</b></div>
-<div class="app-line"><img src="./assets/codex.png" alt=""><span data-en="Codex · Weekly">Codex · 每周</span><b>76%</b></div>
-<div class="app-line"><img src="./assets/kiro.png" alt="">Kiro<b data-en="640 credits">640 积分</b></div>
-<div class="app-line"><img src="./assets/trae-intl.png" alt="">Trae<b>$12.80</b></div>
+<div class="app-line"><img src="./assets/codex.png" alt=""><b>Codex</b><small data-en="Week left">本周剩余</small></div>
+<div id="weekly-accounts"></div>
 </div></div>
-<h3 data-en="Multiple accounts per client">单客户端多账号查看</h3><p data-en="See each account’s remaining quota, credits or balance and any available reset time.">按账号查看额度、积分或余额。支持重置的套餐还会显示下次重置时间。</p>
+<h3 data-en="Multiple accounts per client">单客户端多账号查看</h3><p data-en="Compare the same weekly quota window across Codex accounts. Select an account in Token trends to see its usage.">同一张卡片里对比多个 Codex 账号的每周剩余额度，在「Token 趋势」里按账号查看用量。</p>
 </article>
 <article>
 <div class="sample" aria-hidden="true"><div class="mini">
-<div class="app-line"><img src="./assets/codex.png" alt=""><b>Codex</b><span class="pulse"></span></div>
+<div class="app-line"><img src="./assets/claude-code.png" alt=""><b>Claude Code</b><span class="pulse"></span></div>
 <div class="pair"><span><i class="up">↑</i><span data-en="Upload">上传</span></span><b>128 KB/s</b></div>
 <div class="pair"><span><i class="down">↓</i><span data-en="Download">下载</span></span><b>2.4 MB/s</b></div>
 </div></div>
@@ -99,12 +97,13 @@
 </article>
 <article>
 <div class="sample" aria-hidden="true"><div class="mini traffic">
-<div class="pair"><b data-en="Today">今日流量</b><b>1.20 GB</b></div>
-<div class="app-line"><img src="./assets/claude-code.png" alt="">Claude<small>620 MB</small></div>
-<div class="app-line"><img src="./assets/codex.png" alt="">Codex<small>410 MB</small></div>
-<div class="app-line"><img src="./assets/trae.png" alt="">Trae<small>170 MB</small></div>
+<div class="pair"><b data-en="Today">今日流量</b><b>386 MB</b></div>
+<div class="pair"><small>↑ 82 MB</small><small>↓ 304 MB</small></div>
+<div class="app-line"><img src="./assets/codex.png" alt="">Codex<small>218 MB</small></div>
+<div class="app-line"><img src="./assets/claude-code.png" alt="">Claude Code<small>128 MB</small></div>
+<div class="app-line"><img src="./assets/grok-build.png" alt="">Grok Build<small>40 MB</small></div>
 </div></div>
-<h3 data-en="Daily traffic widget">今日 AI 流量小组件</h3><p data-en="See today’s total traffic and the three busiest clients on your desktop.">在桌面查看今日总流量和流量最高的三个客户端。</p>
+<h3 data-en="Daily traffic widget">今日 AI 流量小组件</h3><p data-en="See recorded uploads and downloads across all AI clients today, plus the top three by combined traffic.">汇总今天已采集的 AI 客户端上传和下载量，按总流量列出前三名。</p>
 </article>
 <article>
 <div class="sample" aria-hidden="true"><div class="mini">
@@ -114,9 +113,9 @@
 </article>
 <article>
 <div class="sample" aria-hidden="true"><div class="mini">
-<div class="app-line"><img src="./assets/trae.png" alt=""><b>Trae</b><b>2.4 GB</b></div>
+<div class="app-line"><img src="./assets/trae.png" alt=""><b data-en="Trae CN">Trae 国内版</b><b>2.4 GB</b></div>
 <div class="storage"></div>
-<div class="pair"><span data-en="App">应用本体</span><b>900 MB</b></div>
+<div class="pair"><span data-en="App &amp; extensions">应用和插件</span><b>900 MB</b></div>
 <div class="pair"><span data-en="Related files">关联文件</span><b>1.5 GB</b></div>
 </div></div>
 <h3 data-en="App management">应用管理</h3><p data-en="Review disk space used by each app and its files before uninstalling.">查看应用和关联文件占用的空间，卸载前逐项核对。</p>
@@ -147,7 +146,8 @@
 <tbody>
 <tr><th data-en="Live client network speeds">客户端实时网速</th><td data-en="Yes">支持</td><td data-en="Yes">支持</td></tr>
 <tr><th data-en="Local token history">本机 Token 历史趋势</th><td data-en="15 clients">15 个客户端</td><td data-en="17 clients">17 个客户端</td></tr>
-<tr><th data-en="Trae CN and Global">Trae 国内版与国际版</th><td data-en="Account and quota">账号与额度</td><td data-en="Account, quota and token history">账号、额度和 Token 趋势</td></tr>
+<tr><th data-en="Trae CN">Trae 国内版</th><td data-en="Wallet credits and subscription quota">钱包积分、订阅额度</td><td data-en="Wallet credits, subscription quota and local token history">钱包积分、订阅额度和本机 Token 趋势</td></tr>
+<tr><th data-en="Trae Global">Trae 国际版</th><td data-en="Web allowance in USD">官网美元额度</td><td data-en="Web allowance in USD, IDE quota and local token history">官网美元额度、IDE 额度和本机 Token 趋势</td></tr>
 <tr><th data-en="Export usage summaries">用量摘要导出</th><td data-en="No">不支持</td><td>JSON</td></tr>
 </tbody>
 </table>
@@ -159,8 +159,8 @@
 <p data-en="See how many tokens you use each day in Trae. Full counts project activity stored on this Mac, separately for Trae CN and Trae Global.">想看 Trae 每天用了多少 Token？Full 可以按天汇总这台 Mac 上保留的项目记录，分别展示国内版和国际版的用量。</p>
 <p data-en="Deleted or inaccessible records are excluded. Installing Full cannot recover missing history.">已删除或无法读取的记录不会出现在趋势中。安装 Full 无法恢复缺失的历史。</p></div>
 <div class="example">
-<div class="line"><img src="./assets/trae.png" alt="" width="30" height="30"><strong>Trae CN</strong><small data-en="Sample data">示例数据</small></div>
-<p data-en="Tokens over the last 7 days">近 7 天 · Token 用量</p>
+<div class="line"><img src="./assets/trae.png" alt="" width="30" height="30"><strong data-en="Trae CN">Trae 国内版</strong><small data-en="Sample data">示例数据</small></div>
+<p data-en="This week · Local project tokens">本周 · 本机项目 Token</p>
 <b id="trae-total"></b>
 <div class="spark" aria-hidden="true"></div>
 </div>

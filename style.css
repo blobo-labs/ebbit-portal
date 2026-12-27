@@ -203,14 +203,15 @@ nav b,.links b { font-weight:inherit }
 .up,.down { font:700 16px/1 system-ui; margin-right:6px }
 .up { color:#d35635 }
 .down { color:#2371bb }
-.traffic { gap:6px }
+#weekly-accounts { display:grid; gap:8px }
+.traffic { gap:5px }
 .traffic img { width:17px; height:17px }
 .gauges { display:flex; justify-content:space-between; padding:5px 0; text-align:center; font-size:12px }
 .gauges b { display:grid; place-items:center; width:50px; aspect-ratio:1; margin-bottom:7px; border-radius:50%;
   background:radial-gradient(closest-side,white 80%,transparent 84%),conic-gradient(var(--tone) var(--fill),#e6ebf1 0) }
 .gauges div:nth-child(2) { --tone:#21967a }
 .gauges div:last-child { --tone:#f0754b }
-.storage { height:7px; border-radius:8px; background:linear-gradient(90deg,#ee744d 37%,white 37% 38%,#ffc499 38%) }
+.storage { height:7px; border-radius:8px; background:linear-gradient(90deg,#ee744d 37.5%,white 37.5% 38.5%,#ffc499 38.5%) }
 .toggle { width:29px; padding:2px; border-radius:99px; background:#d6d7d6 }
 .toggle::after { content:""; display:block; background:white; border-radius:50%; width:13px; height:13px; box-shadow:0 1px 2px #0002 }
 .toggle.on::after { margin-left:auto }
