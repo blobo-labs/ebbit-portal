@@ -6,8 +6,8 @@
 <title>Ebbit · 适用于 macOS 和 Windows 的 AI 用量助手</title>
 <meta name="description" content="查看 AI 客户端的用量和 Token 历史趋势。了解 Mac 版 Lite、Full 和开发中的 Windows 版。">
 <link rel="icon" href="./assets/ebbit-icon.png">
-<link rel="stylesheet" href="./style.css?v=icons-2">
-<script defer src="./site.js?v=features-1"></script>
+<link rel="stylesheet" href="./style.css?v=accounts-1">
+<script defer src="./site.js?v=accounts-1"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -27,22 +27,28 @@
 <div class="intro">
 <p class="kicker"><i></i><span data-en="macOS · Windows in development">macOS · Windows 版开发中</span></p>
 <h1><span data-en="Your AI usage,">AI 用了多少，</span><br><em data-en="at a glance.">一看就知道。</em></h1>
-<p class="lead" data-en="Check remaining quotas, follow live network speeds and review daily token usage across AI tools.">集中查看各个 AI 客户端的剩余额度和实时网速，按天回顾 Token 用量。</p>
+<p class="lead" data-en="See multiple accounts in one client card. Check remaining quotas, credits or balances, plus reset times when available.">同一客户端，多个账号一起看。剩余额度、积分或金额，按账号分开展示。</p>
 <div class="links"><a href="#support" class="primary"><b data-en="Explore clients">查看支持的客户端</b> ↓</a><a href="#compare"><b data-en="Compare editions">版本对比</b> →</a></div>
 </div>
 <div class="preview">
 <div class="panel">
-<div class="titlebar"><div class="lights" aria-hidden="true"></div><strong data-en="AI clients">AI 客户端</strong><small data-en="Sample data">示例数据</small></div>
-<div id="clients" role="group" aria-label="切换客户端" data-label="Switch clients"></div>
-<div class="chart">
-<div class="line"><strong id="chart-title">Token 历史趋势</strong><select id="period" aria-label="时间范围" data-label="Time range"><option value="7" data-en="7 days">近 7 天</option><option value="14" data-en="14 days">近 14 天</option></select></div>
-<div class="sum" aria-live="polite"><b id="total"></b> <span data-en="tokens">Token</span></div>
-<div id="bars"></div>
-</div>
+<div class="titlebar"><div class="lights" aria-hidden="true"></div><strong data-en="Ebbit Lite">Ebbit Lite</strong><small data-en="Sample data">示例数据</small></div>
+<div id="clients"></div>
 </div>
 </div>
 </div>
 </section>
+<div id="usage-note" popover="auto" role="status"></div>
+<div id="trend" popover="auto" role="dialog" aria-labelledby="chart-title">
+<div class="line"><strong id="chart-title"></strong><small data-en="Sample data">示例数据</small></div>
+<div class="segments" id="accounts" role="group" aria-label="统计账号" data-label="Account filter"></div>
+<div class="segments" id="period" role="group" aria-label="统计范围" data-label="Range"></div>
+<div class="line"><b id="period-name"></b><small id="bar-hint" data-en="Select a bar for details">点选柱形查看明细</small>
+<button id="show-total" data-en="Show total">查看合计</button></div>
+<div class="sum" aria-live="polite"><b id="total"></b> <span data-en="tokens">Token</span></div>
+<div id="bars"></div>
+<div id="metrics"></div>
+</div>
 <section id="support" class="wrap section">
 <div class="section-heading">
 <h2 data-en="Supported AI clients">支持的 AI 客户端</h2>
@@ -76,12 +82,12 @@
 </article>
 <article>
 <div class="sample" aria-hidden="true"><div class="mini">
-<div class="app-line"><img src="./assets/claude-code.png" alt=""><b>Claude</b></div>
-<div class="pair"><span data-en="Weekly quota left">本周剩余</span><b>68%</b></div>
-<span class="track"><i style="width:68%"></i></span>
-<small data-en="Resets Mon at 09:00">周一 09:00 重置</small>
+<div class="pair"><b data-en="Remaining">剩余</b></div>
+<div class="app-line"><img src="./assets/codex.png" alt="">Codex<b>76%</b></div>
+<div class="app-line"><img src="./assets/kiro.png" alt="">Kiro<b data-en="640 credits">640 积分</b></div>
+<div class="app-line"><img src="./assets/trae-intl.png" alt="">Trae<b>$12.80</b></div>
 </div></div>
-<h3 data-en="Quotas and resets">额度与重置时间</h3><p data-en="Check how much quota each account has left before starting a long task.">开始长任务前，先看账号还剩多少额度、何时重置。</p>
+<h3 data-en="Multiple accounts per client">单客户端多账号查看</h3><p data-en="See each account’s remaining quota, credits or balance and any available reset time.">按账号查看额度、积分或余额。支持重置的套餐还会显示下次重置时间。</p>
 </article>
 <article>
 <div class="sample" aria-hidden="true"><div class="mini">
@@ -181,6 +187,8 @@
 <p data-en="Start with Lite on Mac for quotas, network speeds and token trends. Choose Full for local token history in Trae CN and Trae Global, or to export JSON usage summaries. You can install both editions side by side. Permissions are separate.">在 Mac 上，查看常用客户端的额度、网速和 Token 趋势可以先选 Lite。需要查看 Trae 国内版或国际版的本机 Token 历史，或导出 JSON 用量摘要，可以选 Full。两个版本可以同时安装，授权各自独立。</p></details>
 <details><summary data-en="Which AI clients can I track?">能看到哪些 AI 客户端的用量？</summary>
 <p data-en="Choose your platform and edition under Supported AI clients. Check the labels below each name. Token history indicates a usage chart. Other clients may offer only quotas, credits, time in use or network speeds.">在「支持的 AI 客户端」里选择平台和版本，查看每个客户端下方的标签。标有「Token 历史」的支持用量趋势，其他客户端可能只提供额度、积分、使用时长或网速。</p></details>
+<details><summary data-en="Can I see multiple accounts for the same client?">一个客户端能同时查看多个账号吗？</summary>
+<p data-en="Yes. Expand a supported client such as Codex or Claude to see each recorded account’s plan, short ID and available usage details. Open Token trends to see the combined total or filter by account. Filtering never changes your sign-in.">可以。展开 Codex、Claude 等支持多账号的客户端卡片，就能按套餐和短码区分账号，同时查看各账号的用量记录。打开「Token 趋势」可查看合计或按账号筛选，筛选不会改变客户端的登录状态。</p></details>
 <details><summary data-en="Do I need to grant access for every new client?">每装一个新客户端都要重新授权吗？</summary>
 <p data-en="In Lite for Mac, leave automatic connection enabled when granting access. Ebbit can then find new supported records within the authorized folder while permission remains valid. Some online quotas require a separate sign-in.">在 Mac 版 Lite 首次授权时，保留「自动连接新增客户端」勾选。只要授权有效，Ebbit 就会自动识别授权范围内的新记录。部分服务的在线额度仍需单独登录。</p></details>
 <details><summary data-en="Why can my quota drop while my token chart stays the same?">为什么额度还在减少，Token 趋势却没变？</summary>

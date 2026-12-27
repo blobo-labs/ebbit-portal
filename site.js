@@ -1,48 +1,163 @@
-const clients = [
-  ["codex", "Codex", "5 小时剩余", 76, [124,72,220,108,65,191,103,136,68,192,147,224,98,168]],
-  ["claude-code", "Claude Code", "本周剩余", 48, [80,93,48,110,52,131,90,113,185,135,72,94,148,215]],
-  ["trae", "Trae CN", "订阅剩余", 85, [149,118,74,92,133,162,85,185,130,85,98,183,124,66]]
+// A fixed Sunday sample. Quota windows are independent of the local token totals.
+const demoClients = [
+  {id:"codex", name:"ChatGPT / Codex", source:"Codex", accounts:[
+    {label:"Plus · A7F2", recorded:"14:30", limits:[[76,"12/27 17:00"],[54,"12/30 09:00"]], days:[136,68,192,147,224,98,168]},
+    {label:"Pro · 3C8B", recorded:"13:12", limits:[[35,"12/27 16:20"],[82,"01/01 12:00"]], days:[38,115,46,84,53,92,60]}
+  ]},
+  {id:"claude-code", name:"Claude", source:"Claude Code", accounts:[
+    {label:"Pro · 75DE", recorded:"14:27", limits:[[62,"12/27 18:00"],[48,"12/29 09:00"]], days:[113,185,135,72,94,148,215]},
+    {label:"Max · 09A4", recorded:"11:54", limits:[[88,"12/27 15:45"],[71,"12/31 10:00"]], days:[58,36,102,32,61,95,49]}
+  ]}
 ];
-const period = document.querySelector("#period");
 const list = document.querySelector("#clients");
+const trend = document.querySelector("#trend");
 const bars = document.querySelector("#bars");
-let selected = 0;
-clients.forEach(([icon, name, label, remaining], index) => {
-  const row = document.createElement("button");
-  row.innerHTML = '<img alt="" width="26" height="26" src="./assets/' + icon + '.png"><b>' + name +
-    '</b><small>' + label + '</small><span class="track"><i style="width:' + remaining + '%"></i></span><b>' + remaining + '%</b>';
-  row.onclick = () => { selected = index; render(); };
-  list.append(row);
-});
-function total(values) {
-  return (values.reduce((a,b) => a+b, 0) * 1000).toLocaleString("en-US");
-}
-const traeWeek = clients.find(([id]) => id === "trae")[4].slice(-7);
-document.querySelector("#trae-total").textContent = total(traeWeek);
+const formatCount = value => value.toLocaleString("en-US");
+const sum = values => values.reduce((a,b) => a+b, 0);
+const traeWeek = [185,130,85,98,183,124,66];
+document.querySelector("#trae-total").textContent = formatCount(sum(traeWeek)*1000);
 for (const value of traeWeek) {
   const bar = document.createElement("i");
   bar.style.height = value / Math.max(...traeWeek) * 100 + "%";
   document.querySelector(".spark").append(bar);
 }
-function render() {
-  const [, name,,, data] = clients[selected];
-  const values = data.slice(-Number(period.value));
-  [...list.children].forEach((item, i) => item.setAttribute("aria-pressed", i === selected));
-  document.querySelector("#chart-title").textContent = name + t(" · Token"," · Tokens");
-  document.querySelector("#total").textContent = total(values);
-  bars.replaceChildren();
-  values.forEach((value, i) => {
-    const days = values.length - 1 - i;
-    const label = days ? days + t("天前","d ago") : t("今天","Today");
-    const bar = document.createElement("div");
-    bar.style.setProperty("--height", value / Math.max(...values) * 90 + "%");
-    bar.title = label + " · " + value + t(",000 Token",",000 tokens");
-    bar.setAttribute("aria-label", bar.title);
-    bar.innerHTML = "<span></span><small>" + (values.length === 7 || i === 0 || i === 13 ? label : "") + "</small>";
-    bars.append(bar);
+
+// Store daily input, output and cache hits, then aggregate the same records for each range.
+for (const client of demoClients) {
+  client.accounts.forEach((account, index) => {
+    account.history = Array.from({length:726}, (_,i) => {
+      const date = new Date(Date.UTC(2025,0,1+i));
+      const tokens = 1000*(i>=719 ? account.days[i-719] : 20+(i*37+index*71)%160);
+      const input = Math.round(tokens*(72+(i+index)%14)/100);
+      return {date, input, output:tokens-input, cached:Math.round(input*(34+(i*7+index)%40)/100)};
+    });
   });
 }
-period.onchange = render;
+function render() {
+  const expanded = [...list.children].map(row=>row.open);
+  list.replaceChildren();
+  demoClients.forEach((client,index)=>{
+    const card = document.createElement("details");
+    card.open = expanded[index] ?? index===0;
+    const today = sum(client.accounts.map(a=>a.days.at(-1)))*1000;
+    card.innerHTML = `<summary><img width="24" height="24" alt="" src="./assets/${client.id}.png">${client.name}</summary>
+      <div class="source-note">${index===0 ? t("当前账号为官方额度 · 其他按记录显示","Live quota for current account · Saved records for others") : t("按会话归属账号 · 额度按最近记录显示","Accounts by session · Last recorded quota")}</div>
+      <div class="local-total">${t("今日"+(index===0?" Codex · 本机":" Claude Code"),client.source+" today")} <b>${formatCount(today)} Token</b></div>`;
+    client.accounts.forEach(account=>{
+      const group = document.createElement("div");
+      group.className = "demo-account";
+      group.innerHTML = `<div class="line"><b>${account.label}</b><small>${t("记录于 ","Recorded ")}12/27 ${account.recorded}</small></div>
+        <div>${t("今日 ","Today ")}${formatCount(account.days.at(-1)*1000)} Token</div>`;
+      account.limits.forEach(([remaining,reset],i)=>{
+        const row = document.createElement("div");
+        row.className = "window";
+        row.innerHTML = `<span>${i?t("每周","Weekly"):t("5 小时","5 hr")}</span>
+          <span class="track"><i style="width:${remaining}%"></i></span>
+          <span>${t("剩余 ","Left ")}${remaining}%</span><span>${reset}${t(" 重置"," reset")}</span>`;
+        group.append(row);
+      });
+      card.append(group);
+    });
+    const action = document.createElement("button");
+    action.className = "show-trend";
+    action.textContent = t("Token 趋势","Token trends");
+    action.setAttribute("aria-controls","trend");
+    action.onclick = ()=>{
+      active = client;
+      filter = -1;
+      range = 0;
+      selectedBar = null;
+      document.querySelector("#chart-title").textContent = client.name+t(" · Token 趋势"," · Token trends");
+      segments("accounts",[t("全部账号","All accounts"),...client.accounts.map(a=>a.label)],i=>filter=i-1);
+      segments("period",t(["今日","7 日","周","月","年"],["Today","7 days","Week","Month","Year"]),i=>range=i);
+      drawTrend();
+      trend.showPopover();
+    };
+    card.append(action);
+    list.append(card);
+  });
+  const balances = [
+    {id:"kiro", name:"Kiro", plan:"Pro · C4D2", source:t("Kiro IDE · 本机积分记录","Kiro IDE · Cached credits"),
+     amount:t("剩余 640 / 1,000 积分","640 / 1,000 credits left"), reset:"01/01 08:00",
+     note:t("Kiro IDE 的积分记录不含每日 Token 数，无法从积分推算 Token 趋势。","Kiro IDE credits cannot be converted to daily token counts.")},
+    {id:"trae-intl", name:t("Trae 国际版","Trae Global"), plan:"Pro · 42B1", source:t("官网账号与额度","Website account and quota"),
+     amount:t("剩余 $12.80 / $20.00","Remaining $12.80 / $20.00"), reset:"01/03 09:00",
+     note:t("Lite 只能查询 Trae 额度。Full 可按天统计这台 Mac 上保留的 Trae 项目记录。","Lite shows Trae quota. Full can chart daily tokens from Trae projects saved on this Mac.")}
+  ];
+  balances.forEach(({id,name,plan,source,amount,reset,note},i)=>{
+    const card=document.createElement("details");
+    card.open=expanded[demoClients.length+i] ?? false;
+    card.innerHTML=`<summary><img width="24" height="24" alt="" src="./assets/${id}.png">${name}</summary>
+      <div class="source-note">${source}</div>
+      <div class="demo-account"><div class="line"><b>${plan}</b><small>${t("读取于 ","Checked ")}12/27 14:20</small></div>
+      <div>${amount}</div><small>${t("重置时间 ","Resets ")}${reset}</small></div>
+      <button class="show-trend" popovertarget="usage-note">${t("Token 趋势","Token trends")}</button>`;
+    card.querySelector("button").onclick=()=>document.querySelector("#usage-note").textContent=note;
+    list.append(card);
+  });
+}
+let active, filter, range, selectedBar;
+function segments(id, labels, change) {
+  const group = document.getElementById(id);
+  group.replaceChildren();
+  labels.forEach((label,i)=>{
+    const button=document.createElement("button");
+    button.textContent=label;
+    button.onclick=()=>{change(i);selectedBar=null;drawTrend()};
+    group.append(button);
+  });
+}
+function drawTrend() {
+  for (const [id,current] of [["accounts",filter+1],["period",range]]) {
+    [...document.getElementById(id).children].forEach((button,i)=>button.setAttribute("aria-pressed",i===current));
+  }
+  const count = [1,7,7,12,2][range];
+  const bins = Array.from({length:count},()=>({input:0,output:0,cached:0}));
+  const accounts = filter<0 ? active.accounts : [active.accounts[filter]];
+  for (const account of accounts) {
+    account.history.forEach(({date,input,output,cached},i)=>{
+      const year = date.getUTCFullYear();
+      const daysAgo = account.history.length-1-i;
+      const index = [-daysAgo,6-daysAgo,6-Math.floor(daysAgo/7),year===2026?date.getUTCMonth():-1,year-2025][range];
+      if(index<0)return;
+      bins[index].input+=input;
+      bins[index].output+=output;
+      bins[index].cached+=cached;
+    });
+  }
+  const headings = t(["今日用量","本周 · 12/21 – 12/27","近 7 周 · 每周一开始","2026 年 · 按月","所有年份 · 按年"],
+    ["Today’s usage","This week · Dec 21–27","Last 7 weeks · Starting Monday","2026 · Monthly","All years · Yearly"]);
+  const weekly=["11/9","11/16","11/23","11/30","12/7","12/14","12/21"];
+  const label = i => ["",t("一二三四五六日"[i],["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]),weekly[i],i+1,2025+i][range];
+  const rows = selectedBar===null ? bins : [bins[selectedBar]];
+  const input=sum(rows.map(r=>r.input)),output=sum(rows.map(r=>r.output)),cached=sum(rows.map(r=>r.cached));
+  document.querySelector("#period-name").textContent=selectedBar===null?headings[range]:[null,"12/"+(21+selectedBar),weekly[selectedBar],t((selectedBar+1)+" 月","Month "+(selectedBar+1)),2025+selectedBar][range];
+  document.querySelector("#total").textContent=formatCount(input+output);
+  const hint=document.querySelector("#bar-hint");
+  hint.hidden=!range || selectedBar!==null;
+  document.querySelector("#show-total").hidden=selectedBar===null;
+  bars.hidden=!range;
+  bars.replaceChildren();
+  const peak=Math.max(...bins.map(r=>r.input+r.output));
+  if(range)bins.forEach(({input,output},i)=>{
+    const button=document.createElement("button");
+    button.style.setProperty("--height",(input+output)/peak*94+"%");
+    button.title=label(i)+" · "+formatCount(input+output)+" Token";
+    button.setAttribute("aria-label",button.title);
+    button.setAttribute("aria-pressed",i===selectedBar);
+    button.innerHTML="<span></span><small>"+label(i)+"</small>";
+    button.onclick=()=>{selectedBar=selectedBar===i?null:i;drawTrend();bars.children[i].focus({preventScroll:true})};
+    bars.append(button);
+  });
+  const metrics=document.querySelector("#metrics");
+  metrics.replaceChildren();
+  [formatCount(input),formatCount(output),formatCount(cached),(cached/input*100).toFixed(1)+"%"].forEach((value,i)=>{
+    const item=document.createElement("div");
+    item.innerHTML="<small>"+t(["输入","输出","缓存命中","缓存命中率"],["Input","Output","Cache hits","Hit rate"])[i]+"</small><b>"+value+"</b>";
+    metrics.append(item);
+  });
+}
+document.querySelector("#show-total").onclick=()=>{selectedBar=null;drawTrend()};
 
 const language = document.getElementById("language");
 const pageTitle = document.title;
@@ -273,8 +388,7 @@ function applyLanguage() {
   language.textContent = t("English","中文");
   language.lang = t("en","zh-CN");
   language.setAttribute("aria-label", t("Switch to English","切换至简体中文"));
-  const fields = [t("5 小时剩余","5h left"),t("本周剩余","Week left"),t("订阅剩余","Plan left")];
-  list.querySelectorAll("small").forEach((el, i) => el.textContent = fields[i]);
+  document.querySelectorAll("[popover]:popover-open").forEach(el=>el.hidePopover());
   renderCatalog();
   render();
 }
