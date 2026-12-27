@@ -345,6 +345,24 @@ function productLink(id, text) {
   link.textContent = text;
   return link;
 }
+function supportsHistory(history, edition) {
+  return history === "all" || (history === "mac" && edition !== 2) || (history === "full-win" && edition !== 0);
+}
+function clientName(id, name) {
+  return t(namesZh[id] || name, name);
+}
+function renderHistoryComparison() {
+  const clients = usageClients.concat(macUsageClients);
+  const forEdition = edition => clients.filter(([, , , history]) => supportsHistory(history, edition));
+  const lite = forEdition(0);
+  const full = forEdition(1);
+  const extra = full.filter(client => !lite.includes(client)).map(([id, name]) => clientName(id, name));
+  const count = n => t(n + " 个客户端", n + (n === 1 ? " client" : " clients"));
+  const names = english ? new Intl.ListFormat("en").format(extra) : extra.join("、");
+  document.getElementById("history-lite").textContent = count(lite.length);
+  document.getElementById("history-full").textContent = count(full.length) +
+    (names ? t("，含 ", ", including ") + names : "");
+}
 function renderCatalog() {
   const windows = platform === 2;
   const quotas = {
@@ -363,11 +381,11 @@ function renderCatalog() {
   const usage = [], traffic = [];
   for (const [id, name, byEdition, history] of items) {
     const quota = byEdition?.[platform];
-    const hasTokens = history === "all" || (history === "mac" && !windows) || (history === "full-win" && platform !== 0);
+    const hasTokens = supportsHistory(history, platform);
     const item = document.createElement("li");
     item.dataset.id = id;
     item.dataset.speed = windows || usageOnly.has(id) ? "none" : builtInSpeed.has(id) ? "builtin" : "desktop";
-    const title = t(namesZh[id] || name, name);
+    const title = clientName(id, name);
     const icon = document.createElement("picture");
     const image = new Image(36, 36);
     image.alt = "";
@@ -397,8 +415,8 @@ function renderCatalog() {
       tag(builtInSpeed.has(id) ? t("网速","Speed") : t("桌面版网速","Desktop speed"), "speed");
     }
     if (quota) tag(quotas[quota], ["link", "profile", "prompts", "activity"].includes(quota) ? "external" : "quota");
-    if (id === "junie") tag(t("CLI Token 历史","CLI token history"), "history");
-    else if (id === "kimi") tag(t("Kimi Code Token 历史","Kimi Code token history"), "history");
+    if (hasTokens && id === "junie") tag(t("CLI Token 历史","CLI token history"), "history");
+    else if (hasTokens && id === "kimi") tag(t("Kimi Code Token 历史","Kimi Code token history"), "history");
     else if (hasTokens) tag(combined ? t("Codex Token 历史","Codex token history") : t("Token 历史","Token history"), "history");
     item.append(label, features);
     usage.push(item);
@@ -422,6 +440,7 @@ function applyLanguage() {
   language.setAttribute("aria-label", t("Switch to English","切换至简体中文"));
   document.querySelectorAll("[popover]:popover-open").forEach(el=>el.hidePopover());
   renderCatalog();
+  renderHistoryComparison();
   render();
 }
 language.onclick = () => {
