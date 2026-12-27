@@ -36,14 +36,6 @@ for (const account of codexAccounts) {
   row.innerHTML = `<span>${account.label}</span><b>${weekly[1]}%</b>`;
   document.querySelector("#weekly-accounts").append(row);
 }
-const traeWeek = [185,130,85,98,183,124,66];
-document.querySelector("#trae-total").textContent = formatCount(sum(traeWeek)*1000);
-for (const value of traeWeek) {
-  const bar = document.createElement("i");
-  bar.style.height = value / Math.max(...traeWeek) * 100 + "%";
-  document.querySelector(".spark").append(bar);
-}
-
 // Store daily input, output and cache hits, then aggregate the same records for each range.
 for (const client of demoClients) {
   client.accounts.forEach((account, index) => {

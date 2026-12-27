@@ -6,8 +6,8 @@
 <title>Ebbit · 适用于 macOS 和 Windows 的 AI 用量助手</title>
 <meta name="description" content="查看 AI 客户端的用量和 Token 历史趋势。了解 Mac 版 Lite、Full 和开发中的 Windows 版。">
 <link rel="icon" href="./assets/ebbit-icon.png">
-<link rel="stylesheet" href="./style.css?v=usage-4">
-<script defer src="./site.js?v=usage-4"></script>
+<link rel="stylesheet" href="./style.css?v=editions-1">
+<script defer src="./site.js?v=editions-1"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -139,32 +139,22 @@
 </div>
 </section>
 <section id="compare" class="wrap section">
-<div class="section-heading"><h2 data-en="Lite or Full for Mac?">Mac 上选 Lite 还是 Full？</h2>
-<p data-en="Both editions show usage in the menu bar. Full adds local token history for both Trae editions.">两个版本都可以在菜单栏查看用量。Full 还支持 Trae 两个版本的本机 Token 历史。</p></div>
-<table>
-<thead><tr><th data-en="Feature">功能</th><th>Lite</th><th>Full</th></tr></thead>
+<div id="full" class="section-heading">
+<h2 id="edition-title" data-en="Lite or Full for Mac?">Mac 上选 Lite 还是 Full？</h2>
+<p data-en="Both editions show AI usage, live client speeds and system performance. We designed Lite for Mac App Store review and sandbox requirements, limiting which files it reads and which system settings it can change. Full offers more account checks and system controls.">两版都能查看 AI 用量、客户端网速和系统状态。为适应 Mac App Store 的审核和沙盒要求，Ebbit Lite 限定了可读取的文件和可执行的系统操作。Full 支持更多账号查询和系统管理功能。</p>
+</div>
+<table aria-labelledby="edition-title">
+<thead><tr><th scope="col" data-en="Feature">功能</th><th scope="col">Lite</th><th scope="col">Full</th></tr></thead>
 <tbody>
-<tr><th data-en="Live client network speeds">客户端实时网速</th><td data-en="Yes">支持</td><td data-en="Yes">支持</td></tr>
-<tr><th data-en="Local token history">本机 Token 历史趋势</th><td data-en="15 clients">15 个客户端</td><td data-en="17 clients">17 个客户端</td></tr>
-<tr><th data-en="Trae CN">Trae 国内版</th><td data-en="Wallet credits and subscription quota">钱包积分、订阅额度</td><td data-en="Wallet credits, subscription quota and local token history">钱包积分、订阅额度和本机 Token 趋势</td></tr>
-<tr><th data-en="Trae Global">Trae 国际版</th><td data-en="Web allowance in USD">官网美元额度</td><td data-en="Web allowance in USD, IDE quota and local token history">官网美元额度、IDE 额度和本机 Token 趋势</td></tr>
-<tr><th data-en="Export usage summaries">用量摘要导出</th><td data-en="No">不支持</td><td>JSON</td></tr>
+<tr><th scope="row" data-en="Local usage records">本机用量记录</th><td data-en="Grant folder access to detect supported records automatically">授权文件夹后可自动识别支持的记录</td><td data-en="Checks known client locations directly, subject to macOS permissions">在系统允许的范围内直接读取已适配目录</td></tr>
+<tr><th scope="row" data-en="WorkBuddy family">WorkBuddy 系列</th><td data-en="Local tokens by account">按账号统计本机 Token</td><td data-en="Also checks credits for signed-in accounts">还可查询已登录账号的积分</td></tr>
+<tr><th scope="row" data-en="Doubao membership">豆包会员额度</th><td data-en="Opens the official usage page">跳转官网查看明细</td><td data-en="Shows quota in Ebbit with permission">授权后可在卡片内查看</td></tr>
+<tr><th scope="row" data-en="Local token history">本机 Token 趋势</th><td data-en="15 clients">15 个客户端</td><td data-en="17 clients, including Trae CN and Global">17 个客户端，含 Trae 国内版和国际版</td></tr>
+<tr><th scope="row" data-en="Startup items">开机管理</th><td data-en="Manage personal launch agents and view system service status">管理个人启动项，查看系统服务状态</td><td data-en="Also manage login items and, with admin approval, supported system services">还可管理普通登录项，获管理员批准后可管理部分系统服务</td></tr>
+<tr><th scope="row" data-en="Large file search">大文件查询</th><td data-en="Starts in Downloads, Pictures, Music and Movies. Add folders with permission.">默认查下载、图片、音乐和影片，可扩展范围</td><td data-en="Automatically searches accessible files in your home folder">自动查询个人主目录中可访问的文件</td></tr>
+<tr><th scope="row" data-en="Memory details">内存详情</th><td data-en="Switch to an app or show it in Finder">切换到应用或在访达中定位</td><td data-en="Also request that supported apps quit after confirmation">可在确认后退出部分应用</td></tr>
 </tbody>
 </table>
-</section>
-<section id="full" class="wrap section">
-<div class="get">
-<div><img src="./assets/ebbit-icon.png" width="62" height="62" alt="">
-<h2>Ebbit Full</h2>
-<p data-en="See how many tokens you use each day in Trae. Full counts project activity stored on this Mac, separately for Trae CN and Trae Global.">想看 Trae 每天用了多少 Token？Full 可以按天汇总这台 Mac 上保留的项目记录，分别展示国内版和国际版的用量。</p>
-<p data-en="Deleted or inaccessible records are excluded. Installing Full cannot recover missing history.">已删除或无法读取的记录不会出现在趋势中。安装 Full 无法恢复缺失的历史。</p></div>
-<div class="example">
-<div class="line"><img src="./assets/trae.png" alt="" width="30" height="30"><strong data-en="Trae CN">Trae 国内版</strong><small data-en="Sample data">示例数据</small></div>
-<p data-en="This week · Local project tokens">本周 · 本机项目 Token</p>
-<b id="trae-total"></b>
-<div class="spark" aria-hidden="true"></div>
-</div>
-</div>
 </section>
 <section id="windows" class="wrap section">
 <div class="section-heading"><h2>Ebbit for Windows</h2>
@@ -184,7 +174,7 @@
 <details><summary data-en="Which operating systems does Ebbit support?">Ebbit 支持哪些系统？</summary>
 <p data-en="The Mac editions require macOS 15 or later. Windows is in development.">Mac 版需要 macOS 15 或更高版本。Windows 版开发中。</p></details>
 <details><summary data-en="Should I choose Lite or Full?">Lite 和 Full 怎么选？</summary>
-<p data-en="Start with Lite on Mac for quotas, network speeds and token trends. Choose Full for local token history in Trae CN and Trae Global, or to export JSON usage summaries. You can install both editions side by side. Permissions are separate.">在 Mac 上，查看常用客户端的额度、网速和 Token 趋势可以先选 Lite。需要查看 Trae 国内版或国际版的本机 Token 历史，或导出 JSON 用量摘要，可以选 Full。两个版本可以同时安装，授权各自独立。</p></details>
+<p data-en="Choose Lite for everyday usage tracking, network speeds and system monitoring. Choose Full if you also want more in-app quota checks, automatic large file searches across your home folder or control over supported system services. Both editions can be installed together and keep separate permissions.">日常查看 AI 用量、网速和系统状态，可以选 Lite。如果还想在卡片内查询更多账号额度、自动查找个人主目录中的大文件，或管理支持的系统服务，可以选 Full。两版可以同时安装，授权各自独立。</p></details>
 <details><summary data-en="Which AI clients can I track?">能看到哪些 AI 客户端的用量？</summary>
 <p data-en="Choose your platform and edition under Supported AI clients. Check the labels below each name. Token history indicates a usage chart. Other clients may offer only quotas, credits, time in use or network speeds.">在「支持的 AI 客户端」里选择平台和版本，查看每个客户端下方的标签。标有「Token 历史」的支持用量趋势，其他客户端可能只提供额度、积分、使用时长或网速。</p></details>
 <details><summary data-en="Can I see multiple accounts for the same client?">一个客户端能同时查看多个账号吗？</summary>
