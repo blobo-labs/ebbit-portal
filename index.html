@@ -6,8 +6,8 @@
 <title>Ebbit · 适用于 macOS 和 Windows 的 AI 用量助手</title>
 <meta name="description" content="查看 AI 客户端的用量和 Token 历史趋势。了解 Mac 版 Lite、Full 和开发中的 Windows 版。">
 <link rel="icon" href="./assets/ebbit-icon.png">
-<link rel="stylesheet" href="./style.css?v=kiro-1">
-<script defer src="./site.js?v=kiro-1"></script>
+<link rel="stylesheet" href="./style.css?v=agents-1">
+<script defer src="./site.js?v=agents-1"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -88,7 +88,7 @@
 <thead><tr><th data-en="Feature">功能</th><th>Lite</th><th>Full</th></tr></thead>
 <tbody>
 <tr><th data-en="Live client network speeds">客户端实时网速</th><td data-en="Yes">支持</td><td data-en="Yes">支持</td></tr>
-<tr><th data-en="Local token history">本机 Token 历史趋势</th><td data-en="7 clients">7 个客户端</td><td data-en="9 clients">9 个客户端</td></tr>
+<tr><th data-en="Local token history">本机 Token 历史趋势</th><td data-en="9 clients">9 个客户端</td><td data-en="11 clients">11 个客户端</td></tr>
 <tr><th data-en="Trae CN and Global">Trae 国内版与国际版</th><td data-en="Account and quota">账号与额度</td><td data-en="Account, quota and token history">账号、额度和 Token 趋势</td></tr>
 <tr><th data-en="Export usage summaries">用量摘要导出</th><td data-en="No">不支持</td><td>JSON</td></tr>
 </tbody>
@@ -123,6 +123,7 @@
 <section class="wrap questions" aria-label="常见问题" data-label="Frequently asked questions">
 <div class="faq">
 <details><summary data-en="Do I need to uninstall Lite before installing Full on Mac?">在 Mac 上安装 Full 前需要卸载 Lite 吗？</summary><p data-en="No. You can keep both editions installed. Each manages its own permissions. Open Full to connect the clients you want to track.">不需要。两个版本可以同时安装，各自管理授权。打开 Full 后，请按提示连接需要查看的客户端。</p></details>
+<details><summary data-en="What do OpenCode, OpenClaw and Qoder show on Mac?">Mac 版能查看哪些 OpenCode、OpenClaw 和 Qoder 数据？</summary><p data-en="Lite and Full show daily tokens, top models and recorded costs from local OpenCode and OpenClaw sessions. Remote OpenClaw sessions are excluded. In Lite, allow usage access on the card if prompted. Sign in to Qoder separately to see personal and shared credits when available. Credits cannot be converted to tokens.">Lite 和 Full 都可以查看 OpenCode、OpenClaw 本机会话的每日 Token、常用模型和已记录费用。OpenClaw 远端会话不计入。Lite 如需授权，在对应卡片点击「用量授权」。Qoder 需单独登录官网查看个人积分和可用的共享积分，积分无法换算成 Token。</p></details>
 <details><summary data-en="What can I see for Kiro on Mac?">Mac 版能查看哪些 Kiro 数据？</summary><p data-en="Lite and Full show the latest plan, remaining credits and reset time recorded by Kiro IDE. In Lite, expand Kiro and choose Usage Access if prompted. If no record appears, open the usage panel in Kiro IDE and refresh Ebbit. Credits don’t provide a daily token count.">Lite 和 Full 可显示 Kiro IDE 最近记录的套餐、剩余积分和重置时间。Lite 如需授权，展开 Kiro 卡片，点「用量授权」。如果没有记录，先在 Kiro IDE 打开用量面板，再刷新 Ebbit。积分无法换算成每日 Token 数。</p></details>
 <details><summary data-en="How do Gemini, Microsoft Copilot and Claude Duet records work?">Gemini、Microsoft Copilot 和 Claude Duet 的记录来自哪里？</summary><p data-en="Gemini shows prompt counts cached on this Mac for today and the last seven days. Microsoft Copilot shows a masked local account record. Claude Duet shows Claude desktop quota records for reference. Limits are shared only for the same account and organization.">Gemini 显示本机缓存的今日和近 7 天提问次数。Microsoft Copilot 显示脱敏的本机账号记录。Claude Duet 展示 Claude 桌面版的额度记录作为参考，只有账号和组织一致时才共享额度。</p></details>
 <details><summary data-en="Why doesn’t my quota match my token count?">为什么额度和 Token 数量对不上？</summary><p data-en="Providers calculate quotas by plan, model or time window, sometimes across several devices. Local token history only covers records on this device. There is no direct conversion.">服务商按套餐、模型或时间窗口计算额度，可能包含其他设备的用量。Token 趋势只汇总本机可读取的记录，两者不能直接换算。</p></details>

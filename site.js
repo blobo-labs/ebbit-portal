@@ -77,8 +77,11 @@ const usageClients = [
   ["grok-bot", "Grok Bot", ["shared","shared","shared"]],
   ["doubao", "Doubao", ["link","member","member"]]
 ];
-// macOS desktop records only. These clients do not provide daily token history.
+// Additional macOS usage cards. History is independent of account credits.
 const macUsageClients = [
+  ["opencode", "OpenCode", ["models","models"], "mac"],
+  ["openclaw", "OpenClaw", ["models","models"], "mac"],
+  ["qoder", "Qoder", ["webCredits","webCredits"]],
   ["kiro", "Kiro", ["planCredits","planCredits"]],
   ["gemini", "Gemini", ["prompts","prompts"]],
   ["microsoft-copilot", "Microsoft Copilot", ["profile","profile"]],
@@ -113,12 +116,9 @@ const speedClients = [
   ["msty", "Msty Studio"],
   ["open-webui", "Open WebUI Desktop"],
   ["openchamber", "OpenChamber"],
-  ["openclaw", "OpenClaw"],
-  ["opencode", "OpenCode"],
   ["paseo", "Paseo"],
   ["perplexity", "Perplexity"],
   ["poe", "Poe"],
-  ["qoder", "Qoder"],
   ["superwhisper", "Superwhisper"],
   ["t3code", "T3 Code"],
   ["yuanbao", "Tencent Yuanbao"],
@@ -196,6 +196,7 @@ function renderCatalog() {
     yes: t("额度","Quota"), record: t("额度记录","Saved quota"), model: t("模型额度","Model quota"),
     balance: t("余额","Balance"), credits: t("积分","Credits"), shared: t("共享额度","Shared quota"),
     member: t("会员额度","Member quota"), link: t("额度官网入口","Quota link"),
+    models: t("模型与费用","Models and cost"), webCredits: t("官网积分","Web credits"),
     planCredits: t("套餐积分","Plan credits"), prompts: t("缓存提问次数","Cached prompts"),
     profile: t("账号记录","Local profile"), claudePlan: t("Claude 共享额度","Shared Claude quota")
   };
@@ -203,7 +204,7 @@ function renderCatalog() {
   const usage = [], traffic = [];
   for (const [id, name, byEdition, history] of items) {
     const quota = byEdition?.[platform];
-    const hasTokens = history === "all" || (history === "full-win" && platform !== 0);
+    const hasTokens = history === "all" || (history === "mac" && !windows) || (history === "full-win" && platform !== 0);
     const item = document.createElement("li");
     item.dataset.id = id;
     item.dataset.speed = windows ? "none" : builtInSpeed.has(id) ? "builtin" : "desktop";
