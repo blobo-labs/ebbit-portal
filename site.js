@@ -1,12 +1,14 @@
 // A fixed Sunday sample. Quota windows are independent of the local token totals.
 const demoClients = [
   {id:"codex", name:"ChatGPT / Codex", source:"Codex", accounts:[
-    {label:"Plus · A7F2", recorded:"14:30", limits:[[76,"12/27 17:00"],[54,"12/30 09:00"]], days:[136,68,192,147,224,98,168]},
-    {label:"Pro · 3C8B", recorded:"13:12", limits:[[35,"12/27 16:20"],[82,"01/01 12:00"]], days:[38,115,46,84,53,92,60]}
+    {label:"Pro · A7F2", recorded:"14:30", limits:[[76,"12/27 17:00"],[54,"12/30 09:00"]], days:[136,68,192,147,224,98,168]},
+    {label:"Plus · 3C8B", recorded:"13:12", limits:[[35,"12/27 16:20"],[82,"01/01 12:00"]], days:[38,115,46,84,53,92,60]},
+    {label:"Business · F681", recorded:"10:46", limits:[[94,"12/27 15:30"],[23,"12/28 08:00"]], days:[90,142,109,195,256,119,24]}
   ]},
   {id:"claude-code", name:"Claude", source:"Claude Code", accounts:[
     {label:"Pro · 75DE", recorded:"14:27", limits:[[62,"12/27 18:00"],[48,"12/29 09:00"]], days:[113,185,135,72,94,148,215]},
-    {label:"Max · 09A4", recorded:"11:54", limits:[[88,"12/27 15:45"],[71,"12/31 10:00"]], days:[58,36,102,32,61,95,49]}
+    {label:"Max · 09A4", recorded:"11:54", limits:[[88,"12/27 15:45"],[71,"12/31 10:00"]], days:[58,36,102,32,61,95,49]},
+    {label:"Free · 6CA0", limits:[], days:[8,2,0,7,2,5,3]}
   ]}
 ];
 const list = document.querySelector("#clients");
@@ -46,8 +48,13 @@ function render() {
     client.accounts.forEach(account=>{
       const group = document.createElement("div");
       group.className = "demo-account";
-      group.innerHTML = `<div class="line"><b>${account.label}</b><small>${t("记录于 ","Recorded ")}12/27 ${account.recorded}</small></div>
+      group.innerHTML = `<div class="line"><b>${account.label}</b>${account.recorded ? `<small>${t("记录于 ","Recorded ")}12/27 ${account.recorded}</small>` : ""}</div>
         <div>${t("今日 ","Today ")}${formatCount(account.days.at(-1)*1000)} Token</div>`;
+      if (!account.limits.length) {
+        const note = document.createElement("span");
+        note.textContent = t("免费版暂无可用的额度记录","No quota records for Free");
+        group.append(note);
+      }
       account.limits.forEach(([remaining,reset],i)=>{
         const row = document.createElement("div");
         row.className = "window";

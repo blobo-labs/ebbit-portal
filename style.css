@@ -43,8 +43,9 @@ small { color:#79746e; font-size:12px }
 .source-note { font-size:12px; padding-bottom:8px; border-bottom:1px solid var(--rule) }
 .local-total { margin-top:9px }
 .local-total b,.demo-account b { color:var(--ink) }
-.demo-account { display:grid; gap:3px; margin:10px 0 }
-.demo-account b { font-size:14px }
+.demo-account { display:grid; gap:3px; line-height:1.4; margin:9px 0 }
+.demo-account b { font-size:14px; font-weight:640 }
+.demo-account + .demo-account { padding-top:8px; border-top:1px solid #f1eee9 }
 .window { display:grid; grid-template-columns:45px minmax(40px,105px) 1fr auto; gap:8px; align-items:center; font-size:12px }
 .window .track { max-width:105px }
 .show-trend { display:flex; align-items:center; justify-content:end; gap:6px; width:100%; padding:9px 0; border:none; border-top:1px solid var(--rule); background:none; font-size:13px; font-weight:600 }
@@ -135,6 +136,7 @@ footer .brand { font-size:19px }
   .window { grid-template-columns:auto 1fr auto auto; gap:6px; font-size:11px }
   .demo-account small,.source-note { font-size:11px }
   #trend { padding:12px }
+  #accounts { display:grid; grid-template-columns:1fr 1fr }
   #metrics div { flex:1 0 42% }
   #bars small { font-size:10px }
   .panel { padding:10px }
