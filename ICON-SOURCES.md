@@ -49,7 +49,7 @@
 
 ## 用量分组
 
-Mac 上的 ChatGPT / Codex 合并项使用 [OpenAI 官方标志](https://openai.com/brand/)。单独的 Codex 预览使用独立图标。其他应用资源见 [README](README.md)。
+Mac 上的 ChatGPT / Codex 合并项使用 [OpenAI 官方标志](https://openai.com/brand/)。单独的 Codex 预览使用独立图标。
 
 | 产品 | 官网 |
 |---|---|
@@ -66,3 +66,24 @@ Mac 上的 ChatGPT / Codex 合并项使用 [OpenAI 官方标志](https://openai.
 | trae-intl | [产品官网](https://www.trae.ai/) |
 | workbuddy | [产品官网](https://www.workbuddy.cn/) |
 | workbuddy-ai | [产品官网](https://www.workbuddy.ai/) |
+
+### 用量客户端图标来源
+
+使用 macOS 系统实际显示的应用图标。Codex 取自签名应用中的 `Contents/Resources/icon-codex-light.png`。核对时使用 `codesign --verify --strict` 验证应用签名。应用版本代表本次核对的本机来源。第三方图标归各自权利人所有。
+
+| 文件名 | 应用 | 版本 | 包标识 |
+|---|---|---|---|
+| `codex.png` | ChatGPT | 26.1218.51550 | `com.openai.codex` |
+| `claude-code.png` | Claude | 20.3155.1 | `com.anthropic.claudefordesktop` |
+| `antigravity.png` | Antigravity | 2.43.1 | `com.google.antigravity` |
+| `codebuddy.png` | CodeBuddy CN | 5.1.1 | `com.tencent.codebuddycn` |
+| `dsh.png` | DeepSeek Harness | 0.3.0-rc.5 | `com.deepseek.dsh` |
+| `doubao.png` | Doubao | 2.42.12 | `com.bot.pc.doubao` |
+| `grok-bot.png` | Grok Bot | 1.15.1 | `com.anysphere.sand` |
+| `grok-build.png` | Grok Build | 3.36.4 | `com.todesktop.230313mzl4w4u92` |
+| `trae.png` | Trae CN | 3.4.45 | `cn.trae.app` |
+| `trae-intl.png` | Trae | 3.6.38 | `com.trae.app` |
+| `workbuddy-ai.png` | WorkBuddy AI | 5.13.4 | `com.workbuddy.workbuddy-ai` |
+| `workbuddy.png` | WorkBuddy | 5.13.2 | `com.tencent.workbuddy.mac` |
+
+Trae 国内版和国际版使用同一图案。WorkBuddy 和 WorkBuddy AI 也使用同一图案。Grok Bot 与 Grok Build 须分别保留独立资源。
