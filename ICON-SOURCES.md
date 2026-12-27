@@ -1,0 +1,68 @@
+# 桌面客户端图标与产品链接
+
+核对日期为 2026-12-28（北京时间）。应用名称、标志及图标的权利归各自权利人。资源仅用于识别对应产品。Mac 包图标来自版本所列的应用资源。发布前请核对各厂商的品牌使用条件。
+
+## 仅网速分组
+
+| 产品官网 | 本地 PNG | 资源依据 |
+|---|---|---|
+| [AionUi](https://www.aionui.com/) | `aionui.png` | [2.2.2](https://static.aionui.com/releases/latest-mac.yml) · AionUi.app · com.aionui.app |
+| [Amp](https://ampcode.com/) | `amp.png` | [1.0 (1877)](https://static.ampcode.com/mac/appcast.xml) · Amp.app · com.ampcode.amp.macos |
+| [AnythingLLM](https://anythingllm.com/) | `anythingllm.png` | [1.21.0](https://cdn.anythingllm.com/latest/version.txt) · AnythingLLM.app · com.anythingllm |
+| [LM Studio Bionic](https://lmstudio.ai/) | `lm-studio-bionic.png` | [1.2.9-2](https://versions-prod.lmstudio.ai/update/bionic/darwin/arm64) · Bionic.app · ai.elementlabs.bionic |
+| [BoltAI](https://boltai.com/) | `boltai.png` | [3.2.2](https://updates.boltai.com/appcast.xml) · BoltAI.app · co.podzim.boltai-mobile |
+| [Chatbox AI](https://chatboxai.app/) | `chatbox.png` | [1.25.2](https://download.chatboxai.app/releases/latest-mac.yml) · Chatbox.app · xyz.chatboxapp.app |
+| [智谱清言](https://chatglm.cn/) | `chatglm.png` | [2.0.9](https://sfile.chatglm.cn/apk/xinyu/windows/latest-mac.yml) · 智谱清言.app · com.zhipu.chatglm |
+| [ChatWise](https://chatwise.app/) | `chatwise.png` | [26.9.1](https://releases.chatwise.app/releases) · ChatWise.app · app.chatwise |
+| [Cherry Studio](https://www.cherryai.com.cn/) | `cherry-studio.png` | [2.2.12](https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.12) · Cherry Studio.app · com.kangfenmao.CherryStudio |
+| [Claude Duet](https://claude.com/) | `claude-duet.png` | [1.261226 (51979285618)](https://downloads.claude.ai/claude-duet/mac/appcast.xml) · Aibo.app · com.anthropic.aibo.macOS |
+| [Cline Desktop](https://cline.bot/) | `cline.png` | [0.0.52](https://github.com/cline/cline/releases/tag/desktop-v0.0.52) · Cline.app · bot.cline.app |
+| [Devin Desktop](https://devin.ai/) | `devin.png` | [3.18.13](https://devin.ai/download) · Devin.app · com.exafunction.windsurf |
+| [Gemini](https://gemini.google.com/) | `gemini.png` | [1.159.5.1849](https://gemini.google/release-notes/) · Gemini.app · com.google.GeminiMacOS |
+| [goose](https://goose-docs.ai/) | `goose.png` | [1.64.0](https://github.com/aaif-goose/goose/releases/tag/v1.64.0) · Goose.app · com.electron.goose |
+| [Granola](https://www.granola.ai/) | `granola.png` | [7.971.5](https://api.granola.ai/v1/check-for-update/latest-mac.yml) · Granola.app · com.granola.app |
+| [Hermes Desktop](https://hermesagent.com/) | `hermes-desktop.png` | [1.1.1](https://hermes-assets.nousresearch.com/releases/darwin/stable/stable-mac.yml) · Hermes Agent.app · com.nousresearch.hermes-bundled |
+| [Jan](https://www.jan.ai/) | `jan.png` | [0.8.8](https://github.com/janhq/jan/releases/tag/v0.8.8) · Jan.app · jan.ai.app |
+| [Kilo Desktop](https://kilo.ai/) | `kilo.png` | [1.0.3](https://kilo.ai/) · Kilo.app · ai.kilo.desktop |
+| [Kimi](https://www.kimi.com/) | `kimi.png` | [3.2.35](https://www.kimi.com/products/download) · Kimi.app · com.moonshot.kimichat |
+| [Kiro](https://kiro.dev/) | `kiro.png` | 本机 Kiro.app · dev.kiro.desktop · 1.7.76 |
+| [LM Studio](https://lmstudio.ai/) | `lm-studio.png` | [0.4.32-3](https://versions-prod.lmstudio.ai/update/darwin/arm64/0.4.32) · LM Studio.app · ai.elementlabs.lmstudio |
+| [LobeHub](https://lobehub.com/) | `lobehub.png` | [2.3.12](https://github.com/lobehub/lobehub/releases/tag/v2.3.12) · LobeHub.app · com.lobehub.lobehub-desktop |
+| [MacWhisper](https://www.macwhisper.com/) | `macwhisper.png` | [16.4](https://macwhisper-site.vercel.app/appcast.xml) · MacWhisper.app · com.goodsnooze.MacWhisper |
+| [Microsoft Copilot](https://copilot.com/) | `microsoft-copilot.png` | [159.0.4402.72](https://www.microsoft.com/en-us/copilot/download-copilot-app) · Copilot.app · com.microsoft.m365copilot |
+| [Mistral Vibe](https://mistral.ai/) | `vibe.png` | [1.14.0](https://storage.googleapis.com/mistralai-ci-desktop-app/latest-mac.yml) · Vibe.app · ai.mistral.lechat.desktop |
+| [Msty Studio](https://msty.ai/) | `msty.png` | [3.0.3](https://next-assets.msty.studio/app/latest/v3/mac/latest-mac.yml) · MstyStudio.app · MstyStudio |
+| [Open WebUI Desktop](https://openwebui.com/) | `open-webui.png` | [0.1.4](https://github.com/open-webui/desktop/releases/tag/v0.1.4) · Open WebUI.app · com.openwebui.desktop |
+| [OpenChamber](https://openchamber.dev/) | `openchamber.png` | [2.12.1](https://github.com/openchamber/openchamber/releases/tag/v2.12.1) · OpenChamber.app · dev.openchamber.desktop |
+| [OpenClaw](https://openclaw.ai/) | `openclaw.png` | [2026.12.21](https://github.com/openclaw/openclaw/releases/tag/v2026.12.21) · OpenClaw.app · ai.openclaw.mac |
+| [OpenCode](https://opencode.ai/) | `opencode.png` | [2.6.7](https://opencode.ai/update/api/latest/desktop/opencode/latest-mac.yml) · OpenCode.app · ai.opencode.desktop |
+| [Paseo](https://paseo.sh/) | `paseo.png` | [0.22.4](https://github.com/getpaseo/paseo/releases/tag/v0.22.4) · Paseo.app · sh.paseo.desktop |
+| [Perplexity](https://www.perplexity.ai/) | `perplexity.png` | [26.51.1](https://macos-download.perplexity.ai/appcast.xml) · Perplexity.app · ai.perplexity.macv3 |
+| [Poe](https://poe.com/) | `poe.png` | [1.1.48](https://poe.com/) · Poe.app · com.quora.poe.electron |
+| [Qoder](https://qoder.com/) | `qoder.png` | [0.6.12](https://qoder.com/download) · Qoder.app · com.qoder.app |
+| [Superwhisper](https://superwhisper.com/) | `superwhisper.png` | [3.9.1](https://builds.superwhisper.com/appcast-v2.xml) · superwhisper.app · com.superduper.superwhisper |
+| [T3 Code](https://t3.codes/) | `t3code.png` | [0.1.18](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18) · T3 Code (Beta).app · com.t3tools.t3code |
+| [腾讯元宝](https://yuanbao.tencent.com/) | `yuanbao.png` | [2.98.0.607](https://yuanbao.tencent.com/) · 元宝.app · com.tencent.yuanbao |
+| [Warp](https://www.warp.dev/) | `warp.png` | [2026.12.16 stable_00](https://releases.warp.dev/channel_versions.json) · Warp.app · dev.warp.Warp-Stable |
+| [Wispr Flow](https://wisprflow.ai/) | `wispr-flow.png` | [1.6.1959](https://dl.wisprflow.com/wispr-flow/darwin/arm64/RELEASES.json) · Wispr Flow.app · com.electron.wispr-flow |
+| [Zed](https://zed.dev/) | `zed.png` | [1.33.0](https://zed.dev/download) · Zed.app · dev.zed.Zed |
+
+## 用量分组
+
+Mac 上的 ChatGPT / Codex 合并项使用 [OpenAI 官方标志](https://openai.com/brand/)。单独的 Codex 预览使用独立图标。其他应用资源见 [README](README.md)。
+
+| 产品 | 官网 |
+|---|---|
+| antigravity | [产品官网](https://antigravity.google/) |
+| chatgpt | [产品官网](https://chatgpt.com/) |
+| claude-code | [产品官网](https://claude.com/) |
+| codebuddy | [产品官网](https://www.codebuddy.cn/) |
+| codex | [产品官网](https://openai.com/) |
+| doubao | [产品官网](https://www.doubao.com/) |
+| dsh | [产品官网](https://www.deepseek.com/) |
+| grok-bot | [产品官网](https://grok.com/) |
+| grok-build | [产品官网](https://grok.com/) |
+| trae | [产品官网](https://www.trae.cn/) |
+| trae-intl | [产品官网](https://www.trae.ai/) |
+| workbuddy | [产品官网](https://www.workbuddy.cn/) |
+| workbuddy-ai | [产品官网](https://www.workbuddy.ai/) |

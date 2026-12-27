@@ -1,0 +1,30 @@
+# macOS 和编辑器产生的本机文件
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*~
+
+# 本机配置与预览工具缓存
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
+
+# 本机核查记录、截图和浏览器测试输出
+/desktop-audit-????-??-??.md
+/screenshots/
+/playwright-report/
+/test-results/
+
+# 官网不托管安装包
+*.dmg
+*.pkg
+*.msi
+*.exe
+*.app/
