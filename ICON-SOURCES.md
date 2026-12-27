@@ -2,7 +2,7 @@
 
 核对日期为 2026-12-28（北京时间）。应用名称、标志及图标的权利归各自权利人。资源仅用于识别对应产品。Mac 包图标来自版本所列的应用资源。发布前请核对各厂商的品牌使用条件。
 
-## 仅网速分组
+## 桌面应用图标
 
 | 产品官网 | 本地 PNG | 资源依据 |
 |---|---|---|
@@ -46,6 +46,10 @@
 | [Warp](https://www.warp.dev/) | `warp.png` | [2026.12.16 stable_00](https://releases.warp.dev/channel_versions.json) · Warp.app · dev.warp.Warp-Stable |
 | [Wispr Flow](https://wisprflow.ai/) | `wispr-flow.png` | [1.6.1959](https://dl.wisprflow.com/wispr-flow/darwin/arm64/RELEASES.json) · Wispr Flow.app · com.electron.wispr-flow |
 | [Zed](https://zed.dev/) | `zed.png` | [1.33.0](https://zed.dev/download) · Zed.app · dev.zed.Zed |
+
+## 命令行及编辑器扩展图标
+
+GitHub Copilot 的 `copilot.png` 和 Qwen Code 的 `qwen.png` 沿用 Ebbit 内置图标。[授权与来源](assets/icons-license.txt)随资源保留。这两项仅展示用量。
 
 ## 用量分组
 

@@ -79,6 +79,12 @@ const usageClients = [
 ];
 // Additional macOS usage cards. History is independent of account credits.
 const macUsageClients = [
+  ["hermes-desktop", "Hermes Desktop", ["models","models"], "mac"],
+  ["cline", "Cline Desktop", ["cost","cost"], "mac"],
+  ["kilo", "Kilo Desktop", ["cost","cost"], "mac"],
+  ["copilot", "GitHub Copilot", ["cliUsage","cliUsage"], "mac"],
+  ["qwen", "Qwen Code", [null,null], "mac"],
+  ["kimi", "Kimi / Kimi Code", [null,null], "mac"],
   ["opencode", "OpenCode", ["models","models"], "mac"],
   ["openclaw", "OpenClaw", ["models","models"], "mac"],
   ["qoder", "Qoder", ["webCredits","webCredits"]],
@@ -87,6 +93,7 @@ const macUsageClients = [
   ["microsoft-copilot", "Microsoft Copilot", ["profile","profile"]],
   ["claude-duet", "Claude Duet", ["claudePlan","claudePlan"]]
 ];
+const usageOnly = new Set(["copilot","qwen"]);
 const builtInSpeed = new Set(["claude-code","codex","workbuddy","workbuddy-ai","codebuddy","trae","trae-intl","dsh","doubao"]);
 const namesZh = {trae:"Trae 国内版", "trae-intl":"Trae 国际版", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
 // Desktop bundles are eligible after signature recognition. CLI-only and
@@ -101,14 +108,10 @@ const speedClients = [
   ["chatglm", "ChatGLM"],
   ["chatwise", "ChatWise"],
   ["cherry-studio", "Cherry Studio"],
-  ["cline", "Cline Desktop"],
   ["devin", "Devin Desktop"],
   ["goose", "goose"],
   ["granola", "Granola"],
-  ["hermes-desktop", "Hermes Desktop"],
   ["jan", "Jan"],
-  ["kilo", "Kilo Desktop"],
-  ["kimi", "Kimi"],
   ["lm-studio", "LM Studio"],
   ["lobehub", "LobeHub"],
   ["macwhisper", "MacWhisper"],
@@ -128,6 +131,8 @@ const speedClients = [
 ];
 // Keep client links on official homepages, including shared brand domains.
 const officialSites = {
+  "qwen": "https://github.com/QwenLM/qwen-code",
+  "copilot": "https://github.com/features/copilot",
   "aionui": "https://www.aionui.com/",
   "amp": "https://ampcode.com/",
   "antigravity": "https://antigravity.google/",
@@ -196,6 +201,7 @@ function renderCatalog() {
     yes: t("额度","Quota"), record: t("额度记录","Saved quota"), model: t("模型额度","Model quota"),
     balance: t("余额","Balance"), credits: t("积分","Credits"), shared: t("共享额度","Shared quota"),
     member: t("会员额度","Member quota"), link: t("额度官网入口","Quota link"),
+    cost: t("记录费用","Recorded cost"), cliUsage: t("CLI 积分消耗","CLI credits used"),
     models: t("模型与费用","Models and cost"), webCredits: t("官网积分","Web credits"),
     planCredits: t("套餐积分","Plan credits"), prompts: t("缓存提问次数","Cached prompts"),
     profile: t("账号记录","Local profile"), claudePlan: t("Claude 共享额度","Shared Claude quota")
@@ -207,7 +213,7 @@ function renderCatalog() {
     const hasTokens = history === "all" || (history === "mac" && !windows) || (history === "full-win" && platform !== 0);
     const item = document.createElement("li");
     item.dataset.id = id;
-    item.dataset.speed = windows ? "none" : builtInSpeed.has(id) ? "builtin" : "desktop";
+    item.dataset.speed = windows || usageOnly.has(id) ? "none" : builtInSpeed.has(id) ? "builtin" : "desktop";
     const title = t(namesZh[id] || name, name);
     const icon = document.createElement("picture");
     const image = new Image(36, 36);
@@ -234,11 +240,12 @@ function renderCatalog() {
       badge.textContent = text;
       features.append(badge);
     }
-    if (!windows) {
+    if (item.dataset.speed !== "none") {
       tag(builtInSpeed.has(id) ? t("网速","Speed") : t("桌面版网速","Desktop speed"), "speed");
     }
     if (quota) tag(quotas[quota], ["link", "profile", "prompts"].includes(quota) ? "external" : "quota");
-    if (hasTokens) tag(combined ? t("Codex Token 历史","Codex token history") : t("Token 历史","Token history"), "history");
+    if (id === "kimi") tag(t("Kimi Code Token 历史","Kimi Code token history"), "history");
+    else if (hasTokens) tag(combined ? t("Codex Token 历史","Codex token history") : t("Token 历史","Token history"), "history");
     item.append(label, features);
     usage.push(item);
   }
