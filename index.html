@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebbit · 适用于 macOS 和 Windows 的 AI 用量助手</title>
+<meta name="description" content="查看 AI 客户端的用量和 Token 历史趋势。了解 Mac 版 Lite、Full 和开发中的 Windows 版。">
+<link rel="icon" href="./assets/ebbit-icon.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./site.js"></script>
+</head>
+<body id="top">
+<header class="wrap">
+<a class="brand" href="#top"><img width="36" height="36" src="./assets/ebbit-icon.png" alt="">Ebbit</a>
+<nav>
+<a href="#support" data-en="Clients">支持的客户端</a>
+<a href="#features" data-en="Features">功能</a>
+<a href="#compare" data-en="Compare">版本对比</a>
+<button id="language" type="button" aria-label="Switch to English" lang="en">English</button>
+<a class="navbutton" href="#download"><b data-en="Download">下载</b> ↓</a>
+</nav>
+</header>
+<main>
+<section class="hero" id="demo">
+<svg id="waves" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="wrap split">
+<div class="intro">
+<p class="kicker"><i></i><span data-en="macOS · Windows in development">macOS · Windows 版开发中</span></p>
+<h1><span data-en="Your AI usage,">AI 用了多少，</span><br><em data-en="at a glance.">一看就知道。</em></h1>
+<p class="lead" data-en="See remaining quotas and live network speeds in your Mac menu bar. Track daily token usage across your AI tools.">在 Mac 菜单栏查看剩余额度和实时网速，按天回顾各个 AI 客户端的 Token 用量。</p>
+<div class="links"><a href="#support" class="primary"><b data-en="Explore clients">查看支持的客户端</b> ↓</a><a href="#compare"><b data-en="Compare editions">版本对比</b> →</a></div>
+</div>
+<div class="preview">
+<div class="panel">
+<div class="titlebar"><div class="lights" aria-hidden="true"></div><strong data-en="AI clients">AI 客户端</strong><small data-en="Sample data">示例数据</small></div>
+<div id="clients" role="group" aria-label="切换客户端" data-label="Switch clients"></div>
+<div class="chart">
+<div class="line"><strong id="chart-title">Token 历史趋势</strong><select id="period" aria-label="时间范围" data-label="Time range"><option value="7" data-en="7 days">近 7 天</option><option value="14" data-en="14 days">近 14 天</option></select></div>
+<div class="sum" aria-live="polite"><b id="total"></b> <span data-en="tokens">Token</span></div>
+<div id="bars"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="support" class="wrap section">
+<div class="section-heading">
+<h2 data-en="Supported AI clients">支持的 AI 客户端</h2>
+</div>
+<div id="platforms" role="group" aria-label="选择版本" data-label="Choose an edition">
+<button aria-pressed="true">Mac · Lite</button>
+<button aria-pressed="false">Mac · Full</button>
+<button aria-pressed="false">Windows</button>
+</div>
+<div id="catalog">
+<ul id="usage-grid" aria-label="用量客户端" data-label="Usage clients"></ul>
+<section id="speed-group">
+<h3 data-en="Desktop apps · Live speed only">桌面版 · 仅支持实时网速</h3>
+<ul id="speed-list"></ul>
+</section>
+</div>
+</section>
+<section id="features" class="wrap section">
+<div class="section-heading"><h2 data-en="More tools for your Mac">Mac 上的更多实用功能</h2></div>
+<div class="features">
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M8 15l4-5 3 2 5-7"/></svg>
+<h3 data-en="Token history">Token 历史趋势</h3><p data-en="Review weekly, monthly and yearly trends for input tokens, output tokens and cache hit rates.">按周、月或年回顾用量，分别查看输入、输出和缓存命中率。</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l4 2"/></svg>
+<h3 data-en="Quotas and resets">额度与重置时间</h3><p data-en="Check remaining quotas and reset times by account before starting a long task.">按账号查看剩余额度和下次重置时间，提前安排耗时任务。</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4L3 8m4-4 4 4m6-4v16l-4-4m4 4 4-4"/></svg>
+<h3 data-en="Live network speeds">客户端实时网速</h3><p data-en="Pin supported clients to the menu bar to see their upload and download speeds separately.">把常用客户端固定在菜单栏，分开查看上传和下载速度。</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M11 10v10"/></svg>
+<h3 data-en="Daily traffic widget">今日 AI 流量小组件</h3><p data-en="See today’s traffic totals and the three busiest clients on your desktop.">在桌面查看当天的流量合计，以及用量最高的三个客户端。</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+<h3 data-en="System monitor">系统监控</h3><p data-en="Check CPU, GPU and memory usage. Open memory details to spot demanding apps.">查看 CPU、GPU 和内存占用，展开内存详情找出占用较高的应用。</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6m-3-3v6"/></svg>
+<h3 data-en="App management">应用管理</h3><p data-en="Check how much space apps and related files use. Review what to remove before uninstalling.">查看应用和关联文件占用的空间，卸载前逐项核对要清理的内容。</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></svg>
+<h3 data-en="Startup items">开机管理</h3><p data-en="Review login items by app and turn off the ones you no longer need.">按应用查看登录时自动启动的项目，关闭不需要的启动项。</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9l5 5v2M4 4v16h6M13 4v5h5M12 16a4 4 0 1 0 8 0 4 4 0 1 0-8 0m7 3 3 3"/></svg>
+<h3 data-en="Large file search">大文件查询</h3><p data-en="Filter files by size and reveal large videos, installers and archives in Finder.">按大小筛选文件，在访达中定位占空间的视频、安装包和归档。</p></article>
+</div>
+</section>
+<section id="compare" class="wrap section">
+<div class="section-heading"><h2 data-en="Lite or Full for Mac?">Mac 上选 Lite 还是 Full？</h2>
+<p data-en="Both editions show usage in the menu bar. Full adds local token history for both Trae editions.">两个版本都可以在菜单栏查看用量。Full 还支持 Trae 两个版本的本机 Token 历史。</p></div>
+<table>
+<thead><tr><th data-en="Feature">功能</th><th>Lite</th><th>Full</th></tr></thead>
+<tbody>
+<tr><th data-en="Live client network speeds">客户端实时网速</th><td data-en="Yes">支持</td><td data-en="Yes">支持</td></tr>
+<tr><th data-en="Local token history">本机 Token 历史趋势</th><td data-en="7 clients">7 个客户端</td><td data-en="9 clients">9 个客户端</td></tr>
+<tr><th data-en="Trae CN and Global">Trae 国内版与国际版</th><td data-en="Account and quota">账号与额度</td><td data-en="Account, quota and token history">账号、额度和 Token 趋势</td></tr>
+<tr><th data-en="Export usage summaries">用量摘要导出</th><td data-en="No">不支持</td><td>JSON</td></tr>
+</tbody>
+</table>
+</section>
+<section id="full" class="wrap section">
+<div class="get">
+<div><img src="./assets/ebbit-icon.png" width="62" height="62" alt="">
+<h2>Ebbit Full</h2>
+<p data-en="See how many tokens you use each day in Trae. Full counts project activity stored on this Mac, separately for Trae CN and Trae Global.">想看 Trae 每天用了多少 Token？Full 可以按天汇总这台 Mac 上保留的项目记录，分别展示国内版和国际版的用量。</p>
+<p data-en="Deleted or inaccessible records are excluded. Installing Full cannot recover missing history.">已删除或无法读取的记录不会出现在趋势中。安装 Full 无法恢复缺失的历史。</p></div>
+<div class="example">
+<div class="line"><img src="./assets/trae.png" alt="" width="30" height="30"><strong>Trae CN</strong><small data-en="Sample data">示例数据</small></div>
+<p data-en="Tokens over the last 7 days">近 7 天 · Token 用量</p>
+<b id="trae-total"></b>
+<div class="spark" aria-hidden="true"></div>
+</div>
+</div>
+</section>
+<section id="windows" class="wrap section">
+<div class="section-heading"><h2>Ebbit for Windows</h2>
+<p data-en="The Windows edition is in development. It includes a desktop overlay, a system tray icon and local token history for nine clients, including both Trae editions.">Windows 版正在开发中，支持桌面浮窗和系统托盘。可查看 9 个客户端的本机 Token 历史，包括 Trae 国内版和国际版。</p></div>
+</section>
+<section id="download" class="wrap">
+<div class="download-heading"><h2 data-en="Download Ebbit">下载 Ebbit</h2></div>
+<div class="editions">
+<div><strong>Ebbit Lite</strong><small data-en="macOS 15 or later">macOS 15 及以上</small><span data-en="Not available yet">暂未开放</span></div>
+<div><strong>Ebbit Full</strong><small data-en="macOS 15 or later">macOS 15 及以上</small><span data-en="Not available yet">暂未开放</span></div>
+<div><strong>Ebbit for Windows</strong><small>Windows</small><span data-en="In development">开发中</span></div>
+</div>
+</section>
+<section class="wrap questions" aria-label="常见问题" data-label="Frequently asked questions">
+<div class="faq">
+<details><summary data-en="Do I need to uninstall Lite before installing Full on Mac?">在 Mac 上安装 Full 前需要卸载 Lite 吗？</summary><p data-en="No. You can keep both editions installed. Each manages its own permissions. Open Full to connect the clients you want to track.">不需要。两个版本可以同时安装，各自管理授权。打开 Full 后，请按提示连接需要查看的客户端。</p></details>
+<details><summary data-en="Why doesn’t my quota match my token count?">为什么额度和 Token 数量对不上？</summary><p data-en="Providers calculate quotas by plan, model or time window, sometimes across several devices. Local token history only covers records on this device. There is no direct conversion.">服务商按套餐、模型或时间窗口计算额度，可能包含其他设备的用量。Token 趋势只汇总本机可读取的记录，两者不能直接换算。</p></details>
+<details><summary data-en="Does Ebbit upload my conversations?">我的对话会上传吗？</summary><p data-en="Ebbit calculates usage locally and does not upload conversations. If you enable online checks, your provider receives the information needed to check your account, plan or quota.">Ebbit 在本机统计用量，不上传对话正文。选择在线查询后，对应服务商会收到查询账号、套餐或额度所需的信息。</p></details>
+</div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="./assets/ebbit-icon.png" alt="" width="26" height="26">Ebbit</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+</body>
+</html>
