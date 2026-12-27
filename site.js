@@ -77,6 +77,13 @@ const usageClients = [
   ["grok-bot", "Grok Bot", ["shared","shared","shared"]],
   ["doubao", "Doubao", ["link","member","member"]]
 ];
+// macOS desktop records only. These clients do not provide daily token history.
+const macUsageClients = [
+  ["kiro", "Kiro", ["planCredits","planCredits"]],
+  ["gemini", "Gemini", ["prompts","prompts"]],
+  ["microsoft-copilot", "Microsoft Copilot", ["profile","profile"]],
+  ["claude-duet", "Claude Duet", ["claudePlan","claudePlan"]]
+];
 const builtInSpeed = new Set(["claude-code","codex","workbuddy","workbuddy-ai","codebuddy","trae","trae-intl","dsh","doubao"]);
 const namesZh = {trae:"Trae 国内版", "trae-intl":"Trae 国际版", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
 // Desktop bundles are eligible after signature recognition. CLI-only and
@@ -91,21 +98,17 @@ const speedClients = [
   ["chatglm", "ChatGLM"],
   ["chatwise", "ChatWise"],
   ["cherry-studio", "Cherry Studio"],
-  ["claude-duet", "Claude Duet"],
   ["cline", "Cline Desktop"],
   ["devin", "Devin Desktop"],
-  ["gemini", "Gemini"],
   ["goose", "goose"],
   ["granola", "Granola"],
   ["hermes-desktop", "Hermes Desktop"],
   ["jan", "Jan"],
   ["kilo", "Kilo Desktop"],
   ["kimi", "Kimi"],
-  ["kiro", "Kiro"],
   ["lm-studio", "LM Studio"],
   ["lobehub", "LobeHub"],
   ["macwhisper", "MacWhisper"],
-  ["microsoft-copilot", "Microsoft Copilot"],
   ["vibe", "Mistral Vibe"],
   ["msty", "Msty Studio"],
   ["open-webui", "Open WebUI Desktop"],
@@ -192,9 +195,11 @@ function renderCatalog() {
   const quotas = {
     yes: t("额度","Quota"), record: t("额度记录","Saved quota"), model: t("模型额度","Model quota"),
     balance: t("余额","Balance"), credits: t("积分","Credits"), shared: t("共享额度","Shared quota"),
-    member: t("会员额度","Member quota"), link: t("额度官网入口","Quota link")
+    member: t("会员额度","Member quota"), link: t("额度官网入口","Quota link"),
+    planCredits: t("套餐积分","Plan credits"), prompts: t("缓存提问次数","Cached prompts"),
+    profile: t("账号记录","Local profile"), claudePlan: t("Claude 共享额度","Shared Claude quota")
   };
-  const items = windows ? usageClients : usageClients.concat(speedClients);
+  const items = windows ? usageClients : usageClients.concat(macUsageClients, speedClients);
   const usage = [], traffic = [];
   for (const [id, name, byEdition, history] of items) {
     const quota = byEdition?.[platform];
@@ -231,7 +236,7 @@ function renderCatalog() {
     if (!windows) {
       tag(builtInSpeed.has(id) ? t("网速","Speed") : t("桌面版网速","Desktop speed"), "speed");
     }
-    if (quota) tag(quotas[quota], quota === "link" ? "external" : "quota");
+    if (quota) tag(quotas[quota], ["link", "profile", "prompts"].includes(quota) ? "external" : "quota");
     if (hasTokens) tag(combined ? t("Codex Token 历史","Codex token history") : t("Token 历史","Token history"), "history");
     item.append(label, features);
     usage.push(item);

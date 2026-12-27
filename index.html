@@ -6,8 +6,8 @@
 <title>Ebbit · 适用于 macOS 和 Windows 的 AI 用量助手</title>
 <meta name="description" content="查看 AI 客户端的用量和 Token 历史趋势。了解 Mac 版 Lite、Full 和开发中的 Windows 版。">
 <link rel="icon" href="./assets/ebbit-icon.png">
-<link rel="stylesheet" href="./style.css">
-<script defer src="./site.js"></script>
+<link rel="stylesheet" href="./style.css?v=kiro-1">
+<script defer src="./site.js?v=kiro-1"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -123,6 +123,8 @@
 <section class="wrap questions" aria-label="常见问题" data-label="Frequently asked questions">
 <div class="faq">
 <details><summary data-en="Do I need to uninstall Lite before installing Full on Mac?">在 Mac 上安装 Full 前需要卸载 Lite 吗？</summary><p data-en="No. You can keep both editions installed. Each manages its own permissions. Open Full to connect the clients you want to track.">不需要。两个版本可以同时安装，各自管理授权。打开 Full 后，请按提示连接需要查看的客户端。</p></details>
+<details><summary data-en="What can I see for Kiro on Mac?">Mac 版能查看哪些 Kiro 数据？</summary><p data-en="Lite and Full show the latest plan, remaining credits and reset time recorded by Kiro IDE. In Lite, expand Kiro and choose Usage Access if prompted. If no record appears, open the usage panel in Kiro IDE and refresh Ebbit. Credits don’t provide a daily token count.">Lite 和 Full 可显示 Kiro IDE 最近记录的套餐、剩余积分和重置时间。Lite 如需授权，展开 Kiro 卡片，点「用量授权」。如果没有记录，先在 Kiro IDE 打开用量面板，再刷新 Ebbit。积分无法换算成每日 Token 数。</p></details>
+<details><summary data-en="How do Gemini, Microsoft Copilot and Claude Duet records work?">Gemini、Microsoft Copilot 和 Claude Duet 的记录来自哪里？</summary><p data-en="Gemini shows prompt counts cached on this Mac for today and the last seven days. Microsoft Copilot shows a masked local account record. Claude Duet shows Claude desktop quota records for reference. Limits are shared only for the same account and organization.">Gemini 显示本机缓存的今日和近 7 天提问次数。Microsoft Copilot 显示脱敏的本机账号记录。Claude Duet 展示 Claude 桌面版的额度记录作为参考，只有账号和组织一致时才共享额度。</p></details>
 <details><summary data-en="Why doesn’t my quota match my token count?">为什么额度和 Token 数量对不上？</summary><p data-en="Providers calculate quotas by plan, model or time window, sometimes across several devices. Local token history only covers records on this device. There is no direct conversion.">服务商按套餐、模型或时间窗口计算额度，可能包含其他设备的用量。Token 趋势只汇总本机可读取的记录，两者不能直接换算。</p></details>
 <details><summary data-en="Does Ebbit upload my conversations?">我的对话会上传吗？</summary><p data-en="Ebbit calculates usage locally and does not upload conversations. If you enable online checks, your provider receives the information needed to check your account, plan or quota.">Ebbit 在本机统计用量，不上传对话正文。选择在线查询后，对应服务商会收到查询账号、套餐或额度所需的信息。</p></details>
 </div>

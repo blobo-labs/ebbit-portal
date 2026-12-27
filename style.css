@@ -179,7 +179,7 @@ nav b,.links b { font-weight:inherit }
 /* Mac app icons usually have a 102–104px face on a 128px canvas. */
 #catalog img { display:block; width:100%; height:100%; object-fit:contain; transform:scale(1.23) }
 #usage-grid img[src$="/openai.svg"] { transform:scale(1.55) }
-#speed-list :is([data-id="claude-duet"],[data-id="goose"],[data-id="lobehub"]) img { transform:none }
+#catalog :is([data-id="claude-duet"],[data-id="goose"],[data-id="lobehub"]) img { transform:none }
 #speed-list [data-id="qoder"] img { transform:scale(1.29) }
 #speed-list [data-id="msty"] img { transform:scale(1.14) }
 #speed-list [data-id="jan"] img { transform:scale(.85) }
