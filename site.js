@@ -79,6 +79,9 @@ const usageClients = [
 ];
 // Additional macOS usage cards. History is independent of account credits.
 const macUsageClients = [
+  ["qianwen", "Qianwen", ["activity","activity"]],
+  ["ima", "Tencent ima", ["activity","activity"]],
+  ["manus", "Manus", ["webCredits","webCredits"]],
   ["hermes-desktop", "Hermes Desktop", ["models","models"], "mac"],
   ["cline", "Cline Desktop", ["cost","cost"], "mac"],
   ["kilo", "Kilo Desktop", ["cost","cost"], "mac"],
@@ -95,7 +98,7 @@ const macUsageClients = [
 ];
 const usageOnly = new Set(["copilot","qwen"]);
 const builtInSpeed = new Set(["claude-code","codex","workbuddy","workbuddy-ai","codebuddy","trae","trae-intl","dsh","doubao"]);
-const namesZh = {trae:"Trae 国内版", "trae-intl":"Trae 国际版", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
+const namesZh = {qianwen:"千问", ima:"腾讯 ima", trae:"Trae 国内版", "trae-intl":"Trae 国际版", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
 // Desktop bundles are eligible after signature recognition. CLI-only and
 // extension-only detection entries do not qualify as speed support.
 const speedClients = [
@@ -131,6 +134,9 @@ const speedClients = [
 ];
 // Keep client links on official homepages, including shared brand domains.
 const officialSites = {
+  "qianwen": "https://www.qianwen.com/download",
+  "ima": "https://ima.qq.com/",
+  "manus": "https://manus.im/desktop",
   "qwen": "https://github.com/QwenLM/qwen-code",
   "copilot": "https://github.com/features/copilot",
   "aionui": "https://www.aionui.com/",
@@ -202,6 +208,7 @@ function renderCatalog() {
     balance: t("余额","Balance"), credits: t("积分","Credits"), shared: t("共享额度","Shared quota"),
     member: t("会员额度","Member quota"), link: t("额度官网入口","Quota link"),
     cost: t("记录费用","Recorded cost"), cliUsage: t("CLI 积分消耗","CLI credits used"),
+    activity: t("前台时长与次数","Time and activations"),
     models: t("模型与费用","Models and cost"), webCredits: t("官网积分","Web credits"),
     planCredits: t("套餐积分","Plan credits"), prompts: t("缓存提问次数","Cached prompts"),
     profile: t("账号记录","Local profile"), claudePlan: t("Claude 共享额度","Shared Claude quota")
@@ -243,7 +250,7 @@ function renderCatalog() {
     if (item.dataset.speed !== "none") {
       tag(builtInSpeed.has(id) ? t("网速","Speed") : t("桌面版网速","Desktop speed"), "speed");
     }
-    if (quota) tag(quotas[quota], ["link", "profile", "prompts"].includes(quota) ? "external" : "quota");
+    if (quota) tag(quotas[quota], ["link", "profile", "prompts", "activity"].includes(quota) ? "external" : "quota");
     if (id === "kimi") tag(t("Kimi Code Token 历史","Kimi Code token history"), "history");
     else if (hasTokens) tag(combined ? t("Codex Token 历史","Codex token history") : t("Token 历史","Token history"), "history");
     item.append(label, features);

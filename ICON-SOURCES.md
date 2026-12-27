@@ -6,6 +6,9 @@
 
 | 产品官网 | 本地 PNG | 资源依据 |
 |---|---|---|
+| [千问](https://www.qianwen.com/download) | `qianwen.png` | 2.3.1 · Qianwen.app · com.alibaba.tongyi |
+| [腾讯 ima](https://ima.qq.com/download) | `ima.png` | 2.3.0 · ima.copilot.app · com.tencent.imamac |
+| [Manus](https://manus.im/desktop) | `manus.png` | 2.1.15 · Manus Studio.app · im.manus.desktop |
 | [AionUi](https://www.aionui.com/) | `aionui.png` | [2.2.2](https://static.aionui.com/releases/latest-mac.yml) · AionUi.app · com.aionui.app |
 | [Amp](https://ampcode.com/) | `amp.png` | [1.0 (1877)](https://static.ampcode.com/mac/appcast.xml) · Amp.app · com.ampcode.amp.macos |
 | [AnythingLLM](https://anythingllm.com/) | `anythingllm.png` | [1.21.0](https://cdn.anythingllm.com/latest/version.txt) · AnythingLLM.app · com.anythingllm |
