@@ -136,7 +136,7 @@ const officialSites = {
   "chatwise": "https://chatwise.app/",
   "cherry-studio": "https://www.cherryai.com.cn/",
   "claude-code": "https://claude.com/",
-  "claude-duet": "https://claude.com/",
+  "claude-duet": "https://claude.com/product/claude-duet",
   "cline": "https://cline.bot/",
   "codebuddy": "https://www.codebuddy.cn/",
   "codex": "https://openai.com/",

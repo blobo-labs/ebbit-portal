@@ -15,7 +15,7 @@
 | [智谱清言](https://chatglm.cn/) | `chatglm.png` | [2.0.9](https://sfile.chatglm.cn/apk/xinyu/windows/latest-mac.yml) · 智谱清言.app · com.zhipu.chatglm |
 | [ChatWise](https://chatwise.app/) | `chatwise.png` | [26.9.1](https://releases.chatwise.app/releases) · ChatWise.app · app.chatwise |
 | [Cherry Studio](https://www.cherryai.com.cn/) | `cherry-studio.png` | [2.2.12](https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.12) · Cherry Studio.app · com.kangfenmao.CherryStudio |
-| [Claude Duet](https://claude.com/) | `claude-duet.png` | [1.261226 (51979285618)](https://downloads.claude.ai/claude-duet/mac/appcast.xml) · Aibo.app · com.anthropic.aibo.macOS |
+| [Claude Duet](https://claude.com/product/claude-duet) | `claude-duet.png` | [1.261226 (51979285618)](https://downloads.claude.ai/claude-duet/mac/appcast.xml) · Aibo.app · com.anthropic.aibo.macOS |
 | [Cline Desktop](https://cline.bot/) | `cline.png` | [0.0.52](https://github.com/cline/cline/releases/tag/desktop-v0.0.52) · Cline.app · bot.cline.app |
 | [Devin Desktop](https://devin.ai/) | `devin.png` | [3.18.13](https://devin.ai/download) · Devin.app · com.exafunction.windsurf |
 | [Gemini](https://gemini.google.com/) | `gemini.png` | [1.159.5.1849](https://gemini.google/release-notes/) · Gemini.app · com.google.GeminiMacOS |
