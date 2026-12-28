@@ -104,20 +104,22 @@
 <section id="faq" class="wrap section questions">
 <h2 data-en="Frequently asked questions">常见问题</h2>
 <div class="faq">
-<details><summary data-en="How does Ebbit estimate remaining quota?">额度预测是怎么算的？</summary>
-<p data-en="Ebbit compares recent Codex or Claude quota changes with the time until reset. Select the status on an account for details. Older readings are gray. They show the last known balance without a forecast.">Ebbit 根据 Codex 或 Claude 近期的额度变化和剩余时间估算。点账号右上角的状态可查看依据。灰色进度条表示上次记录，不沿用旧预测。</p></details>
-<details><summary data-en="Does traffic include only AI requests?">今日流量只统计 AI 对话吗？</summary>
-<p data-en="Uploads and downloads include updates and sync activity attributed to the app across all accounts. Collection gaps and shared processes can affect totals.">上传和下载还包含可归属到该客户端的更新和同步流量，按客户端合计，不拆分账号。暂停采集或多个应用共用进程时，记录可能不完整。</p></details>
-<details><summary data-en="Can I see multiple accounts for the same client?">一个客户端能同时查看多个账号吗？</summary>
-<p data-en="Yes. Expand a supported client such as Codex or Claude to see each recorded account’s plan, short ID and available usage details. Open Token trends to see the combined total or filter by account. Filtering never changes your sign-in.">可以。展开 Codex、Claude 等支持多账号的客户端卡片，就能按套餐和短码区分账号，同时查看各账号的用量记录。打开「Token 趋势」可查看合计或按账号筛选，筛选不会改变客户端的登录状态。</p></details>
-<details><summary data-en="Do I need to grant access for every new client?">每装一个新客户端都要重新授权吗？</summary>
-<p data-en="In Lite for Mac, leave automatic connection enabled when granting access. Ebbit can then find new supported records within the authorized folder while permission remains valid. Some online quotas require a separate sign-in.">在 Mac 版 Lite 首次授权时，保留「自动连接新增客户端」勾选。只要授权有效，Ebbit 就会自动识别授权范围内的新记录。部分服务的在线额度仍需单独登录。</p></details>
-<details><summary data-en="Why can my quota drop while my token chart stays the same?">为什么额度还在减少，Token 趋势却没变？</summary>
-<p data-en="Your account may be active on other devices. Providers can also charge by model, task or time window. Local charts use records available on this device. There is no fixed conversion between credits and tokens.">同一账号可能在多台设备上使用，服务商还可能按模型、任务或时间窗口扣减额度。本机趋势只统计这台设备能读取的记录，积分和 Token 没有固定换算关系。</p></details>
-<details><summary data-en="Why is there no data for an installed client?">客户端已安装，为什么看不到数据？</summary>
-<p data-en="Check that your edition supports the metric. Complete a conversation or task in the client, then open its card in Ebbit. If prompted, grant usage access or sign in and refresh. Cloud-only sessions may be missing from local charts.">先核对当前版本是否支持这项统计。打开客户端完成一次对话或任务，再回到 Ebbit 展开卡片。如果出现「用量授权」或「登录」，按提示完成后刷新。只有云端记录的会话可能不会出现在本机趋势里。</p></details>
+<details><summary data-en="Where can I download Ebbit?">在哪里可以下载 Ebbit？</summary>
+<p data-en="Downloads aren’t open yet. The Mac editions require macOS 15 or later. The Windows edition is in development.">目前暂未开放下载。Mac 版需要 macOS 15 或更高版本，Windows 版正在开发中。</p></details>
+<details><summary data-en="Should I choose Lite or Full?">Lite 和 Full 怎么选？</summary>
+<p data-en="Lite covers everyday tasks like checking Codex and Claude quotas, following token trends and tracking network traffic. Choose Full if you also want Trae token trends or WorkBuddy credit balances.">平时看 Codex 和 Claude 的剩余额度、Token 趋势和网络流量，选 Lite 就够了。如果还想看 Trae 的 Token 趋势或 WorkBuddy 的积分余额，可以选 Full。</p></details>
+<details><summary data-en="Can I check several accounts without switching between them?">有多个账号，查看用量时需要来回切换登录吗？</summary>
+<p data-en="No. Expand Codex or Claude to compare accounts you’ve used on this Mac. In Token trends, choose one account or view the total. This won’t change which account you’re signed in to.">不用。展开 Codex 或 Claude，就能对比这台 Mac 上用过的多个账号。打开「Token 趋势」可查看合计或单个账号的用量，不会切换当前登录的账号。</p></details>
+<details><summary data-en="Does “On track” mean my quota will definitely last?">显示「预计够用」，就一定能用到重置吗？</summary>
+<p data-en="It’s an estimate based on your recent usage. If you start a bigger task or use the same account on another device, your quota may run out sooner. Check your provider’s account page for the latest balance and reset time.">不一定。预测以你最近的使用节奏为参考。如果接下来要做更大的任务，或在其他设备上使用同一账号，额度可能更早用完。最新余额和重置时间以服务商显示为准。</p></details>
+<details><summary data-en="Why has my quota dropped while my token chart looks the same?">为什么额度减少了，Token 趋势却没变？</summary>
+<p data-en="Your quota can include activity on other devices, while the local chart covers this Mac. Different models and tasks can also use different amounts of credit for the same number of tokens.">账号额度可能包含其他设备上的消耗，本机 Token 趋势只反映这台 Mac 上的用量。即使 Token 数相同，使用不同模型或执行不同任务，扣除的积分也可能不同。</p></details>
+<details><summary data-en="Why can’t I see usage for an app I’ve installed?">已经安装了客户端，为什么看不到用量？</summary>
+<p data-en="Choose your edition under Supported AI clients and check what’s available for your app. Some apps only show network traffic. If your app supports usage tracking, open its card in Ebbit, follow any sign-in or access prompts, then refresh after your next conversation.">先在「支持的 AI 客户端」里选好版本，看看该客户端支持哪些数据。有些应用只能查看网络流量。如果支持用量统计，展开客户端卡片，按提示登录或授权，完成一次对话后再刷新。</p></details>
+<details><summary data-en="Why does an app use data when I’m not chatting?">没有在聊天，为什么还有流量？</summary>
+<p data-en="An app can download updates or sync files in the background. That traffic counts toward today’s total, even if you haven’t used any AI credits.">客户端可能在后台下载更新或同步文件。这些上传和下载也会计入今日流量，有流量不代表消耗了 AI 额度。</p></details>
 <details><summary data-en="Does Ebbit upload my conversations?">Ebbit 会上传我的对话吗？</summary>
-<p data-en="No. Ebbit calculates usage on your device without uploading conversation text. If you enable online quota checks, Ebbit sends the relevant provider the information needed to check your account, plan or limits.">不会。Ebbit 在本机统计用量，不上传对话正文。开启在线额度查询后，Ebbit 会向对应服务商发送核对账号、套餐或额度所需的信息。</p></details>
+<p data-en="No. Ebbit tracks usage on your Mac and doesn’t upload your conversations. If you turn on online quota checks, Ebbit contacts the relevant AI provider to check your account, plan and remaining quota.">不会。Ebbit 在你的 Mac 上统计用量，不上传对话内容。开启在线额度查询后，Ebbit 会向相应的 AI 服务商查询你的账号、套餐和剩余额度。</p></details>
 </div>
 </section>
 </main>
