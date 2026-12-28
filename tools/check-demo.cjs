@@ -37,3 +37,22 @@ assert.match(cn.subscription,/%.*到期/);
 assert.equal(cn.reset,undefined);
 assert.match(global.amount,/\$[0-9.]+ \/ \$[0-9.]+/);
 assert.match(global.source,/美元/);
+
+// The same products must keep their names in the demo and both catalog languages.
+const catalog = script.slice(script.indexOf("const usageClients ="),script.indexOf("function productLink"));
+const helpers = script.slice(script.indexOf("function supportsHistory"),script.indexOf("function renderHistoryComparison"));
+for (const english of [false,true]) {
+  const rows = vm.runInNewContext(catalog+helpers+`
+    usageClients.concat(macUsageClients).map(([id,name,,history])=>({
+      id, name:clientName(id,name), lite:supportsHistory(history,0), full:supportsHistory(history,1)
+    }))`,{t:(zh,en)=>english?en:zh});
+  assert.equal(new Set(rows.map(row=>row.id)).size,rows.length);
+  for(const [id,name] of Object.entries({trae:"Trae CN","trae-intl":"Trae Global",workbuddy:"WorkBuddy","workbuddy-ai":"WorkBuddy AI"})){
+    assert.equal(rows.find(row=>row.id===id).name,name);
+  }
+  for(const demo of [cn,global]){
+    const row=rows.find(row=>row.id===demo.id);
+    assert.equal(row.name,demo.name);
+    assert(!row.lite && row.full);
+  }
+}

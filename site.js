@@ -3,7 +3,7 @@
 // https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan
 const demoClients = [
   {id:"codex", name:"ChatGPT / Codex", source:"Codex", accounts:[
-    {label:"Pro · A7F2", recorded:"14:30", limits:[["week",76,"12/30 09:00"]], days:[136,68,192,147,224,98,168]},
+    {label:"Pro · A7F2", recorded:"14:30", limits:[["week",76,"12/30 09:00"]], days:[136,68,192,147,224,98,166]},
     {label:"Plus · 3C8B", recorded:"13:12", limits:[["5h",35,"12/27 16:20"],["week",82,"01/01 12:00"]], days:[38,115,46,84,53,92,60]},
     // Standard seat. Premium has a weekly window only.
     {label:"Business · F681", seat:"standard", recorded:"10:46", limits:[["5h",94,"12/27 15:30"],["week",23,"12/28 08:00"]], days:[90,142,109,195,256,119,24]}
@@ -19,23 +19,6 @@ const trend = document.querySelector("#trend");
 const bars = document.querySelector("#bars");
 const formatCount = value => value.toLocaleString("en-US");
 const sum = values => values.reduce((a,b) => a+b, 0);
-// The two feature previews use the same accounts and reporting week as the hero.
-const codexAccounts = demoClients.find(client=>client.id==="codex").accounts;
-const codexWeek = codexAccounts[0].days.map((_,day)=>sum(codexAccounts.map(account=>account.days[day])));
-document.querySelector("#feature-total").textContent = formatCount(sum(codexWeek)*1000);
-for (const value of codexWeek) {
-  const bar = document.createElement("i");
-  bar.style.height = value / Math.max(...codexWeek) * 100 + "%";
-  document.querySelector("#feature-week").append(bar);
-}
-for (const account of codexAccounts) {
-  const weekly = account.limits.find(([type])=>type==="week");
-  if (!weekly) continue;
-  const row = document.createElement("div");
-  row.className = "pair";
-  row.innerHTML = `<span>${account.label}</span><b>${weekly[1]}%</b>`;
-  document.querySelector("#weekly-accounts").append(row);
-}
 // Store daily input, output and cache hits, then aggregate the same records for each range.
 for (const client of demoClients) {
   client.accounts.forEach((account, index) => {
@@ -47,36 +30,76 @@ for (const client of demoClients) {
     });
   });
 }
+
+const icon = id => `<img alt="" width="24" height="24" src="./assets/${id}.png">`;
+const line = (left,right) => `<div class="line"><span>${left}</span><span>${right}</span></div>`;
+const traffic = {codex:[124,842], "claude-code":[86,435], kiro:[35,196],trae:[25,114],"trae-intl":[12,48]};
+function daily(id) {
+  const [up,down]=traffic[id];
+  return `<div class="daily">${line("↑ "+t("今日上传","Uploaded today")+" "+up+" MB","↓ "+t("今日下载","Downloaded today")+" "+down+" MB")}</div>`;
+}
+function renderWidgets() {
+  const top = demoClients[0];
+  const totals = [0,1].map(i=>sum(Object.values(traffic).map(row=>row[i])));
+  const [up,down]=traffic[top.id];
+  const widgetRow = (id,name,[up,down])=>line(icon(id)+name,`↑ ${up} MB　↓ ${down} MB`);
+  document.querySelector("#traffic-widget").innerHTML =
+    line("<strong>"+t("今日 AI 流量","AI traffic today")+"</strong>","12/27 · 14:30")+
+    `<b>↑ ${totals[0]} MB　 ↓ ${(totals[1]/1000).toFixed(2)} GB</b>`+
+    [...demoClients,{id:"kiro",name:"Kiro"}].map(c=>widgetRow(c.id,c.name,traffic[c.id])).join("");
+  document.querySelector("#account-widget").innerHTML =
+    line(icon(top.id)+"<strong>Codex</strong>",t("每周剩余","Weekly quota left"))+
+    top.accounts.map(a=>{
+      const left = a.limits.find(([type])=>type==="week")[1];
+      return line(a.label,`<span class="track"><i style="width:${left}%"></i></span>${left}%`);
+    }).join("")+line(t("今日流量","Traffic today"),`↑ ${up} MB　↓ ${down} MB`);
+}
 function render() {
+  renderWidgets();
   const expanded = [...list.children].map(row=>row.open);
   list.replaceChildren();
   demoClients.forEach((client,index)=>{
     const card = document.createElement("details");
     card.open = expanded[index] ?? index===0;
-    const today = sum(client.accounts.map(a=>a.days.at(-1)))*1000;
-    card.innerHTML = `<summary><img width="24" height="24" alt="" src="./assets/${client.id}.png">${client.name}</summary>
-      <div class="source-note">${index===0 ? t("当前账号为官方额度 · 其他按记录显示","Live quota for current account · Saved records for others") : t("按会话归属账号 · 额度按最近记录显示","Accounts by session · Last recorded quota")}</div>
-      <div class="local-total">${t("今日"+(index===0?" Codex · 本机":" Claude Code"),client.source+" today")} <b>${formatCount(today)} Token</b></div>`;
-    client.accounts.forEach(account=>{
-      const group = document.createElement("div");
-      group.className = "demo-account";
-      group.innerHTML = `<div class="line"><b>${account.label}</b>${account.recorded ? `<small>${t("记录于 ","Recorded ")}12/27 ${account.recorded}</small>` : ""}</div>
-        <div>${t("今日 ","Today ")}${formatCount(account.days.at(-1)*1000)} Token</div>`;
-      if (!account.limits.length) {
-        const note = document.createElement("span");
-        note.textContent = t("免费版暂无可用的额度记录","No quota records for Free");
-        group.append(note);
-      }
-      account.limits.forEach(([windowType,remaining,reset])=>{
-        const row = document.createElement("div");
-        row.className = "window";
-        row.innerHTML = `<span>${windowType==="week"?t("每周","Weekly"):t("5 小时","5 hr")}</span>
-          <span class="track"><i style="width:${remaining}%"></i></span>
-          <span>${t("剩余 ","Left ")}${remaining}%</span><span>${reset}${t(" 重置"," reset")}</span>`;
-        group.append(row);
+    const today = sum(client.accounts.map(a=>a.days.at(-1)));
+    card.innerHTML = `<summary>${icon(client.id)}${client.name}<small>${today}K Token</small></summary>
+      <div class="overview">${line(t("今日本机用量","Local usage today"),"<b>"+formatCount(today*1000)+" Token</b>")}</div>`;
+    if(index===0){
+      const shares = document.createElement("div");
+      shares.className="shares";
+      const legend = document.createElement("div");
+      legend.className="legend";
+      client.accounts.forEach((a,i)=>{
+        const pct=a.days.at(-1)/today*100;
+        shares.innerHTML+=`<i style="width:${pct}%"></i>`;
+        const button=document.createElement("button");
+        button.textContent=a.label.split(" · ")[0]+" "+Math.round(pct)+"%";
+        button.onclick=()=>card.querySelectorAll("article")[i].focus();
+        legend.append(button);
       });
+      card.append(shares,legend);
+    }
+    client.accounts.forEach((account,i)=>{
+      const group=document.createElement("article");
+      group.tabIndex=-1;
+      const fresh=i===0;
+      const status=fresh ? `<button class="forecast" popovertarget="usage-note">${t("预计够用","On track")} ⓘ</button>`
+        : account.recorded ? t("上次更新 ","As of ")+account.recorded : t("仅本机记录","Local only");
+      group.innerHTML=line("<b>"+account.label+"</b>"+(fresh?t(" · 当前账号"," · Current"):""),status)
+        +`<small>${t("今日 ","Today ")}${formatCount(account.days.at(-1)*1000)} Token</small>`;
+      if(fresh) group.querySelector("button").onclick=()=>{
+        document.querySelector("#usage-note").textContent=index===0
+          ? t("每周额度 · 按近期消耗速度，预计 12/30 09:00 重置时剩余 58%。","Weekly quota · At this pace, about 58% will remain at reset on Dec 30 at 09:00.")
+          : t("5 小时额度 · 按近期消耗速度，预计 18:00 重置时剩余 20%。","5-hour quota · At this pace, about 20% will remain at the 18:00 reset.");
+      };
+      for(const [type,left,reset] of account.limits){
+        const period=type==="week"?t("每周","Weekly"):t("5 小时","5 hr");
+        group.insertAdjacentHTML("beforeend",`<div class="limit">${line(period+" · "+t("剩余 "+left+"%",left+"% left"),reset+t(" 重置"," reset"))}
+          <span class="track"><i style="width:${left}%"></i></span></div>`);
+      }
       card.append(group);
     });
+    card.insertAdjacentHTML("beforeend",daily(client.id));
     const action = document.createElement("button");
     action.className = "show-trend";
     action.textContent = t("Token 趋势","Token trends");
@@ -87,7 +110,9 @@ function render() {
       range = 0;
       selectedBar = null;
       document.querySelector("#chart-title").textContent = client.name+t(" · Token 趋势"," · Token trends");
-      segments("accounts",[t("全部账号","All accounts"),...client.accounts.map(a=>a.label)],i=>filter=i-1);
+      const picker=document.getElementById("accounts");
+      picker.replaceChildren(new Option(t("全部账号","All accounts")),...client.accounts.map(a=>new Option(a.label)));
+      picker.onchange=()=>{filter=picker.selectedIndex-1;selectedBar=null;drawTrend()};
       segments("period",t(["今日","7 日","周","月","年"],["Today","7 days","Week","Month","Year"]),i=>range=i);
       drawTrend();
       trend.showPopover();
@@ -99,11 +124,11 @@ function render() {
     {id:"kiro", name:"Kiro", plan:"Pro · C4D2", source:t("Kiro IDE · 本机积分记录","Kiro IDE · Cached credits"),
      amount:t("剩余 640 / 1,000 积分","640 / 1,000 credits left"), reset:"01/01 08:00",
      note:t("Kiro IDE 的积分记录不含每日 Token 数，无法从积分推算 Token 趋势。","Kiro IDE credits cannot be converted to daily token counts.")},
-    {id:"trae", name:t("Trae 国内版","Trae CN"), plan:t("账号 · 83A2","Account · 83A2"), source:t("官方 CLI · 钱包与订阅","Official CLI · Wallet and subscription"),
+    {id:"trae", name:"Trae CN", plan:t("账号 · 83A2","Account · 83A2"), source:t("官方 CLI · 钱包与订阅","Official CLI · Wallet and subscription"),
      amount:t("钱包剩余 866.11 积分","866.11 wallet credits left"),
      subscription:t("订阅剩余 72% · 01/08 到期","Subscription 72% left · Ends Jan 8"),
      note:t("钱包积分和订阅额度分开计算，订阅到期日不是积分重置日。Lite 不统计 Trae 本机 Token。","Wallet credits and subscription quota are separate. The subscription end date is not a credit reset. Lite does not count local Trae tokens.")},
-    {id:"trae-intl", name:t("Trae 国际版","Trae Global"), plan:"Pro · 42B1", source:t("官网账号 · 美元额度","Web account · USD allowance"),
+    {id:"trae-intl", name:"Trae Global", plan:"Pro · 42B1", source:t("官网账号 · 美元额度","Web account · USD allowance"),
      amount:t("剩余 $12.80 / $20.00","Remaining $12.80 / $20.00"), reset:"01/03 09:00",
      note:t("Lite 只能查询 Trae 额度。Full 可按天统计这台 Mac 上保留的 Trae 项目记录。","Lite shows Trae quota. Full can chart daily tokens from Trae projects saved on this Mac.")}
   ];
@@ -114,10 +139,38 @@ function render() {
       <div class="source-note">${source}</div>
       <div class="demo-account"><div class="line"><b>${plan}</b><small>${t("读取于 ","Checked ")}12/27 14:20</small></div>
       <div>${amount}</div><small>${subscription ?? (t("重置时间 ","Resets ") + reset)}</small></div>
-      <button class="show-trend" popovertarget="usage-note">${t("Token 趋势","Token trends")}</button>`;
+      ${daily(id)}<button class="show-trend" popovertarget="usage-note">${t("Token 趋势","Token trends")}</button>`;
     card.querySelector("button").onclick=()=>document.querySelector("#usage-note").textContent=note;
     list.append(card);
   });
+}
+
+function choose(group,change) {
+  const buttons=[...document.querySelectorAll("#"+group+" button")];
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    buttons.forEach(b=>b.setAttribute("aria-pressed",b===button));
+    change(i);
+  });
+  buttons[0].click();
+}
+let startup=false;
+function renderApps(){
+  const names=[["codex","ChatGPT / Codex","3.7 GB"],["claude-code","Claude","2.8 GB"],["kiro","Kiro","2.6 GB"],["trae","Trae CN","2.4 GB"],["trae-intl","Trae Global","1.8 GB"]];
+  document.querySelector("#app-list").innerHTML=`<p>${startup?t("按应用查看登录时启动的项目。Lite 可管理个人启动项，系统服务仅显示状态。","Review items that launch at sign-in. Lite manages personal items and shows system service status."):t("查看应用及关联文件的占用空间，卸载前逐项核对。","Review the space used by apps and their files before uninstalling.")}</p>`+
+    names.map(([id,name,size],i)=>line(icon(id)+name,startup?(i%2?t("已关闭","Off"):t("已开启","On")):size)).join("");
+}
+function renderPanels(){
+  renderApps();
+  const rows=[
+    [t("CPU 占用","CPU usage"),"24%"],[t("GPU 占用","GPU usage"),"12%"],
+    [t("内存占用","Memory usage"),"18.6 / 32 GB"],[t("磁盘占用","Disk usage"),"628 GB / 1 TB"],
+    [t("CPU 温度","CPU temperature"),"53 °C"],[t("风扇转速","Fan speed"),"1,520 RPM"],
+    [t("散热压力","Thermal pressure"),t("正常","Nominal")],[t("系统网速","Network speed"),"↑ 124 KB/s　↓ 3.2 MB/s"],
+    [t("运行时间","Uptime"),t("3 天 6 小时","3d 6h")]
+  ];
+  document.querySelector("#system").innerHTML=rows.map(row=>line(...row)).join("");
+  document.querySelector("#files").innerHTML=`<p>${t("按大小筛选文件。Lite 默认查询下载、图片、音乐和影片文件夹，可授权扩展范围。","Filter files by size. Lite scans Downloads, Pictures, Music and Movies by default. Grant access to include more folders.")}</p>`+
+    [["Studio.mov","8.6 GB"],["Archive.zip","5.2 GB"],["Prototype.dmg","3.7 GB"],["Demo.mp4","2.1 GB"],["Samples.wav","1.2 GB"]].map(row=>line(...row)).join("");
 }
 let active, filter, range, selectedBar;
 function segments(id, labels, change) {
@@ -131,9 +184,7 @@ function segments(id, labels, change) {
   });
 }
 function drawTrend() {
-  for (const [id,current] of [["accounts",filter+1],["period",range]]) {
-    [...document.getElementById(id).children].forEach((button,i)=>button.setAttribute("aria-pressed",i===current));
-  }
+  document.querySelectorAll("#period button").forEach((button,i)=>button.setAttribute("aria-pressed",i===range));
   const count = [1,7,7,12,2][range];
   const bins = Array.from({length:count},()=>({input:0,output:0,cached:0}));
   const accounts = filter<0 ? active.accounts : [active.accounts[filter]];
@@ -218,7 +269,7 @@ const usageClients = [
 // Additional macOS usage cards. History is independent of account credits.
 const macUsageClients = [
   ["minimax", "MiniMax Code", ["miniPlan","miniPlan"]],
-  ["junie", "JetBrains AI · Junie", [null,null], "mac"],
+  ["junie", "JetBrains AI · Junie", ["license","license"], "mac"],
   ["comate", "Baidu Comate", ["webCredits","webCredits"]],
   ["qianwen", "Qianwen", ["activity","activity"]],
   ["ima", "Tencent ima", ["activity","activity"]],
@@ -239,7 +290,7 @@ const macUsageClients = [
 ];
 const usageOnly = new Set(["copilot","qwen"]);
 const builtInSpeed = new Set(["claude-code","codex","workbuddy","workbuddy-ai","codebuddy","trae","trae-intl","dsh","doubao"]);
-const namesZh = {comate:"百度 Comate", qianwen:"千问", ima:"腾讯 ima", trae:"Trae 国内版", "trae-intl":"Trae 国际版", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
+const namesZh = {comate:"百度 Comate", qianwen:"千问", ima:"腾讯 ima", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
 // Desktop bundles are eligible after signature recognition. CLI-only and
 // extension-only detection entries do not qualify as speed support.
 const speedClients = [
@@ -366,7 +417,7 @@ function renderHistoryComparison() {
 function renderCatalog() {
   const windows = platform === 2;
   const quotas = {
-    yes: t("额度","Quota"), record: t("额度记录","Saved quota"), model: t("模型额度","Model quota"),
+    license: t("许可证与 AI 积分","License and AI credits"), yes: t("额度","Quota"), record: t("额度记录","Saved quota"), model: t("模型额度","Model quota"),
     walletPlan: t("积分与订阅额度","Credits and plan quota"), dollarQuota: t("美元额度","USD allowance"),
     balance: t("余额","Balance"), credits: t("积分","Credits"), shared: t("共享额度","Shared quota"),
     member: t("会员额度","Member quota"), link: t("额度官网入口","Quota link"),
@@ -412,15 +463,20 @@ function renderCatalog() {
       features.append(badge);
     }
     if (item.dataset.speed !== "none") {
-      tag(builtInSpeed.has(id) ? t("网速","Speed") : t("桌面版网速","Desktop speed"), "speed");
+      tag(builtInSpeed.has(id) ? t("流量","Traffic") : t("桌面流量","Desktop traffic"), "speed");
     }
+    if (!windows && (id==="codex" || id==="claude-code")) tag(t("额度预测","Forecast"), "quota");
     if (quota) tag(quotas[quota], ["link", "profile", "prompts", "activity"].includes(quota) ? "external" : "quota");
-    if (hasTokens && id === "junie") tag(t("CLI Token 历史","CLI token history"), "history");
-    else if (hasTokens && id === "kimi") tag(t("Kimi Code Token 历史","Kimi Code token history"), "history");
-    else if (hasTokens) tag(combined ? t("Codex Token 历史","Codex token history") : t("Token 历史","Token history"), "history");
+    if (hasTokens && id === "junie") tag(t("CLI Token 趋势","CLI token trends"), "history");
+    else if (hasTokens && id === "kimi") tag(t("Kimi Code Token 趋势","Kimi Code token trends"), "history");
+    else if (hasTokens) tag(combined ? t("Codex Token 趋势","Codex token trends") : t("Token 趋势","Token trends"), "history");
     item.append(label, features);
     usage.push(item);
   }
+  const count=items.filter(([, , ,history])=>supportsHistory(history,platform)).length;
+  document.querySelector("#coverage").textContent=windows
+    ? t("开发中 · "+usage.length+" 个客户端，其中 "+count+" 个支持本机 Token 趋势。网速为整机读数。","In development · "+usage.length+" clients, including "+count+" with local token history. Network speeds are system-wide.")
+    : t(usage.length+" 个用量客户端，其中 "+count+" 个支持本机 Token 趋势。流量包含实时网速和今日上传、下载。",usage.length+" usage clients, including "+count+" with local token history. Traffic includes live speeds and daily uploads and downloads.");
   usageGrid.replaceChildren(...usage);
   speedList.replaceChildren(...traffic);
   document.getElementById("speed-group").hidden = !traffic.length;
@@ -439,6 +495,7 @@ function applyLanguage() {
   language.lang = t("en","zh-CN");
   language.setAttribute("aria-label", t("Switch to English","切换至简体中文"));
   document.querySelectorAll("[popover]:popover-open").forEach(el=>el.hidePopover());
+  renderPanels();
   renderCatalog();
   renderHistoryComparison();
   render();
@@ -450,11 +507,15 @@ language.onclick = () => {
 };
 applyLanguage();
 
-
-const waves = document.querySelector("#waves");
-for (let i = 0; i < 44; i++) {
-  const curve = document.createElementNS(waves.namespaceURI, "path");
-  curve.setAttribute("d", "M-50 " + (270+i*5) + " C340 " + (730-i*4) + " 470 " + (170+i*10) +
-    " 808 " + (380+i*3) + " S1190 " + (80+i*9) + " 1500 " + (62+i*3));
+choose("tabs",i=>{
+  const screen=document.querySelector("#screen");
+  [...screen.children].forEach((view,n)=>view.hidden=n!==i);
+  screen.scrollTop=0;
+});
+choose("management",i=>{ startup=i===1; renderApps(); });
+const waves=document.querySelector("#waves");
+for(let i=0;i<52;i++){
+  const curve=document.createElementNS(waves.namespaceURI,"path");
+  curve.setAttribute("d",`M-20 ${305+i*4} C330 ${645-i*4} 538 ${170+i*7} 831 ${295+i*4} S1170 ${460-i*6} 1460 ${45+i*4}`);
   waves.append(curve);
 }

@@ -3,37 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ebbit · 适用于 macOS 和 Windows 的 AI 用量助手</title>
-<meta name="description" content="查看 AI 客户端的用量和 Token 历史趋势。了解 Mac 版 Lite、Full 和开发中的 Windows 版。">
+<title>Ebbit · 在 Mac 菜单栏查看 AI 额度、Token 和流量</title>
+<meta name="description" content="查看 Codex、Claude 等客户端的多账号额度、Token 趋势和今日流量。体验 Ebbit 的交互演示，对比 Mac 版 Lite 和 Full。Windows 版开发中。">
 <link rel="icon" href="./assets/ebbit-icon.png">
-<link rel="stylesheet" href="./style.css?v=editions-1">
-<script defer src="./site.js?v=history-20261228"></script>
+<link rel="stylesheet" href="./style.css?v=20261229">
+<script defer src="./site.js?v=20261229"></script>
 </head>
 <body id="top">
 <header class="wrap">
-<a class="brand" href="#top"><img width="36" height="36" src="./assets/ebbit-icon.png" alt="">Ebbit</a>
+<a class="brand" href="#top"><img width="34" height="34" src="./assets/ebbit-icon.png" alt="">Ebbit</a>
 <nav>
+<a href="#demo" data-en="Preview">功能演示</a>
 <a href="#support" data-en="Clients">支持的客户端</a>
-<a href="#features" data-en="Features">功能</a>
-<a href="#compare" data-en="Compare">版本对比</a>
-<button id="language" type="button" aria-label="Switch to English" lang="en">English</button>
-<a class="navbutton" href="#download"><b data-en="Download">下载</b> ↓</a>
+<a href="#compare" data-en="Editions">版本对比</a>
+<a href="#faq" data-en="FAQ">常见问题</a>
 </nav>
+<button id="language" type="button" aria-label="Switch to English" lang="en">English</button>
 </header>
 <main>
 <section class="hero" id="demo">
-<svg id="waves" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+<svg id="waves" viewBox="0 0 1440 540" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="sunset"><stop stop-color="#ffbc55"/><stop offset=".48" stop-color="#ff714c"/><stop offset="1" stop-color="#e64c40"/></linearGradient></defs>
+</svg>
 <div class="wrap split">
 <div class="intro">
-<p class="kicker"><i></i><span data-en="macOS · Windows in development">macOS · Windows 版开发中</span></p>
-<h1><span data-en="Your AI usage,">AI 用了多少，</span><br><em data-en="at a glance.">一看就知道。</em></h1>
-<p class="lead" data-en="See multiple accounts in one client card. Check remaining quotas, credits or balances, plus reset times when available.">同一客户端，多个账号一起看。剩余额度、积分或金额，按账号分开展示。</p>
-<div class="links"><a href="#support" class="primary"><b data-en="Explore clients">查看支持的客户端</b> ↓</a><a href="#compare"><b data-en="Compare editions">版本对比</b> →</a></div>
+<div class="eyebrow" data-en="Ebbit for macOS">macOS 菜单栏工具</div>
+<h1><span data-en="Will your AI">AI 额度，</span><br><em data-en="quota last?">还够用吗？</em></h1>
+<p data-en="See what’s left in each Codex and Claude account, when it resets, and how fast you’re using it. Follow token usage and network traffic from your menu bar.">在菜单栏查看 Codex、Claude 各账号的剩余额度和重置时间，按近期消耗速度预估额度能用多久。随时查看本机 Token 趋势和今日流量。</p>
+<div class="links"><a href="#support" class="primary"><span data-en="Explore clients">查看支持的客户端</span> ↓</a><a href="#compare"><span data-en="Compare editions">对比版本</span> →</a></div>
 </div>
 <div class="preview">
-<div class="panel">
-<div class="titlebar"><div class="lights" aria-hidden="true"></div><strong data-en="Ebbit Lite">Ebbit Lite</strong><small data-en="Sample data">示例数据</small></div>
+<div class="titlebar"><strong>Ebbit Lite</strong><span data-en="Interactive preview · Sample data">交互演示 · 示例数据</span></div>
+<div id="tabs" role="group" aria-label="功能演示" data-label="Feature preview">
+<button data-en="AI Clients">AI 客户端</button><button data-en="System">系统监控</button><button data-en="Apps">应用管理</button><button data-en="Large Files">大文件查询</button>
+</div>
+<div id="screen">
 <div id="clients"></div>
+<div id="system" hidden></div>
+<div id="apps" hidden>
+<div id="management" role="group" aria-label="应用管理" data-label="App management"><button data-en="Uninstall">软件卸载</button><button data-en="Startup">开机管理</button></div>
+<div id="app-list"></div>
+</div>
+<div id="files" hidden></div>
 </div>
 </div>
 </div>
@@ -41,7 +52,7 @@
 <div id="usage-note" popover="auto" role="status"></div>
 <div id="trend" popover="auto" role="dialog" aria-labelledby="chart-title">
 <div class="line"><strong id="chart-title"></strong><small data-en="Sample data">示例数据</small></div>
-<div class="segments" id="accounts" role="group" aria-label="统计账号" data-label="Account filter"></div>
+<select id="accounts" aria-label="统计账号" data-label="Account filter"></select>
 <div class="segments" id="period" role="group" aria-label="统计范围" data-label="Range"></div>
 <div class="line"><b id="period-name"></b><small id="bar-hint" data-en="Select a bar for details">点选柱形查看明细</small>
 <button id="show-total" data-en="Show total">查看合计</button></div>
@@ -49,99 +60,29 @@
 <div id="bars"></div>
 <div id="metrics"></div>
 </div>
-<section id="support" class="wrap section">
-<div class="section-heading">
+<section class="wrap widgets" id="features">
+<div><h2 data-en="Two widgets for your Mac">把用量放在桌面上</h2>
+<p data-en="Choose a client to see its accounts, or track today’s uploads and downloads across all clients. Add either widget from Edit Widgets on your Mac.">「AI 客户端」按账号展示所选客户端的用量。「今日 AI 流量」汇总已记录的上传和下载，列出流量最高的三个客户端。在 Mac 桌面右键选择「编辑小组件」，搜索 Ebbit 即可添加。</p></div>
+<div class="widget-stage"><div id="account-widget"></div><div id="traffic-widget"></div></div>
+</section>
+<section class="wrap section" id="support">
 <h2 data-en="Supported AI clients">支持的 AI 客户端</h2>
-</div>
 <div id="platforms" role="group" aria-label="选择版本" data-label="Choose an edition">
-<button aria-pressed="true">Mac · Lite</button>
-<button aria-pressed="false">Mac · Full</button>
-<button aria-pressed="false">Windows</button>
+<button>Mac · Lite</button><button>Mac · Full</button><button>Windows</button>
 </div>
+<p id="coverage" aria-live="polite"></p>
 <div id="catalog">
 <ul id="usage-grid" aria-label="用量客户端" data-label="Usage clients"></ul>
 <section id="speed-group">
-<h3 data-en="Desktop apps · Live speed only">桌面版 · 仅支持实时网速</h3>
+<h3 data-en="More desktop apps with live speeds and daily traffic">更多支持实时网速和今日流量的桌面应用</h3>
 <ul id="speed-list"></ul>
 </section>
 </div>
 </section>
-<section id="features" class="wrap section">
-<div class="section-heading">
-<h2 data-en="Features at a glance">功能一览</h2>
-<p data-en="Examples use sample data. Features vary by platform and edition.">以下为示例数据，具体功能因平台和版本而异。</p>
-</div>
-<div class="features">
-<article>
-<div class="sample" aria-hidden="true"><div class="mini">
-<div class="pair"><b>Codex</b><small data-en="This week · Tokens">本周 · Token</small></div>
-<strong id="feature-total"></strong>
-<div class="week" id="feature-week"></div>
-</div></div>
-<h3 data-en="Token history">Token 历史趋势</h3><p data-en="The 7-day view runs Monday to Sunday. Compare input, output and cache hit rates.">「7 日」按本周一至周日统计，可查看输入、输出和缓存命中率。</p>
-</article>
-<article>
-<div class="sample" aria-hidden="true"><div class="mini">
-<div class="app-line"><img src="./assets/codex.png" alt=""><b>Codex</b><small data-en="Week left">本周剩余</small></div>
-<div id="weekly-accounts"></div>
-</div></div>
-<h3 data-en="Multiple accounts per client">单客户端多账号查看</h3><p data-en="Compare the same weekly quota window across Codex accounts. Select an account in Token trends to see its usage.">同一张卡片里对比多个 Codex 账号的每周剩余额度，在「Token 趋势」里按账号查看用量。</p>
-</article>
-<article>
-<div class="sample" aria-hidden="true"><div class="mini">
-<div class="app-line"><img src="./assets/claude-code.png" alt=""><b>Claude Code</b><span class="pulse"></span></div>
-<div class="pair"><span><i class="up">↑</i><span data-en="Upload">上传</span></span><b>128 KB/s</b></div>
-<div class="pair"><span><i class="down">↓</i><span data-en="Download">下载</span></span><b>2.4 MB/s</b></div>
-</div></div>
-<h3 data-en="Live network speeds">客户端实时网速</h3><p data-en="See upload and download speeds separately for each supported client.">分开查看各个客户端的上传和下载速度。</p>
-</article>
-<article>
-<div class="sample" aria-hidden="true"><div class="mini traffic">
-<div class="pair"><b data-en="Today">今日流量</b><b>386 MB</b></div>
-<div class="pair"><small>↑ 82 MB</small><small>↓ 304 MB</small></div>
-<div class="app-line"><img src="./assets/codex.png" alt="">Codex<small>218 MB</small></div>
-<div class="app-line"><img src="./assets/claude-code.png" alt="">Claude Code<small>128 MB</small></div>
-<div class="app-line"><img src="./assets/grok-build.png" alt="">Grok Build<small>40 MB</small></div>
-</div></div>
-<h3 data-en="Daily traffic widget">今日 AI 流量小组件</h3><p data-en="See recorded uploads and downloads across all AI clients today, plus the top three by combined traffic.">汇总今天已采集的 AI 客户端上传和下载量，按总流量列出前三名。</p>
-</article>
-<article>
-<div class="sample" aria-hidden="true"><div class="mini">
-<div class="gauges"><div><b style="--fill:32%">32%</b>CPU</div><div><b style="--fill:18%">18%</b>GPU</div><div><b style="--fill:74%">74%</b><span data-en="RAM">内存</span></div></div>
-</div></div>
-<h3 data-en="System monitor">系统监控</h3><p data-en="Track CPU, GPU and memory use. Find out which apps use the most memory.">查看 CPU、GPU 和内存使用率，找出占用内存较多的应用。</p>
-</article>
-<article>
-<div class="sample" aria-hidden="true"><div class="mini">
-<div class="app-line"><img src="./assets/trae.png" alt=""><b data-en="Trae CN">Trae 国内版</b><b>2.4 GB</b></div>
-<div class="storage"></div>
-<div class="pair"><span data-en="App &amp; extensions">应用和插件</span><b>900 MB</b></div>
-<div class="pair"><span data-en="Related files">关联文件</span><b>1.5 GB</b></div>
-</div></div>
-<h3 data-en="App management">应用管理</h3><p data-en="Review disk space used by each app and its files before uninstalling.">查看应用和关联文件占用的空间，卸载前逐项核对。</p>
-</article>
-<article>
-<div class="sample" aria-hidden="true"><div class="mini">
-<div class="app-line"><img src="./assets/claude-code.png" alt="">Claude<span class="toggle on"></span></div>
-<div class="app-line"><img src="./assets/kimi.png" alt="">Kimi<span class="toggle"></span></div>
-<div class="app-line"><img src="./assets/ebbit-icon.png" alt="">Ebbit<span class="toggle on"></span></div>
-</div></div>
-<h3 data-en="Startup items">开机管理</h3><p data-en="Choose which apps start automatically when you sign in.">按应用查看登录时自动启动的项目，关闭不需要的启动项。</p>
-</article>
-<article>
-<div class="sample" aria-hidden="true"><div class="mini files">
-<div class="app-line"><i>▶</i><span data-en="Demo.mov">演示.mov</span><b>4.2 GB</b></div>
-<div class="app-line"><i>↓</i><span data-en="Installer.iso">安装包.iso</span><b>2.8 GB</b></div>
-<div class="app-line"><i>≡</i><span data-en="Backup.zip">备份.zip</span><b>1.3 GB</b></div>
-</div></div>
-<h3 data-en="Large file search">大文件查询</h3><p data-en="Filter by size to locate large videos, installers and archives.">按大小筛选文件，快速定位占空间的视频、安装包和压缩包。</p>
-</article>
-</div>
-</section>
 <section id="compare" class="wrap section">
-<div id="full" class="section-heading">
+<div id="full">
 <h2 id="edition-title" data-en="Lite or Full for Mac?">Mac 上选 Lite 还是 Full？</h2>
-<p data-en="Both editions show AI usage, live client speeds and system performance. We designed Lite for Mac App Store review and sandbox requirements, limiting which files it reads and which system settings it can change. Full offers more account checks and system controls.">两版都能查看 AI 用量、客户端网速和系统状态。为适应 Mac App Store 的审核和沙盒要求，Ebbit Lite 限定了可读取的文件和可执行的系统操作。Full 支持更多账号查询和系统管理功能。</p>
+<p data-en="Both include quota forecasts, traffic monitoring and widgets. Lite uses folders you authorize. Full can also read local Trae token history and check WorkBuddy credits.">两个版本都能查看额度预测、监控流量和添加小组件。Lite 在你授权的目录内读取记录。需要统计 Trae 本机 Token 或查询 WorkBuddy 积分时，可以选 Full。</p>
 </div>
 <table aria-labelledby="edition-title">
 <thead><tr><th scope="col" data-en="Feature">功能</th><th scope="col">Lite</th><th scope="col">Full</th></tr></thead>
@@ -155,30 +96,20 @@
 <tr><th scope="row" data-en="Memory details">内存详情</th><td data-en="Switch to an app or show it in Finder">切换到应用或在访达中定位</td><td data-en="Also request that supported apps quit after confirmation">可在确认后退出部分应用</td></tr>
 </tbody>
 </table>
-</section>
-<section id="windows" class="wrap section">
-<div class="section-heading"><h2>Ebbit for Windows</h2>
-<p data-en="In development">开发中</p></div>
-</section>
-<section id="download" class="wrap">
-<div class="download-heading"><h2 data-en="Download Ebbit">下载 Ebbit</h2></div>
-<div class="editions">
-<div><strong>Ebbit Lite</strong><small data-en="macOS 15 or later">macOS 15 及以上</small><span data-en="Not available yet">暂未开放</span></div>
-<div><strong>Ebbit Full</strong><small data-en="macOS 15 or later">macOS 15 及以上</small><span data-en="Not available yet">暂未开放</span></div>
-<div><strong>Ebbit for Windows</strong><small>Windows</small><span data-en="In development">开发中</span></div>
+<div id="download">
+<div><strong>Ebbit Lite · Full</strong><span data-en="macOS 15 or later · Downloads not yet available">macOS 15 及以上 · 暂未开放下载</span></div>
+<div id="windows"><strong>Ebbit for Windows</strong><span data-en="In development">开发中</span></div>
 </div>
 </section>
-<section class="wrap questions" aria-label="常见问题" data-label="Frequently asked questions">
-<div class="section-heading"><h2 data-en="Frequently asked questions">常见问题</h2></div>
+<section id="faq" class="wrap section questions">
+<h2 data-en="Frequently asked questions">常见问题</h2>
 <div class="faq">
-<details><summary data-en="Which operating systems does Ebbit support?">Ebbit 支持哪些系统？</summary>
-<p data-en="The Mac editions require macOS 15 or later. Windows is in development.">Mac 版需要 macOS 15 或更高版本。Windows 版开发中。</p></details>
-<details><summary data-en="Should I choose Lite or Full?">Lite 和 Full 怎么选？</summary>
-<p data-en="Choose Lite for everyday usage tracking, network speeds and system monitoring. Choose Full if you also want more in-app quota checks, automatic large file searches across your home folder or control over supported system services. Both editions can be installed together and keep separate permissions.">日常查看 AI 用量、网速和系统状态，可以选 Lite。如果还想在卡片内查询更多账号额度、自动查找个人主目录中的大文件，或管理支持的系统服务，可以选 Full。两版可以同时安装，授权各自独立。</p></details>
-<details><summary data-en="Which AI clients can I track?">能看到哪些 AI 客户端的用量？</summary>
-<p data-en="Choose your platform and edition under Supported AI clients. Check the labels below each name. Token history indicates a usage chart. Other clients may offer only quotas, credits, time in use or network speeds.">在「支持的 AI 客户端」里选择平台和版本，查看每个客户端下方的标签。标有「Token 历史」的支持用量趋势，其他客户端可能只提供额度、积分、使用时长或网速。</p></details>
+<details><summary data-en="How does Ebbit estimate remaining quota?">额度预测是怎么算的？</summary>
+<p data-en="Ebbit compares recent Codex or Claude quota changes with the time until reset. Select the status on an account for details. Older readings are gray. They show the last known balance without a forecast.">Ebbit 根据 Codex 或 Claude 近期的额度变化和剩余时间估算。点账号右上角的状态可查看依据。灰色进度条表示上次记录，不沿用旧预测。</p></details>
+<details><summary data-en="Does traffic include only AI requests?">今日流量只统计 AI 对话吗？</summary>
+<p data-en="Uploads and downloads include updates and sync activity attributed to the app across all accounts. Collection gaps and shared processes can affect totals.">上传和下载还包含可归属到该客户端的更新和同步流量，按客户端合计，不拆分账号。暂停采集或多个应用共用进程时，记录可能不完整。</p></details>
 <details><summary data-en="Can I see multiple accounts for the same client?">一个客户端能同时查看多个账号吗？</summary>
-<p data-en="Yes. Expand a supported client such as Codex or Claude to see each recorded account’s plan, short ID and available usage details. Open Token trends to see the combined total or filter by account. Filtering never changes your sign-in. The Business example shows a Standard seat.">可以。展开 Codex、Claude 等支持多账号的客户端卡片，就能按套餐和短码区分账号，同时查看各账号的用量记录。打开「Token 趋势」可查看合计或按账号筛选，筛选不会改变客户端的登录状态。首屏的 Business 示例采用标准席位。</p></details>
+<p data-en="Yes. Expand a supported client such as Codex or Claude to see each recorded account’s plan, short ID and available usage details. Open Token trends to see the combined total or filter by account. Filtering never changes your sign-in.">可以。展开 Codex、Claude 等支持多账号的客户端卡片，就能按套餐和短码区分账号，同时查看各账号的用量记录。打开「Token 趋势」可查看合计或按账号筛选，筛选不会改变客户端的登录状态。</p></details>
 <details><summary data-en="Do I need to grant access for every new client?">每装一个新客户端都要重新授权吗？</summary>
 <p data-en="In Lite for Mac, leave automatic connection enabled when granting access. Ebbit can then find new supported records within the authorized folder while permission remains valid. Some online quotas require a separate sign-in.">在 Mac 版 Lite 首次授权时，保留「自动连接新增客户端」勾选。只要授权有效，Ebbit 就会自动识别授权范围内的新记录。部分服务的在线额度仍需单独登录。</p></details>
 <details><summary data-en="Why can my quota drop while my token chart stays the same?">为什么额度还在减少，Token 趋势却没变？</summary>
