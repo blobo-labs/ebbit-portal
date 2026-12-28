@@ -34,9 +34,46 @@ for (const client of demoClients) {
 const icon = id => `<img alt="" width="24" height="24" src="./assets/${id}.png">`;
 const line = (left,right) => `<div class="line"><span>${left}</span><span>${right}</span></div>`;
 const traffic = {codex:[124,842], "claude-code":[86,435], kiro:[35,196],trae:[25,114],"trae-intl":[12,48]};
-function daily(id) {
-  const [up,down]=traffic[id];
-  return `<div class="daily">${line("↑ "+t("今日上传","Uploaded today")+" "+up+" MB","↓ "+t("今日下载","Downloaded today")+" "+down+" MB")}</div>`;
+const selected=new Set(["codex","claude-code","kiro","CPU","MEM"]);
+const speeds={codex:["24.8","846"],"claude-code":["12.6","316"],kiro:["4.2","52.3"],trae:["5.8","73.4"],"trae-intl":["2.1","14.5"]};
+const bar=document.querySelector("#statusbar");
+let metrics=[];
+function updateBar(){
+  const rate=(up,down,unit="KB/s")=>`<span class="rates">↑ ${up} <small>KB/s</small><br>↓ ${down} <small>${unit}</small></span>`;
+  bar.innerHTML=Object.keys(speeds).filter(id=>selected.has(id)).map(id=>
+    `<span>${icon(id)}${rate(...speeds[id])}</span>`).join("")+
+    metrics.filter(([key])=>selected.has(key)).map(([key,,value,short])=>
+      `<span>${key==="NET"?rate("124","3.2","MB/s"):`<span class="metric">${short||value}<small>${key}</small></span>`}</span>`).join("")||"Ebbit";
+}
+bar.onclick=()=>{
+  const panel=document.querySelector("#panel");
+  panel.hidden=!panel.hidden;
+  bar.setAttribute("aria-expanded",!panel.hidden);
+};
+function check(id,label){
+  return `<input type="checkbox" data-cell="${id}" aria-label="${t("在菜单栏显示 ","Show in menu bar: ")+label}" ${selected.has(id)?"checked":""}>`;
+}
+document.querySelector("#screen").addEventListener("change",e=>{
+  const key=e.target.dataset.cell;
+  if(!key)return;
+  if(e.target.checked)selected.add(key);else selected.delete(key);
+  updateBar();
+});
+function heading(id,name,brief,context,note){
+  return `<summary><span class="grip">≡</span>${icon(id)}${name}<span class="chevron">›</span><small>${brief}</small><button class="refresh" aria-label="${t("刷新","Refresh")}">↻</button>${check(id,name)}</summary>
+    <div class="source-note">${line(context,`<button popovertarget="usage-note" data-note="${note}">${t("额度规则","Quota rules")} ⓘ</button>`)}</div>`;
+}
+list.addEventListener("click",e=>{
+  const btn=e.target.closest("button");
+  if(btn?.dataset.note)document.querySelector("#usage-note").textContent=btn.dataset.note;
+  if(btn?.classList.contains("refresh")){
+    e.preventDefault();
+    btn.animate([{transform:"rotate(0)"},{transform:"rotate(360deg)"}],{duration:550});
+  }
+});
+function daily(id){
+  const metric=(arrow,label,amount)=>`<div><span><b>${arrow}</b> ${label}</span><strong>${amount} <small>MB</small></strong></div>`;
+  return `<div class="daily">${metric("↑",t("今日上传","Uploaded today"),traffic[id][0])}${metric("↓",t("今日下载","Downloaded today"),traffic[id][1])}</div>`;
 }
 function renderWidgets() {
   const top = demoClients[0];
@@ -62,9 +99,12 @@ function render() {
     const card = document.createElement("details");
     card.open = expanded[index] ?? index===0;
     const today = sum(client.accounts.map(a=>a.days.at(-1)));
-    card.innerHTML = `<summary>${icon(client.id)}${client.name}<small>${today}K Token</small></summary>
-      <div class="overview">${line(t("今日本机用量","Local usage today"),"<b>"+formatCount(today*1000)+" Token</b>")}</div>`;
+    const context=index===0?t("3 个账号 · 当前使用 ","3 accounts · Current ")+client.accounts[0].label:t("Claude Code · 本机会话","Claude Code · Local sessions");
+    card.innerHTML=heading(client.id,client.name,today+"K Token",context,t("额度按账号和周期分别显示，灰色进度条代表上次记录。","Limits are separate for each account and period. Gray bars show saved readings."));
     if(index===0){
+      const overview=document.createElement("div");
+      overview.className="overview";
+      overview.innerHTML=line(t("今日本机用量","Local usage today"),t("12 月 27 日","Dec 27"))+`<strong>${formatCount(today*1000)}</strong> Token`;
       const shares = document.createElement("div");
       shares.className="shares";
       const legend = document.createElement("div");
@@ -73,20 +113,22 @@ function render() {
         const pct=a.days.at(-1)/today*100;
         shares.innerHTML+=`<i style="width:${pct}%"></i>`;
         const button=document.createElement("button");
-        button.textContent=a.label.split(" · ")[0]+" "+Math.round(pct)+"%";
+        button.textContent=a.label.split(" · ")[0]+" "+pct.toFixed(2)+"%";
         button.onclick=()=>card.querySelectorAll("article")[i].focus();
         legend.append(button);
       });
-      card.append(shares,legend);
+      overview.append(shares,legend);card.append(overview);
     }
     client.accounts.forEach((account,i)=>{
       const group=document.createElement("article");
       group.tabIndex=-1;
       const fresh=i===0;
       const status=fresh ? `<button class="forecast" popovertarget="usage-note">${t("预计够用","On track")} ⓘ</button>`
-        : account.recorded ? t("上次更新 ","As of ")+account.recorded : t("仅本机记录","Local only");
-      group.innerHTML=line("<b>"+account.label+"</b>"+(fresh?t(" · 当前账号"," · Current"):""),status)
-        +`<small>${t("今日 ","Today ")}${formatCount(account.days.at(-1)*1000)} Token</small>`;
+        : account.recorded ? `<span class="stale">◷ ${t("待更新","Awaiting update")}</span>` : t("暂无额度记录","No quota recorded");
+      const mark=account.label.startsWith("Plus")?"P+":account.label[0];
+      const stamp=account.recorded?(fresh?t("数据采集于 ","Read at "):t("上次更新 ","As of "))+account.recorded:"";
+      group.innerHTML=line(`<i>${mark}</i><b>${account.label}</b>`,status)
+        +line(t("今日 ","Today ")+"<b>"+formatCount(account.days.at(-1)*1000)+"</b> Token",stamp);
       if(fresh) group.querySelector("button").onclick=()=>{
         document.querySelector("#usage-note").textContent=index===0
           ? t("每周额度 · 按近期消耗速度，预计 12/30 09:00 重置时剩余 58%。","Weekly quota · At this pace, about 58% will remain at reset on Dec 30 at 09:00.")
@@ -94,7 +136,7 @@ function render() {
       };
       for(const [type,left,reset] of account.limits){
         const period=type==="week"?t("每周","Weekly"):t("5 小时","5 hr");
-        group.insertAdjacentHTML("beforeend",`<div class="limit">${line(period+" · "+t("剩余 "+left+"%",left+"% left"),reset+t(" 重置"," reset"))}
+        group.insertAdjacentHTML("beforeend",`<div class="limit">${line(period,"<b>"+t("剩余 "+left+"%",left+"% left")+"</b>"+reset+t(" 重置"," reset"))}
           <span class="track"><i style="width:${left}%"></i></span></div>`);
       }
       card.append(group);
@@ -135,12 +177,11 @@ function render() {
   balances.forEach(({id,name,plan,source,amount,reset,subscription,note},i)=>{
     const card=document.createElement("details");
     card.open=expanded[demoClients.length+i] ?? false;
-    card.innerHTML=`<summary><img width="24" height="24" alt="" src="./assets/${id}.png">${name}</summary>
-      <div class="source-note">${source}</div>
+    card.innerHTML=heading(id,name,amount,source,note)+`
       <div class="demo-account"><div class="line"><b>${plan}</b><small>${t("读取于 ","Checked ")}12/27 14:20</small></div>
       <div>${amount}</div><small>${subscription ?? (t("重置时间 ","Resets ") + reset)}</small></div>
       ${daily(id)}<button class="show-trend" popovertarget="usage-note">${t("Token 趋势","Token trends")}</button>`;
-    card.querySelector("button").onclick=()=>document.querySelector("#usage-note").textContent=note;
+    card.querySelector(".show-trend").onclick=()=>document.querySelector("#usage-note").textContent=note;
     list.append(card);
   });
 }
@@ -156,22 +197,35 @@ function choose(group,change) {
 let startup=false;
 function renderApps(){
   const names=[["codex","ChatGPT / Codex","3.7 GB"],["claude-code","Claude","2.8 GB"],["kiro","Kiro","2.6 GB"],["trae","Trae CN","2.4 GB"],["trae-intl","Trae Global","1.8 GB"]];
-  document.querySelector("#app-list").innerHTML=`<p>${startup?t("按应用查看登录时启动的项目。Lite 可管理个人启动项，系统服务仅显示状态。","Review items that launch at sign-in. Lite manages personal items and shows system service status."):t("查看应用及关联文件的占用空间，卸载前逐项核对。","Review the space used by apps and their files before uninstalling.")}</p>`+
-    names.map(([id,name,size],i)=>line(icon(id)+name,startup?(i%2?t("已关闭","Off"):t("已开启","On")):size)).join("");
+  const apps=document.querySelector("#app-list");
+  const search=t("搜索应用","Search apps");
+  apps.innerHTML=`<input type="search" aria-label="${search}" placeholder="${search}">`+
+    names.map(([id,name,size],i)=>line(icon(id)+name,startup?
+      `<input type="checkbox" role="switch" aria-label="${name}" ${i%2?"":"checked"}>`:
+      size+`<button popovertarget="usage-note">${t("卸载","Uninstall")}</button>`)).join("");
+  apps.querySelector("input").oninput=e=>{
+    for(const row of apps.querySelectorAll(".line"))row.hidden=!row.firstChild.textContent.toLowerCase().includes(e.target.value.toLowerCase());
+  };
+  apps.querySelectorAll("button").forEach(button=>button.onclick=()=>{
+    document.querySelector("#usage-note").textContent=t("示例演示不会删除应用。使用 Ebbit 时，可在卸载前核对应用和关联文件。","This preview won’t delete apps. In Ebbit, review the app and related files before uninstalling.");
+  });
 }
 function renderPanels(){
   renderApps();
-  const rows=[
-    [t("CPU 占用","CPU usage"),"24%"],[t("GPU 占用","GPU usage"),"12%"],
-    [t("内存占用","Memory usage"),"18.6 / 32 GB"],[t("磁盘占用","Disk usage"),"628 GB / 1 TB"],
-    [t("CPU 温度","CPU temperature"),"53 °C"],[t("风扇转速","Fan speed"),"1,520 RPM"],
-    [t("散热压力","Thermal pressure"),t("正常","Nominal")],[t("系统网速","Network speed"),"↑ 124 KB/s　↓ 3.2 MB/s"],
-    [t("运行时间","Uptime"),t("3 天 6 小时","3d 6h")]
+  metrics=[
+    ["CPU",t("CPU 占用","CPU usage"),"24%"],["GPU",t("GPU 占用","GPU usage"),"12%"],
+    ["MEM",t("内存占用","Memory usage"),"58%"],["SSD",t("磁盘占用","Disk usage"),"63%"],
+    ["SEN",t("CPU 温度","CPU temperature"),"53°C"],["RPM",t("风扇转速","Fan speed"),"1520"],
+    ["Heat",t("散热压力","Thermal pressure"),t("正常","Nominal")],["NET",t("系统网速","Network speed"),"↑ 124 KB/s　↓ 3.2 MB/s"],
+    ["UP",t("运行时间","Uptime"),t("3 天 6 小时","3d 6h"),"3d 6h"]
   ];
-  document.querySelector("#system").innerHTML=rows.map(row=>line(...row)).join("");
-  document.querySelector("#files").innerHTML=`<p>${t("按大小筛选文件。Lite 默认查询下载、图片、音乐和影片文件夹，可授权扩展范围。","Filter files by size. Lite scans Downloads, Pictures, Music and Movies by default. Grant access to include more folders.")}</p>`+
-    [["Studio.mov","8.6 GB"],["Archive.zip","5.2 GB"],["Prototype.dmg","3.7 GB"],["Demo.mp4","2.1 GB"],["Samples.wav","1.2 GB"]].map(row=>line(...row)).join("");
+  document.querySelector("#system").innerHTML=metrics.map(([key,name,value])=>line("≡　"+name,value+check(key,name))).join("");
+  updateBar();
+  const files=[[["Studio.mov","8.6 GB"],["Archive.zip","5.2 GB"],["Prototype.dmg","3.7 GB"]],[["Demo.mp4","868 MB"],["Samples.wav","540 MB"]],[["Photos.zip","324 MB"]]];
+  document.querySelector("#files").innerHTML=`<div id="sizes"><button>${t("1 GB 以上","1 GB or more")}</button><button>500 MB – 1 GB</button><button>100 MB – 500 MB</button></div><div id="results"></div>`;
+  choose("sizes",i=>document.querySelector("#results").innerHTML=files[i].map(row=>line(...row)).join(""));
 }
+document.querySelector("#theme").onclick=()=>document.querySelector("#panel").classList.toggle("light");
 let active, filter, range, selectedBar;
 function segments(id, labels, change) {
   const group = document.getElementById(id);
