@@ -304,80 +304,149 @@ const usageGrid = document.getElementById("usage-grid");
 const speedList = document.getElementById("speed-list");
 const platforms = [...document.querySelectorAll("#platforms button")];
 let platform = 0;
-// Quota columns correspond to Lite, Full and Windows. A link to the provider
-// does not count as a quota reading. Token history is independent of quota.
-const usageClients = [
-  ["codex", "Codex", ["yes","yes",null], "all"],
-  ["claude-code", "Claude Code", ["record","record",null], "all"],
-  ["antigravity", "Antigravity", ["model","model",null], "all"],
-  ["dsh", "DeepSeek Harness", ["balance","balance",null], "all"],
-  ["trae", "Trae CN", ["walletPlan","walletPlan",null], "full-win"],
-  ["trae-intl", "Trae Global", ["dollarQuota","dollarQuota",null], "full-win"],
-  ["workbuddy", "WorkBuddy", [null,"credits",null], "all"],
-  ["workbuddy-ai", "WorkBuddy AI", [null,"credits",null], "all"],
-  ["codebuddy", "WorkBuddy Code", [null,"credits",null], "all"],
-  ["grok-build", "Grok Build", ["yes","yes","yes"]],
-  ["grok-bot", "Grok Bot", ["shared","shared","shared"]],
-  ["doubao", "Doubao", ["link","member","member"]]
+// BEGIN public catalog
+const catalogByEdition = [
+  [
+    ["codex","Codex",true,true,"yes","builtin"],
+    ["claude-code","Claude Code",true,true,"record","builtin"],
+    ["antigravity","Antigravity",true,true,"model","desktop"],
+    ["dsh","DeepSeek Harness",true,true,"balance","builtin"],
+    ["trae","Trae CN",true,false,"walletPlan","builtin"],
+    ["trae-intl","Trae Global",true,false,"dollarQuota","builtin"],
+    ["workbuddy","WorkBuddy",true,true,null,"builtin"],
+    ["workbuddy-ai","WorkBuddy AI",true,true,null,"builtin"],
+    ["codebuddy","WorkBuddy Code",true,true,null,"builtin"],
+    ["grok-build","Grok Build",true,false,"yes","desktop"],
+    ["grok-bot","Grok Bot",true,false,"shared","desktop"],
+    ["doubao","Doubao",true,false,"link","builtin"],
+    ["minimax","MiniMax Code",true,false,"miniPlan","desktop"],
+    ["junie","JetBrains AI · Junie",true,true,"license","desktop"],
+    ["comate","Baidu Comate",true,false,"webCredits","desktop"],
+    ["qianwen","Qianwen",true,false,"activity","desktop"],
+    ["ima","Tencent ima",true,false,"activity","desktop"],
+    ["manus","Manus",true,false,"webCredits","desktop"],
+    ["hermes-desktop","Hermes Desktop",true,true,"models","desktop"],
+    ["cline","Cline Desktop",true,true,"cost","desktop"],
+    ["kilo","Kilo Desktop",true,true,"cost","desktop"],
+    ["copilot","GitHub Copilot",true,true,"cliUsage","none"],
+    ["qwen","Qwen Code",true,true,null,"none"],
+    ["kimi","Kimi / Kimi Code",true,true,null,"desktop"],
+    ["opencode","OpenCode",true,true,"models","desktop"],
+    ["openclaw","OpenClaw",true,true,"models","desktop"],
+    ["qoder","Qoder",true,false,"webCredits","desktop"],
+    ["kiro","Kiro",true,false,"planCredits","desktop"],
+    ["gemini","Gemini",true,false,"prompts","desktop"],
+    ["microsoft-copilot","Microsoft Copilot",true,false,"profile","desktop"],
+    ["claude-duet","Claude Duet",true,false,"claudePlan","desktop"],
+    ["aionui","AionUi",false,false,null,"desktop"],
+    ["amp","Amp",false,false,null,"desktop"],
+    ["anythingllm","AnythingLLM",false,false,null,"desktop"],
+    ["lm-studio-bionic","LM Studio Bionic",false,false,null,"desktop"],
+    ["boltai","BoltAI",false,false,null,"desktop"],
+    ["chatbox","Chatbox AI",false,false,null,"desktop"],
+    ["chatglm","ChatGLM",false,false,null,"desktop"],
+    ["chatwise","ChatWise",false,false,null,"desktop"],
+    ["cherry-studio","Cherry Studio",false,false,null,"desktop"],
+    ["devin","Devin Desktop",false,false,null,"desktop"],
+    ["goose","goose",false,false,null,"desktop"],
+    ["granola","Granola",false,false,null,"desktop"],
+    ["jan","Jan",false,false,null,"desktop"],
+    ["lm-studio","LM Studio",false,false,null,"desktop"],
+    ["lobehub","LobeHub",false,false,null,"desktop"],
+    ["macwhisper","MacWhisper",false,false,null,"desktop"],
+    ["vibe","Mistral Vibe",false,false,null,"desktop"],
+    ["msty","Msty Studio",false,false,null,"desktop"],
+    ["open-webui","Open WebUI Desktop",false,false,null,"desktop"],
+    ["openchamber","OpenChamber",false,false,null,"desktop"],
+    ["paseo","Paseo",false,false,null,"desktop"],
+    ["perplexity","Perplexity",false,false,null,"desktop"],
+    ["poe","Poe",false,false,null,"desktop"],
+    ["superwhisper","Superwhisper",false,false,null,"desktop"],
+    ["t3code","T3 Code",false,false,null,"desktop"],
+    ["yuanbao","Tencent Yuanbao",false,false,null,"desktop"],
+    ["warp","Warp",false,false,null,"desktop"],
+    ["wispr-flow","Wispr Flow",false,false,null,"desktop"],
+    ["zed","Zed",false,false,null,"desktop"]
+  ],
+  [
+    ["codex","Codex",true,true,"yes","builtin"],
+    ["claude-code","Claude Code",true,true,"record","builtin"],
+    ["antigravity","Antigravity",true,true,"model","desktop"],
+    ["dsh","DeepSeek Harness",true,true,"balance","builtin"],
+    ["trae","Trae CN",true,true,"walletPlan","builtin"],
+    ["trae-intl","Trae Global",true,true,"dollarQuota","builtin"],
+    ["workbuddy","WorkBuddy",true,true,"credits","builtin"],
+    ["workbuddy-ai","WorkBuddy AI",true,true,"credits","builtin"],
+    ["codebuddy","WorkBuddy Code",true,true,"credits","builtin"],
+    ["grok-build","Grok Build",true,false,"yes","desktop"],
+    ["grok-bot","Grok Bot",true,false,"shared","desktop"],
+    ["doubao","Doubao",true,false,"member","builtin"],
+    ["minimax","MiniMax Code",true,false,"miniPlan","desktop"],
+    ["junie","JetBrains AI · Junie",true,true,"license","desktop"],
+    ["comate","Baidu Comate",true,false,"webCredits","desktop"],
+    ["qianwen","Qianwen",true,false,"activity","desktop"],
+    ["ima","Tencent ima",true,false,"activity","desktop"],
+    ["manus","Manus",true,false,"webCredits","desktop"],
+    ["hermes-desktop","Hermes Desktop",true,true,"models","desktop"],
+    ["cline","Cline Desktop",true,true,"cost","desktop"],
+    ["kilo","Kilo Desktop",true,true,"cost","desktop"],
+    ["copilot","GitHub Copilot",true,true,"cliUsage","none"],
+    ["qwen","Qwen Code",true,true,null,"none"],
+    ["kimi","Kimi / Kimi Code",true,true,null,"desktop"],
+    ["opencode","OpenCode",true,true,"models","desktop"],
+    ["openclaw","OpenClaw",true,true,"models","desktop"],
+    ["qoder","Qoder",true,false,"webCredits","desktop"],
+    ["kiro","Kiro",true,false,"planCredits","desktop"],
+    ["gemini","Gemini",true,false,"prompts","desktop"],
+    ["microsoft-copilot","Microsoft Copilot",true,false,"profile","desktop"],
+    ["claude-duet","Claude Duet",true,false,"claudePlan","desktop"],
+    ["aionui","AionUi",false,false,null,"desktop"],
+    ["amp","Amp",false,false,null,"desktop"],
+    ["anythingllm","AnythingLLM",false,false,null,"desktop"],
+    ["lm-studio-bionic","LM Studio Bionic",false,false,null,"desktop"],
+    ["boltai","BoltAI",false,false,null,"desktop"],
+    ["chatbox","Chatbox AI",false,false,null,"desktop"],
+    ["chatglm","ChatGLM",false,false,null,"desktop"],
+    ["chatwise","ChatWise",false,false,null,"desktop"],
+    ["cherry-studio","Cherry Studio",false,false,null,"desktop"],
+    ["devin","Devin Desktop",false,false,null,"desktop"],
+    ["goose","goose",false,false,null,"desktop"],
+    ["granola","Granola",false,false,null,"desktop"],
+    ["jan","Jan",false,false,null,"desktop"],
+    ["lm-studio","LM Studio",false,false,null,"desktop"],
+    ["lobehub","LobeHub",false,false,null,"desktop"],
+    ["macwhisper","MacWhisper",false,false,null,"desktop"],
+    ["vibe","Mistral Vibe",false,false,null,"desktop"],
+    ["msty","Msty Studio",false,false,null,"desktop"],
+    ["open-webui","Open WebUI Desktop",false,false,null,"desktop"],
+    ["openchamber","OpenChamber",false,false,null,"desktop"],
+    ["paseo","Paseo",false,false,null,"desktop"],
+    ["perplexity","Perplexity",false,false,null,"desktop"],
+    ["poe","Poe",false,false,null,"desktop"],
+    ["superwhisper","Superwhisper",false,false,null,"desktop"],
+    ["t3code","T3 Code",false,false,null,"desktop"],
+    ["yuanbao","Tencent Yuanbao",false,false,null,"desktop"],
+    ["warp","Warp",false,false,null,"desktop"],
+    ["wispr-flow","Wispr Flow",false,false,null,"desktop"],
+    ["zed","Zed",false,false,null,"desktop"]
+  ],
+  [
+    ["codex","Codex",true,true,null,"none"],
+    ["claude-code","Claude Code",true,true,null,"none"],
+    ["antigravity","Antigravity",true,true,null,"none"],
+    ["dsh","DeepSeek Harness",true,true,null,"none"],
+    ["trae","Trae CN",true,true,null,"none"],
+    ["trae-intl","Trae Global",true,true,null,"none"],
+    ["workbuddy","WorkBuddy",true,true,null,"none"],
+    ["workbuddy-ai","WorkBuddy AI",true,true,null,"none"],
+    ["codebuddy","WorkBuddy Code",true,true,null,"none"],
+    ["grok-build","Grok Build",true,false,"yes","none"],
+    ["grok-bot","Grok Bot",true,false,"shared","none"],
+    ["doubao","Doubao",true,false,"member","none"]
+  ]
 ];
-// Additional macOS usage cards. History is independent of account credits.
-const macUsageClients = [
-  ["minimax", "MiniMax Code", ["miniPlan","miniPlan"]],
-  ["junie", "JetBrains AI · Junie", ["license","license"], "mac"],
-  ["comate", "Baidu Comate", ["webCredits","webCredits"]],
-  ["qianwen", "Qianwen", ["activity","activity"]],
-  ["ima", "Tencent ima", ["activity","activity"]],
-  ["manus", "Manus", ["webCredits","webCredits"]],
-  ["hermes-desktop", "Hermes Desktop", ["models","models"], "mac"],
-  ["cline", "Cline Desktop", ["cost","cost"], "mac"],
-  ["kilo", "Kilo Desktop", ["cost","cost"], "mac"],
-  ["copilot", "GitHub Copilot", ["cliUsage","cliUsage"], "mac"],
-  ["qwen", "Qwen Code", [null,null], "mac"],
-  ["kimi", "Kimi / Kimi Code", [null,null], "mac"],
-  ["opencode", "OpenCode", ["models","models"], "mac"],
-  ["openclaw", "OpenClaw", ["models","models"], "mac"],
-  ["qoder", "Qoder", ["webCredits","webCredits"]],
-  ["kiro", "Kiro", ["planCredits","planCredits"]],
-  ["gemini", "Gemini", ["prompts","prompts"]],
-  ["microsoft-copilot", "Microsoft Copilot", ["profile","profile"]],
-  ["claude-duet", "Claude Duet", ["claudePlan","claudePlan"]]
-];
-const usageOnly = new Set(["copilot","qwen"]);
-const builtInSpeed = new Set(["claude-code","codex","workbuddy","workbuddy-ai","codebuddy","trae","trae-intl","dsh","doubao"]);
+// END public catalog
 const namesZh = {comate:"百度 Comate", qianwen:"千问", ima:"腾讯 ima", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
-// Desktop bundles are eligible after signature recognition. CLI-only and
-// extension-only detection entries do not qualify as speed support.
-const speedClients = [
-  ["aionui", "AionUi"],
-  ["amp", "Amp"],
-  ["anythingllm", "AnythingLLM"],
-  ["lm-studio-bionic", "LM Studio Bionic"],
-  ["boltai", "BoltAI"],
-  ["chatbox", "Chatbox AI"],
-  ["chatglm", "ChatGLM"],
-  ["chatwise", "ChatWise"],
-  ["cherry-studio", "Cherry Studio"],
-  ["devin", "Devin Desktop"],
-  ["goose", "goose"],
-  ["granola", "Granola"],
-  ["jan", "Jan"],
-  ["lm-studio", "LM Studio"],
-  ["lobehub", "LobeHub"],
-  ["macwhisper", "MacWhisper"],
-  ["vibe", "Mistral Vibe"],
-  ["msty", "Msty Studio"],
-  ["open-webui", "Open WebUI Desktop"],
-  ["openchamber", "OpenChamber"],
-  ["paseo", "Paseo"],
-  ["perplexity", "Perplexity"],
-  ["poe", "Poe"],
-  ["superwhisper", "Superwhisper"],
-  ["t3code", "T3 Code"],
-  ["yuanbao", "Tencent Yuanbao"],
-  ["warp", "Warp"],
-  ["wispr-flow", "Wispr Flow"],
-  ["zed", "Zed"],
-];
 // Keep client links on official homepages, including shared brand domains.
 const officialSites = {
   "minimax": "https://code.minimax.cn/",
@@ -450,18 +519,15 @@ function productLink(id, text) {
   link.textContent = text;
   return link;
 }
-function supportsHistory(history, edition) {
-  return history === "all" || (history === "mac" && edition !== 2) || (history === "full-win" && edition !== 0);
-}
 function clientName(id, name) {
   return t(namesZh[id] || name, name);
 }
 function renderHistoryComparison() {
-  const clients = usageClients.concat(macUsageClients);
-  const forEdition = edition => clients.filter(([, , , history]) => supportsHistory(history, edition));
+  const forEdition = edition => catalogByEdition[edition].filter(([, , , history]) => history);
   const lite = forEdition(0);
   const full = forEdition(1);
-  const extra = full.filter(client => !lite.includes(client)).map(([id, name]) => clientName(id, name));
+  const liteIds = new Set(lite.map(([id]) => id));
+  const extra = full.filter(([id]) => !liteIds.has(id)).map(([id, name]) => clientName(id, name));
   const count = n => t(n + " 个客户端", n + (n === 1 ? " client" : " clients"));
   const names = english ? new Intl.ListFormat("en").format(extra) : extra.join("、");
   document.getElementById("history-lite").textContent = count(lite.length);
@@ -482,14 +548,12 @@ function renderCatalog() {
     planCredits: t("套餐积分","Plan credits"), prompts: t("缓存提问次数","Cached prompts"),
     profile: t("账号记录","Local profile"), claudePlan: t("Claude 共享额度","Shared Claude quota")
   };
-  const items = windows ? usageClients : usageClients.concat(macUsageClients, speedClients);
+  const items = catalogByEdition[platform];
   const usage = [], traffic = [];
-  for (const [id, name, byEdition, history] of items) {
-    const quota = byEdition?.[platform];
-    const hasTokens = supportsHistory(history, platform);
+  for (const [id, name, hasUsage, hasTokens, quota, speed] of items) {
     const item = document.createElement("li");
     item.dataset.id = id;
-    item.dataset.speed = windows || usageOnly.has(id) ? "none" : builtInSpeed.has(id) ? "builtin" : "desktop";
+    item.dataset.speed = speed;
     const title = clientName(id, name);
     const icon = document.createElement("picture");
     const image = new Image(36, 36);
@@ -498,7 +562,7 @@ function renderCatalog() {
     image.src = combined ? "./assets/openai.svg" : "./assets/" + id + ".png";
     icon.append(image);
     item.append(icon);
-    if (!byEdition) {
+    if (!hasUsage) {
       item.append(productLink(id, title));
       traffic.push(item);
       continue;
@@ -517,7 +581,7 @@ function renderCatalog() {
       features.append(badge);
     }
     if (item.dataset.speed !== "none") {
-      tag(builtInSpeed.has(id) ? t("流量","Traffic") : t("桌面流量","Desktop traffic"), "speed");
+      tag(speed === "builtin" ? t("流量","Traffic") : t("桌面流量","Desktop traffic"), "speed");
     }
     if (!windows && (id==="codex" || id==="claude-code")) tag(t("额度预测","Forecast"), "quota");
     if (quota) tag(quotas[quota], ["link", "profile", "prompts", "activity"].includes(quota) ? "external" : "quota");
@@ -527,7 +591,7 @@ function renderCatalog() {
     item.append(label, features);
     usage.push(item);
   }
-  const count=items.filter(([, , ,history])=>supportsHistory(history,platform)).length;
+  const count=items.filter(([, , ,history])=>history).length;
   document.querySelector("#coverage").textContent=windows
     ? t("开发中 · "+usage.length+" 个客户端，其中 "+count+" 个支持本机 Token 趋势。网速为整机读数。","In development · "+usage.length+" clients, including "+count+" with local token history. Network speeds are system-wide.")
     : t(usage.length+" 个用量客户端，其中 "+count+" 个支持本机 Token 趋势。流量包含实时网速和今日上传、下载。",usage.length+" usage clients, including "+count+" with local token history. Traffic includes live speeds and daily uploads and downloads.");

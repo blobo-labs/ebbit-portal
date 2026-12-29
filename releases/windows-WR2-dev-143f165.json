@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "edition": "windows",
+  "version": "WR2-dev-143f165",
+  "clients": [
+    {
+      "id": "codex",
+      "name": "Codex",
+      "icon": "codex",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "icon": "claude-code",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "icon": "antigravity",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "dsh",
+      "name": "DeepSeek Harness",
+      "icon": "dsh",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "trae",
+      "name": "Trae CN",
+      "icon": "trae",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "trae-intl",
+      "name": "Trae Global",
+      "icon": "trae-intl",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "icon": "workbuddy",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "workbuddy-ai",
+      "name": "WorkBuddy AI",
+      "icon": "workbuddy-ai",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "codebuddy",
+      "name": "WorkBuddy Code",
+      "icon": "codebuddy",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "grok-build",
+      "name": "Grok Build",
+      "icon": "grok-build",
+      "usage": true,
+      "history": false,
+      "note": "yes",
+      "traffic": "none"
+    },
+    {
+      "id": "grok-bot",
+      "name": "Grok Bot",
+      "icon": "grok-bot",
+      "usage": true,
+      "history": false,
+      "note": "shared",
+      "traffic": "none"
+    },
+    {
+      "id": "doubao",
+      "name": "Doubao",
+      "icon": "doubao",
+      "usage": true,
+      "history": false,
+      "note": "member",
+      "traffic": "none"
+    }
+  ]
+}
