@@ -21,3 +21,5 @@ Mac 快照由应用仓库使用 --app 对照实际签名包生成。核对可选
 npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.56.1
 bash tools/check-browser.sh
 ```
+
+浏览器测试使用动态分配的本机端口，可并行运行。测试从首页点击隐私政策、使用条款并返回，检查两种语言、演示标签实际显示的面板、链接和图片。仅检查外部站点地址格式，不请求外部内容。下载尚未开放时不模拟安装。

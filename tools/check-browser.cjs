@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright-core");
 const versions = require("../releases/selected.json");
-const base = "http://127.0.0.1:18123/ebbit-portal/";
+const base = "http://127.0.0.1:" + Number(process.argv[2]) + "/ebbit-portal/";
 
 async function checkDemo(page) {
   for (const [index, edition] of ["lite", "full", "windows"].entries()) {
@@ -15,6 +15,8 @@ async function checkDemo(page) {
       el.dataset.speed, el.querySelector("img").getAttribute("src")
     ]));
     assert.deepEqual(actual.sort(), expected.sort());
+    assert.ok(await page.locator("#catalog a").evaluateAll(links =>
+      links.length > 0 && links.every(link => link.protocol === "https:" && link.hostname)));
     const totals = await page.locator("#coverage").textContent();
     assert.deepEqual(totals.match(/\d+/g).map(Number),
       [rows.filter(x => x.usage).length, rows.filter(x => x.history).length]);
@@ -24,6 +26,8 @@ async function checkDemo(page) {
     const tab = page.locator("#tabs button").nth(i);
     await tab.click();
     assert.equal(await tab.getAttribute("aria-pressed"), "true");
+    assert.deepEqual(await page.locator("#screen > :visible").evaluateAll(els => els.map(el => el.id)),
+      [["clients", "system", "apps", "files"][i]]);
   }
   for (const control of ["theme", "statusbar"]) {
     const attribute = control === "theme" ? "class" : "hidden";
@@ -43,18 +47,34 @@ async function main() {
       const page = await browser.newPage({viewport: {width, height: 900}, locale: "zh-CN"});
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
+      page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
+      page.on("requestfailed", r => { if (r.url().startsWith(base)) errors.push(r.url() + " " + r.failure()?.errorText); });
       page.on("response", r => { if (r.status() >= 400) errors.push(r.url()); });
       await page.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
-      for (const path of ["", "privacy.html", "terms.html"]) {
-        await page.goto(base + path);
-        for (const lang of ["zh-CN", "en"]) {
-          assert.equal(await page.locator("html").getAttribute("lang"), lang);
-          assert.ok((await page.locator("h1").textContent()).trim());
-          if (!path) await checkDemo(page);
+      async function checkPage(path, lang) {
+        assert.equal(page.url(), base + path);
+        assert.equal(await page.locator("html").getAttribute("lang"), lang);
+        const title = (await page.locator("h1").textContent()).trim();
+        assert.match(title, lang === "en" ? /[a-zA-Z]{3}/ : /[一-龥]/);
+        await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())));
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+        console.log(width, path || "home", lang, "OK");
+      }
+      await page.goto(base);
+      for (const lang of ["zh-CN", "en"]) {
+        if (lang === "en") await page.locator("#language").click();
+        await checkPage("", lang);
+        assert.ok(await page.locator('a[href^="#"]').evaluateAll(links =>
+          links.length > 0 && links.every(a => document.getElementById(a.hash.slice(1)))));
+        await checkDemo(page);
+        for (const path of ["privacy.html", "terms.html"]) {
+          const link = page.locator('footer a[href="./' + path + '"]');
+          assert.equal(await link.count(), 1, path);
+          await link.click();
+          await checkPage(path, lang);
+          await page.locator('footer a[href="./"]').click();
+          assert.equal(page.url(), base);
           await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())));
-          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-          console.log(width, path || "home", lang, "OK");
-          await page.locator("#language").click();
         }
       }
       assert.deepEqual(errors, []);

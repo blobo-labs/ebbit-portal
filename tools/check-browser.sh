@@ -2,15 +2,18 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$(mktemp -d)
+trap 'rm -rf "$root"' EXIT
 mkdir "$root/ebbit-portal"
 cp -R assets *.html *.js style.css "$root/ebbit-portal/"
-python3 -m http.server 18123 --bind 127.0.0.1 --directory "$root" >"$root/server.log" 2>&1 &
-pid=$!
-trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rm -rf "$root"' EXIT
-for attempt in {1..40}; do
-    kill -0 "$pid"
-    if curl -fsS http://127.0.0.1:18123/ebbit-portal/ >/dev/null 2>&1; then break; fi
-    sleep .25
-done
-kill -0 "$pid"
-node tools/check-browser.cjs
+python3 - "$root" <<'PY'
+import functools, http.server, subprocess, sys, threading
+
+handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=sys.argv[1])
+http.server.ThreadingHTTPServer.request_queue_size = 128
+with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        sys.exit(subprocess.call(["node", "tools/check-browser.cjs", str(server.server_port)]))
+    finally:
+        server.shutdown()
+PY
