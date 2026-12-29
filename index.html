@@ -6,8 +6,8 @@
 <title>Ebbit · 在 Mac 菜单栏查看 AI 额度、Token 和流量</title>
 <meta name="description" content="查看 Codex、Claude 等客户端的多账号额度、Token 趋势和今日流量。体验 Ebbit 的交互演示，对比 Mac 版 Lite 和 Full。Windows 版开发中。">
 <link rel="icon" href="./assets/ebbit-icon.png">
-<link rel="stylesheet" href="./style.css?v=20261229b">
-<script defer src="./site.js?v=20261229c"></script>
+<link rel="stylesheet" href="./style.css?v=20261229za">
+<script defer src="./site.js?v=20261229ze"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -84,12 +84,32 @@
 <button>Mac · Lite</button><button>Mac · Full</button><button>Windows</button>
 </div>
 <p id="coverage" aria-live="polite"></p>
-<div id="catalog">
-<ul id="usage-grid" aria-label="用量客户端" data-label="Usage clients"></ul>
-<section id="speed-group">
-<h3 data-en="More desktop apps with live speeds and daily traffic">更多支持实时网速和今日流量的桌面应用</h3>
-<ul id="speed-list"></ul>
-</section>
+<div id="capability-key">
+<span class="supported"><span data-en="Supported in this edition">当前版本支持</span></span>
+<span class="unavailable"><span data-en="Supported in another Ebbit edition">其他 Ebbit 版本支持</span></span>
+<span class="vendor"><span data-en="Available from the provider or an extension, not in Ebbit">厂商或扩展提供，Ebbit 暂不支持</span></span>
+<span class="absent"><span data-en="Unavailable in this client">客户端无此功能</span></span>
+<span id="unverified" data-en="Blank = unverified">空白表示待核实</span>
+</div>
+<p id="availability" data-en="Availability depends on your plan, sign-in status and permissions.">实际可用功能取决于套餐、登录状态和授权。</p>
+<div id="client-note" popover="auto" role="tooltip" aria-labelledby="client-note-title">
+<strong id="client-note-title"></strong>
+<p></p>
+</div>
+<div class="catalog-scroll">
+<table id="catalog" aria-label="客户端能力对照" data-label="Client capabilities" aria-describedby="coverage capability-key">
+<thead><tr>
+<th scope="col" data-en="Client">客户端</th>
+<th scope="col" data-feature="quota" data-en="Quota left">剩余额度</th>
+<th scope="col" data-feature="forecast" data-en="Forecast">额度预测</th>
+<th scope="col" data-feature="credits"><button type="button" class="feature-info" id="credits-info" data-en="Credits left">剩余积分</button></th>
+<th scope="col" data-feature="reset" data-en="Reset time">重置时间</th>
+<th scope="col" data-feature="accounts"><button type="button" class="feature-info" id="accounts-info" data-en="Multiple accounts">多账号</button></th>
+<th scope="col" data-feature="tokens" data-en="Token trends">Token 趋势</th>
+<th scope="col" data-feature="traffic" data-en="Traffic">流量</th>
+</tr></thead>
+<tbody></tbody>
+</table>
 </div>
 </section>
 <section id="compare" class="wrap section">

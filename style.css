@@ -147,12 +147,58 @@ h2 { font-size:clamp(30px,3.4vw,46px); line-height:1.21; letter-spacing:-.04em; 
 .section { border-top:1px solid var(--rule); padding:78px 0; text-align:center }
 #platforms { width:min(100%,410px); margin:27px auto 0; background:#f2f0ed; font-size:15px }
 #platforms button { padding:7px 0 }
-#coverage { font-size:15px; margin-bottom:28px }
-#usage-grid { text-align:left }
-#usage-grid li:hover { background:#faf8f6; border-radius:16px }
-/* Client directory */
-#catalog { --icon-size:44px }
-#catalog ul { list-style:none; margin:0; padding:0 }
+#coverage { text-wrap:balance; font-size:15px; margin-bottom:14px }
+/* Client capabilities */
+#capability-key { display:flex; justify-content:center; flex-wrap:wrap; gap:6px clamp(10px,3vw,32px); margin:0 auto 6px; font-size:14px }
+#capability-key > span { display:inline-flex; align-items:center; gap:5px }
+:is(#capability-key,#catalog) :is(.supported,.unavailable,.vendor)::before {
+  content:""; display:block; width:13px; height:13px; border-radius:50%; background:currentColor;
+}
+#catalog td::before { margin:auto }
+#unverified { color:#554e49 }
+#availability { margin:0 auto 16px; color:var(--muted); font-size:13px }
+#capability-key span span { color:#554e49; font-weight:400 }
+:is(#catalog,#capability-key) .supported { color:#19bf68 }
+:is(#catalog,#capability-key) .unavailable { color:#ffbf0b }
+:is(#catalog,#capability-key) .vendor { color:#e2e2e2 }
+:is(#catalog,#capability-key) .absent::before {
+  content:"-"; display:block; width:10px; text-align:center; color:var(--muted); font:600 17px/1 system-ui;
+}
+@media(max-width:480px) {
+  #capability-key { display:grid; grid-template-columns:fit-content(41%) fit-content(52%); text-align:left; font-size:12px; gap:6px 16px }
+  html:lang(zh) #coverage { word-break:keep-all; max-width:19em; text-wrap:wrap }
+  #capability-key > span { gap:3px }
+  #capability-key .vendor { grid-column:1 / -1; justify-content:center }
+}
+#catalog { --icon-size:26px; margin:0 auto; border:1px solid var(--rule); border-radius:16px }
+#catalog :is(th,td) { vertical-align:middle; padding:5px 4px; text-align:center }
+#catalog th:first-child { width:27%; padding-left:16px; text-align:left }
+#catalog thead th { position:sticky; top:0; z-index:1; background:#f8f6f3; font-size:15px; padding-block:10px }
+#catalog thead th:first-child { border-top-left-radius:15px }
+#catalog thead th:last-child { border-top-right-radius:15px }
+#catalog tbody tr:last-child > * { border-bottom:0 }
+#catalog tbody tr:is(:hover,:focus-within) { background:#faf8f6 }
+#catalog th div { display:flex; align-items:center; gap:12px; line-height:1.3 }
+#catalog thead th { text-wrap:balance }
+#catalog .client-info {
+  display:grid; place-items:center; flex:none; width:24px; height:24px; margin-left:-10px;
+  color:#867f77; transform:translateY(-3px);
+}
+.feature-info { display:inline-flex; align-items:center; justify-content:center; gap:3px; font:inherit; color:inherit; min-height:24px }
+.feature-info::after { color:#867f77; flex:none; align-self:flex-start }
+.feature-info:is(:hover,:focus-visible)::after { color:var(--accent) }
+.feature-info::after,.client-info::before {
+  content:"i"; border:1.3px solid; border-radius:50%; width:13px; height:13px;
+  font:600 11px/13px Georgia,serif;
+}
+#catalog .client-info:is(:hover,:focus-visible) { color:var(--accent) }
+#client-note {
+  position:fixed; inset:auto; margin:0; width:min(300px,92vw); max-height:80dvh; padding:12px 15px; color:var(--ink); background:white;
+  border:1px solid var(--rule); border-radius:14px; box-shadow:0 8px 36px #34230d26;
+  font-size:15px; text-align:left;
+}
+#client-note p { margin-top:5px; font-size:14px; color:var(--muted); line-height:1.65 }
+#client-note::backdrop { background:transparent; pointer-events:none }
 #catalog picture {
   display:block; width:var(--icon-size); height:var(--icon-size); flex:none;
   background:white; border-radius:23%; overflow:clip;
@@ -160,53 +206,51 @@ h2 { font-size:clamp(30px,3.4vw,46px); line-height:1.21; letter-spacing:-.04em; 
 }
 /* Mac app icons usually have a 102–104px face on a 128px canvas. */
 #catalog img { display:block; width:100%; height:100%; object-fit:contain; transform:scale(1.23) }
-#usage-grid img[src$="/openai.svg"] { transform:scale(1.55) }
+#catalog img[src$="/openai.svg"] { transform:scale(1.55) }
 #catalog :is([data-id="claude-duet"],[data-id="goose"],[data-id="lobehub"]) img { transform:none }
-#speed-list [data-id="qoder"] img { transform:scale(1.29) }
-#speed-list [data-id="msty"] img { transform:scale(1.14) }
-#speed-list [data-id="jan"] img { transform:scale(.85) }
-#usage-grid { background:white; border:1px solid var(--rule); border-radius:20px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
-#usage-grid li { display:grid; grid-template-columns:var(--icon-size) 1fr; align-content:center; column-gap:12px; row-gap:5px; padding:18px 10px 18px 16px }
-#usage-grid picture { align-self:center; grid-row:1 / 3 }
-#usage-grid strong { font-size:15px; line-height:1.3; letter-spacing:-.3px }
-#usage-grid li div { display:flex; flex-wrap:wrap; gap:4px }
-#usage-grid span { font-size:12px; line-height:1.5; padding:1px 5px; border-radius:5px; font-weight:500 }
-.speed { color:#205b86; background:#ebf4fc }
-.quota { color:#995033; background:#fff0e7 }
-.history { color:#17694e; background:#e8f7f0 }
-.external { color:#655f59; background:#f2efec }
-/* Stretch the first link over the tile. The second name has its own target. */
-#catalog li { position:relative; isolation:isolate }
-#catalog a:first-of-type::after { content:""; position:absolute; inset:0; z-index:1; border-radius:12px }
-#catalog strong a + a { position:relative; z-index:2 }
+#catalog [data-id="qoder"] img { transform:scale(1.29) }
+#catalog [data-id="msty"] img { transform:scale(1.14) }
+#catalog [data-id="jan"] img { transform:scale(.85) }
 #catalog a:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 #catalog a:hover { text-decoration:underline; text-underline-offset:3px }
-#speed-group { margin-top:42px; text-align:center }
-#speed-group h3 { margin:0 0 26px; color:#635c55; font-size:17px; font-weight:560 }
-#speed-list { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:25px 10px }
-#speed-list li { display:flex; align-items:center; flex-direction:column; gap:8px; color:#4b4946; font-weight:500; font-size:13px; line-height:1.3; overflow-wrap:anywhere }
-@media(max-width:1130px) { #speed-list { grid-template-columns:repeat(7,minmax(0,1fr)) } }
-@media(max-width:850px) { #speed-list { grid-template-columns:repeat(5,minmax(0,1fr)) } }
-@media(max-width:1130px) {
-  #usage-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+@media(max-width:900px) {
+  #support { width:95% }
+  #catalog { --icon-size:23px }
+  #catalog :is(th,td),#catalog thead th { font-size:13px; padding:5px 3px; line-height:1.4 }
+  #catalog th div { gap:6px }
+  #catalog .client-info { margin-left:-5px }
+  #catalog th:first-child { padding-left:9px }
+  #catalog thead th { padding-inline:2px }
 }
-@media(max-width:850px) {
-  #usage-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+@media(max-width:660px) {
+  #catalog picture { display:none }
+  #catalog th div { gap:0 }
+  #catalog tbody :is(th,td) { padding-block:3px }
+  #catalog th:first-child { width:28%; padding-left:6px }
+  #catalog .client-info { margin-left:0; width:21px }
+  #catalog :is(th,td),#catalog thead th { font-size:12px; line-height:1.35 }
+  #catalog thead th:not(:first-child) { padding-inline:1px }
+  .feature-info { flex-direction:column; gap:1px }
+  .feature-info::after { align-self:center }
+  html:lang(zh) #catalog th[data-feature="credits"] { width:40px }
+  html:lang(zh) #credits-info { width:38px; flex-direction:row; gap:1px }
+  html:lang(zh) #credits-info::after { align-self:flex-start; width:10px; height:10px; font-size:9px; line-height:10px }
+  #catalog th[data-feature="tokens"] { letter-spacing:-.3px }
+  #availability { font-size:12px }
+  #coverage { font-size:14px }
+  html:lang(en) .catalog-scroll { overflow:auto; max-height:75svh }
+  html:lang(en) #catalog { min-width:640px }
+  html:lang(en) #catalog th:first-child { position:sticky; left:0; width:23%; background:white; border-right:1px solid var(--rule) }
+  html:lang(en) #catalog thead th:first-child { z-index:2; background:#f8f6f3 }
 }
-@media(max-width:650px) {
-  #support { width:94% }
-  #catalog { --icon-size:36px }
-  #usage-grid li { padding:12px 7px; column-gap:5px; row-gap:7px; align-items:center; align-content:start }
-  #usage-grid picture { grid-row:auto }
-  #usage-grid strong { font-size:14px; overflow-wrap:anywhere }
-  #usage-grid li div { grid-column:1/-1 }
-  #usage-grid span { font-size:11px; padding:2px 4px }
-  #speed-group { margin-top:30px }
-  #speed-list { grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px 6px }
-  #speed-list li { font-size:12px }
+@media(max-width:490px) {
+  html:lang(zh) #catalog thead th:not(:first-child) { font-size:11px }
+  html:lang(zh) #catalog th[data-feature="traffic"] { width:25px }
+  html:lang(zh) #catalog th:is([data-feature="accounts"], [data-feature="tokens"]) { width:36px }
 }
-@media(max-width:430px) {
-  #speed-list { grid-template-columns:repeat(3,minmax(0,1fr)) }
+@media(max-width:340px) {
+  html:lang(zh) #catalog thead th:not(:first-child) { font-size:10.5px; padding-inline:0 }
+  html:lang(zh) #catalog th:first-child { width:28%; padding-left:4px; padding-right:1px }
 }
 table { border-spacing:0; text-align:left; width:100%; table-layout:fixed; margin:34px auto; font-size:15px; overflow-wrap:anywhere }
 th,td { padding:16px; border-bottom:1px solid var(--rule); vertical-align:top }

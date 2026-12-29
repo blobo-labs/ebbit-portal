@@ -2,24 +2,180 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright-core");
 const versions = require("../releases/selected.json");
+const audit = require("../releases/capabilities.json");
+const includesEdition = {lite: ["mac", "all"], full: ["mac", "full", "full+win", "all"], windows: ["all", "full+win"]};
 const base = "http://127.0.0.1:" + Number(process.argv[2]) + "/ebbit-portal/";
 
 async function checkDemo(page) {
+  let firstColumn;
+  const clients = require("../releases/lite-" + versions.lite + ".json").clients;
   for (const [index, edition] of ["lite", "full", "windows"].entries()) {
     await page.locator("#platforms button").nth(index).click();
     const rows = require("../releases/" + edition + "-" + versions[edition] + ".json").clients;
-    const expected = rows.map(row => [row.id, row.usage, row.history, row.traffic,
-      "./assets/" + (row.id === "codex" && edition !== "windows" ? "openai.svg" : row.icon + ".png")]);
-    const actual = await page.locator("#catalog li").evaluateAll(items => items.map(el => [
-      el.dataset.id, el.parentNode.id === "usage-grid", !!el.querySelector(".history"),
-      el.dataset.speed, el.querySelector("img").getAttribute("src")
-    ]));
-    assert.deepEqual(actual.sort(), expected.sort());
+    const windows = edition === "windows";
+    const expected = clients.map(row => {
+      const states = audit.clients[row.id].filter((_, i) => audit.columns[i] !== "balance").map(code => {
+        if (includesEdition[edition].includes(code)) return "supported";
+        return code === "?" ? "unknown" : code === "-" ? "absent" : code === "vendor" ? "vendor" : "unavailable";
+      });
+      return [row.id, states, "./assets/" + (row.id === "codex" ? "openai.svg" : row.icon + ".png")];
+    });
+    const headings = await page.locator("#catalog thead th[data-feature]").evaluateAll(items =>
+      items.map(item => item.dataset.feature));
+    assert.deepEqual(headings, ["quota", "forecast", "credits", "reset", "accounts", "tokens", "traffic"]);
+    const actual = await page.locator("#catalog tbody tr").evaluateAll(items => items.map(el =>
+      [el.dataset.id, [...el.querySelectorAll("td")].map(cell => cell.className),
+        el.querySelector("img").getAttribute("src")]));
+    const column = await page.locator("#catalog tbody th").evaluateAll(nodes => nodes.map(th => th.innerHTML));
+    firstColumn ??= column;
+    assert.deepEqual(column, firstColumn);
+    const ids = actual.map(row => row[0]);
+    for (const family of [
+      ["claude-code","claude-duet"], ["antigravity","gemini"], ["trae","trae-intl","doubao"],
+      ["workbuddy","workbuddy-ai","codebuddy","ima","yuanbao"], ["grok-build","grok-bot"],
+      ["qianwen","qwen","qoder"], ["copilot","microsoft-copilot"], ["lm-studio","lm-studio-bionic"]
+    ]) {
+      const start = ids.indexOf(family[0]);
+      assert.deepEqual(ids.slice(start, start + family.length), family);
+    }
+    const byID = (a,b) => a[0].localeCompare(b[0]);
+    assert.deepEqual(actual.slice().sort(byID), expected.sort(byID));
+    assert.equal(await page.locator("#catalog .client-info").count(), clients.length);
+    const info = page.locator('#catalog [data-id="gemini"] .client-info');
+    const note = page.locator("#client-note");
+    const creditsInfo = page.locator("#credits-info");
+    await creditsInfo.hover();
+    await note.waitFor({state:"visible", timeout:2000});
+    assert.match(await note.locator("p").textContent(), /另购积分|Purchases/);
+    assert.equal(await note.locator("strong").textContent(), await creditsInfo.textContent());
+    await page.keyboard.press("Escape");
+    await creditsInfo.focus();
+    await page.keyboard.press("Enter");
+    assert.ok(await note.isVisible());
+    await page.keyboard.press("Escape");
+    await page.locator("#accounts-info").hover();
+    await note.waitFor({state:"visible", timeout:2000});
+    assert.match(await note.locator("p").textContent(), windows ? /切换账号|Switch accounts/ : /已识别账号|recognized account/);
+    await page.keyboard.press("Escape");
+    await page.locator('#catalog [data-id="dsh"] .client-info').hover();
+    await note.waitFor({state:"visible", timeout:2000});
+    assert.match(await note.locator("p").textContent(), windows
+      ? /Windows 版暂不支持查看账户余额|not yet on Windows/
+      : /按账号和币种查看账户余额|account balances by account and currency/);
+    await page.keyboard.press("Escape");
+    await info.hover();
+    await note.waitFor({state:"visible", timeout:2000});
+    const bounds = await note.boundingBox();
+    assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= page.viewportSize().width);
+    await note.hover();
+    await page.mouse.move(1, 1);
+    await note.waitFor({state:"hidden", timeout:2000});
+    await info.click();
+    assert.ok(await note.isVisible());
+    assert.equal(await note.locator("strong").textContent(), "Gemini");
+    assert.match(await note.locator("p").textContent(), windows ? /尚未接入|not supported/ : /提问次数|Prompts/);
+    await page.keyboard.press("Escape");
+    assert.ok(!await note.isVisible());
+    assert.ok(await page.locator("#catalog .client-info").evaluateAll(buttons => buttons.every(button => {
+      button.click();
+      const pop = document.querySelector("#client-note");
+      const detail = pop.querySelector("p").textContent;
+      const id = button.closest("tr").dataset.id;
+      if (id === "codex" && !/美国|US ChatGPT/.test(detail)) return false;
+      if (id === "anythingllm" && (!/Docker/.test(detail) || /离线|offline/.test(detail))) return false;
+      const valid = pop.matches(":popover-open") && pop.querySelector("p").textContent.length > 1;
+      pop.hidePopover();
+      return valid;
+    })));
+    const totalsByFeature = headings.map((_, i) => actual.filter(([, cells]) => cells[i] === "supported").length);
+    assert.deepEqual(totalsByFeature, {
+      lite: [9, 3, 3, 11, 13, 21, 58], full: [10, 3, 3, 11, 13, 23, 58], windows: [3, 0, 0, 0, 7, 9, 0]
+    }[edition]);
+    const supportedIDs = feature => actual.filter(([, cells]) =>
+      cells[headings.indexOf(feature)] === "supported").map(([id]) => id).sort();
+    const credits = ["comate", "manus", "kiro"];
+    assert.deepEqual(supportedIDs("credits"), windows ? [] : credits.sort());
+    const quotas = ["grok-build", "grok-bot"];
+    if (!windows) quotas.push("codex", "claude-code", "antigravity", "trae", "trae-intl", "minimax", "claude-duet");
+    if (edition !== "lite") quotas.push("doubao");
+    assert.deepEqual(supportedIDs("quota"), quotas.sort());
+    assert.deepEqual(supportedIDs("forecast"), windows ? [] : ["claude-code", "claude-duet", "codex"]);
+    assert.deepEqual(supportedIDs("tokens"), rows.filter(row => row.history).map(row => row.id).sort());
+    assert.deepEqual(supportedIDs("traffic"), rows.filter(row => row.traffic !== "none").map(row => row.id).sort());
+    const stateFor = id => actual.find(([client]) => client === id)[1];
+    for (const id of ["goose", "grok-build", "kiro", "qoder", "vibe"])
+      assert.equal(stateFor(id)[5], windows ? "unavailable" : "supported", id);
+    for (const id of ["codex", "claude-code", "antigravity", "grok-bot", "gemini"])
+      assert.equal(stateFor(id)[2], "absent");
+    for (const id of ["trae", "minimax", "workbuddy", "workbuddy-ai", "qoder", "devin", "perplexity"])
+      assert.equal(stateFor(id)[2], "unknown");
+    for (const id of ["junie", "codebuddy", "copilot"]) assert.equal(stateFor(id)[2], "vendor");
+    assert.equal(stateFor("cline")[0], "unknown");
+    assert.equal(stateFor("gemini")[4], "unknown");
+    assert.deepEqual(actual.filter(([, cells]) => cells[4] === "vendor").map(([id]) => id).sort(),
+      ["openchamber", "openclaw", "paseo", "t3code"]);
+    assert.equal(await page.locator("#catalog td.vendor").count(), 61);
+    assert.equal(await page.locator("#catalog td.unavailable").count(), [3, 0, 102][index]);
+    assert.equal(stateFor("anythingllm")[4], "absent");
+    assert.equal(stateFor("openchamber")[1], "unknown");
+    assert.equal(stateFor("lobehub")[5], "vendor");
+    assert.equal(stateFor("chatglm")[2], "unknown");
+    assert.equal(stateFor("chatbox")[0], "unknown");
+    assert.equal(stateFor("trae")[3], "unknown");
+    for (const feature of ["forecast", "accounts"])
+      assert.equal(stateFor("claude-duet")[headings.indexOf(feature)], windows ? "unavailable" : "supported");
+    for (const id of ["claude-code", "claude-duet"])
+      assert.equal(stateFor(id)[headings.indexOf("reset")], windows ? "unavailable" : "supported");
+    if (!windows) {
+      for (const [id, pattern] of Object.entries({
+        goose: /本机用量账本|local usage ledger/, "grok-build": /已完成轮次|completed Grok Build turns/,
+        vibe: /跨日会话|same day/, kiro: /Kiro CLI/, qoder: /部分托管模型|Some managed models/
+      })) {
+        await page.locator(`#catalog [data-id="${id}"] .client-info`).click();
+        await note.waitFor({state:"visible", timeout:2000});
+        assert.match(await note.locator("p").textContent(), pattern);
+        await page.keyboard.press("Escape");
+      }
+      await page.locator('#catalog [data-id="claude-duet"] .client-info').hover();
+      await note.waitFor({state:"visible", timeout:2000});
+      const duetNote = await note.locator("p").textContent();
+      assert.match(duetNote, /历史账号.*重置时间.*同一账号和组织.*整个套餐|account history.*reset times.*same account and organization.*whole plan/);
+      assert.match(duetNote, /无法确认 Duet|Duet sign-in is unverified/);
+      await page.keyboard.press("Escape");
+    }
+    assert.deepEqual(supportedIDs("reset"), windows ? [] : [
+      "codex", "claude-code", "claude-duet", "antigravity", "trae-intl", "grok-build", "grok-bot", "minimax", "manus", "qoder", "kiro"
+    ].sort());
+    const accounts = ["codex", "claude-code", "trae", "trae-intl", "workbuddy", "workbuddy-ai", "codebuddy"];
+    if (!windows) accounts.push("claude-duet", "antigravity", "dsh", "grok-build", "grok-bot", "kiro");
+    assert.deepEqual(supportedIDs("accounts"), accounts.sort());
+    assert.ok(await page.locator("#catalog td").evaluateAll(cells => cells.every(cell => {
+      if (cell.className === "unknown") return getComputedStyle(cell, "::before").content === "none" && cell.hasAttribute("aria-label");
+      const legend = document.querySelector("#capability-key ." + cell.className);
+      const dot = getComputedStyle(cell, "::before");
+      if (cell.className === "absent") {
+        return dot.content === '"-"' && getComputedStyle(legend, "::before").content === dot.content &&
+          cell.getAttribute("aria-label") === legend.textContent;
+      }
+      return dot.width === dot.height && parseFloat(dot.width) > 0 && dot.borderRadius === "50%" &&
+        dot.backgroundColor === getComputedStyle(legend, "::before").backgroundColor &&
+        cell.getAttribute("aria-label") === legend.textContent;
+    })));
+    assert.equal(await page.locator("#catalog thead th:visible").count(), 8);
+    assert.ok(await page.locator(".catalog-scroll").evaluate(box => {
+      if (box.getBoundingClientRect().right > innerWidth + 1) return false;
+      box.scrollLeft = box.scrollWidth;
+      const first = box.querySelector("thead th:first-child").getBoundingClientRect();
+      const last = box.querySelector("thead th:last-child").getBoundingClientRect();
+      box.scrollLeft = 0;
+      return first.left >= 0 && last.right <= innerWidth + 1;
+    }));
     assert.ok(await page.locator("#catalog a").evaluateAll(links =>
       links.length > 0 && links.every(link => link.protocol === "https:" && link.hostname)));
     const totals = await page.locator("#coverage").textContent();
     assert.deepEqual(totals.match(/\d+/g).map(Number),
-      [rows.filter(x => x.usage).length, rows.filter(x => x.history).length]);
+      [rows.length, rows.filter(x => x.history).length,
+        ...(windows ? [] : [rows.filter(x => x.traffic !== "none").length])]);
     await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())));
   }
   for (const i of [1, 2, 3, 0]) {

@@ -300,153 +300,191 @@ try {
 } catch { /* Language switching also works when storage is blocked. */ }
 const t = (zh, en) => english ? en : zh;
 
-const usageGrid = document.getElementById("usage-grid");
-const speedList = document.getElementById("speed-list");
+const catalog = document.getElementById("catalog");
 const platforms = [...document.querySelectorAll("#platforms button")];
 let platform = 0;
 // BEGIN public catalog
 const catalogByEdition = [
   [
-    ["codex","Codex",true,true,"yes","builtin"],
-    ["claude-code","Claude Code",true,true,"record","builtin"],
-    ["antigravity","Antigravity",true,true,"model","desktop"],
-    ["dsh","DeepSeek Harness",true,true,"balance","builtin"],
-    ["trae","Trae CN",true,false,"walletPlan","builtin"],
-    ["trae-intl","Trae Global",true,false,"dollarQuota","builtin"],
-    ["workbuddy","WorkBuddy",true,true,null,"builtin"],
-    ["workbuddy-ai","WorkBuddy AI",true,true,null,"builtin"],
-    ["codebuddy","WorkBuddy Code",true,true,null,"builtin"],
-    ["grok-build","Grok Build",true,false,"yes","desktop"],
-    ["grok-bot","Grok Bot",true,false,"shared","desktop"],
-    ["doubao","Doubao",true,false,"link","builtin"],
-    ["minimax","MiniMax Code",true,false,"miniPlan","desktop"],
-    ["junie","JetBrains AI · Junie",true,true,"license","desktop"],
-    ["comate","Baidu Comate",true,false,"webCredits","desktop"],
-    ["qianwen","Qianwen",true,false,"activity","desktop"],
-    ["ima","Tencent ima",true,false,"activity","desktop"],
-    ["manus","Manus",true,false,"webCredits","desktop"],
-    ["hermes-desktop","Hermes Desktop",true,true,"models","desktop"],
-    ["cline","Cline Desktop",true,true,"cost","desktop"],
-    ["kilo","Kilo Desktop",true,true,"cost","desktop"],
-    ["copilot","GitHub Copilot",true,true,"cliUsage","none"],
-    ["qwen","Qwen Code",true,true,null,"none"],
-    ["kimi","Kimi / Kimi Code",true,true,null,"desktop"],
-    ["opencode","OpenCode",true,true,"models","desktop"],
-    ["openclaw","OpenClaw",true,true,"models","desktop"],
-    ["qoder","Qoder",true,false,"webCredits","desktop"],
-    ["kiro","Kiro",true,false,"planCredits","desktop"],
-    ["gemini","Gemini",true,false,"prompts","desktop"],
-    ["microsoft-copilot","Microsoft Copilot",true,false,"profile","desktop"],
-    ["claude-duet","Claude Duet",true,false,"claudePlan","desktop"],
-    ["aionui","AionUi",false,false,null,"desktop"],
-    ["amp","Amp",false,false,null,"desktop"],
-    ["anythingllm","AnythingLLM",false,false,null,"desktop"],
-    ["lm-studio-bionic","LM Studio Bionic",false,false,null,"desktop"],
-    ["boltai","BoltAI",false,false,null,"desktop"],
-    ["chatbox","Chatbox AI",false,false,null,"desktop"],
-    ["chatglm","ChatGLM",false,false,null,"desktop"],
-    ["chatwise","ChatWise",false,false,null,"desktop"],
-    ["cherry-studio","Cherry Studio",false,false,null,"desktop"],
-    ["devin","Devin Desktop",false,false,null,"desktop"],
-    ["goose","goose",false,false,null,"desktop"],
-    ["granola","Granola",false,false,null,"desktop"],
-    ["jan","Jan",false,false,null,"desktop"],
-    ["lm-studio","LM Studio",false,false,null,"desktop"],
-    ["lobehub","LobeHub",false,false,null,"desktop"],
-    ["macwhisper","MacWhisper",false,false,null,"desktop"],
-    ["vibe","Mistral Vibe",false,false,null,"desktop"],
-    ["msty","Msty Studio",false,false,null,"desktop"],
-    ["open-webui","Open WebUI Desktop",false,false,null,"desktop"],
-    ["openchamber","OpenChamber",false,false,null,"desktop"],
-    ["paseo","Paseo",false,false,null,"desktop"],
-    ["perplexity","Perplexity",false,false,null,"desktop"],
-    ["poe","Poe",false,false,null,"desktop"],
-    ["superwhisper","Superwhisper",false,false,null,"desktop"],
-    ["t3code","T3 Code",false,false,null,"desktop"],
-    ["yuanbao","Tencent Yuanbao",false,false,null,"desktop"],
-    ["warp","Warp",false,false,null,"desktop"],
-    ["wispr-flow","Wispr Flow",false,false,null,"desktop"],
-    ["zed","Zed",false,false,null,"desktop"]
+    ["codex","Codex",true,true,"yes","builtin",["supported","supported","absent","supported","supported","supported","supported"]],
+    ["claude-code","Claude Code",true,true,"record","builtin",["supported","supported","absent","supported","supported","supported","supported"]],
+    ["antigravity","Antigravity",true,true,"model","desktop",["supported","unknown","absent","supported","supported","supported","supported"]],
+    ["dsh","DeepSeek Harness",true,true,"balance","builtin",["unknown","unknown","absent","unknown","supported","supported","supported"]],
+    ["trae","Trae CN",true,false,"walletPlan","builtin",["supported","unknown","unknown","unknown","supported","unavailable","supported"]],
+    ["trae-intl","Trae Global",true,false,"dollarQuota","builtin",["supported","unknown","absent","supported","supported","unavailable","supported"]],
+    ["workbuddy","WorkBuddy",true,true,null,"builtin",["vendor","unknown","unknown","vendor","supported","supported","supported"]],
+    ["workbuddy-ai","WorkBuddy AI",true,true,null,"builtin",["unknown","unknown","unknown","unknown","supported","supported","supported"]],
+    ["codebuddy","WorkBuddy Code",true,true,null,"builtin",["unknown","unknown","vendor","unknown","supported","supported","supported"]],
+    ["grok-build","Grok Build",true,true,"yes","desktop",["supported","unknown","absent","supported","supported","supported","supported"]],
+    ["grok-bot","Grok Bot",true,false,"shared","desktop",["supported","unknown","absent","supported","supported","unknown","supported"]],
+    ["doubao","Doubao",true,false,"link","builtin",["unavailable","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["minimax","MiniMax Code",true,false,"miniPlan","desktop",["supported","unknown","unknown","supported","unknown","unknown","supported"]],
+    ["junie","JetBrains AI · Junie",true,true,"license","desktop",["unknown","unknown","vendor","vendor","unknown","supported","supported"]],
+    ["comate","Baidu Comate",true,false,"webCredits","desktop",["unknown","unknown","supported","unknown","unknown","unknown","supported"]],
+    ["qianwen","Qianwen",true,false,"activity","desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["ima","Tencent ima",true,false,"activity","desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["manus","Manus",true,false,"webCredits","desktop",["unknown","unknown","supported","supported","unknown","unknown","supported"]],
+    ["hermes-desktop","Hermes Desktop",true,true,"models","desktop",["vendor","unknown","vendor","vendor","unknown","supported","supported"]],
+    ["cline","Cline Desktop",true,true,"cost","desktop",["unknown","unknown","absent","unknown","unknown","supported","supported"]],
+    ["kilo","Kilo Desktop",true,true,"cost","desktop",["vendor","unknown","absent","vendor","unknown","supported","supported"]],
+    ["copilot","GitHub Copilot",true,true,"cliUsage","none",["vendor","unknown","vendor","vendor","unknown","supported","unknown"]],
+    ["qwen","Qwen Code",true,true,null,"none",["unknown","unknown","unknown","unknown","unknown","supported","unknown"]],
+    ["kimi","Kimi / Kimi Code",true,true,null,"desktop",["vendor","unknown","vendor","vendor","unknown","supported","supported"]],
+    ["opencode","OpenCode",true,true,"models","desktop",["vendor","unknown","absent","vendor","unknown","supported","supported"]],
+    ["openclaw","OpenClaw",true,true,"models","desktop",["vendor","unknown","unknown","vendor","vendor","supported","supported"]],
+    ["qoder","Qoder",true,true,"webCredits","desktop",["unknown","unknown","unknown","supported","unknown","supported","supported"]],
+    ["kiro","Kiro",true,true,"planCredits","desktop",["unknown","unknown","supported","supported","supported","supported","supported"]],
+    ["gemini","Gemini",true,false,"prompts","desktop",["vendor","unknown","absent","vendor","unknown","unknown","supported"]],
+    ["microsoft-copilot","Microsoft Copilot",true,false,"profile","desktop",["vendor","unknown","unknown","vendor","unknown","unknown","supported"]],
+    ["claude-duet","Claude Duet",true,false,"claudePlan","desktop",["supported","supported","absent","supported","supported","unknown","supported"]],
+    ["aionui","AionUi",false,false,null,"desktop",["unknown","unknown","absent","unknown","unknown","unknown","supported"]],
+    ["amp","Amp",false,false,null,"desktop",["vendor","unknown","absent","unknown","unknown","vendor","supported"]],
+    ["anythingllm","AnythingLLM",false,false,null,"desktop",["unknown","unknown","unknown","unknown","absent","unknown","supported"]],
+    ["lm-studio-bionic","LM Studio Bionic",false,false,null,"desktop",["unknown","unknown","absent","unknown","unknown","unknown","supported"]],
+    ["boltai","BoltAI",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["chatbox","Chatbox AI",false,false,null,"desktop",["unknown","unknown","vendor","vendor","unknown","unknown","supported"]],
+    ["chatglm","ChatGLM",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["chatwise","ChatWise",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["cherry-studio","Cherry Studio",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","vendor","supported"]],
+    ["devin","Devin Desktop",false,false,null,"desktop",["vendor","unknown","unknown","vendor","unknown","vendor","supported"]],
+    ["goose","goose",true,true,null,"desktop",["absent","absent","absent","absent","unknown","supported","supported"]],
+    ["granola","Granola",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["jan","Jan",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
+    ["lm-studio","LM Studio",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
+    ["lobehub","LobeHub",false,false,null,"desktop",["unknown","unknown","vendor","vendor","unknown","vendor","supported"]],
+    ["macwhisper","MacWhisper",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
+    ["vibe","Mistral Vibe",true,true,null,"desktop",["vendor","unknown","absent","vendor","unknown","supported","supported"]],
+    ["msty","Msty Studio",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","vendor","supported"]],
+    ["open-webui","Open WebUI Desktop",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","vendor","supported"]],
+    ["openchamber","OpenChamber",false,false,null,"desktop",["vendor","unknown","vendor","vendor","vendor","vendor","supported"]],
+    ["paseo","Paseo",false,false,null,"desktop",["vendor","unknown","vendor","vendor","vendor","vendor","supported"]],
+    ["perplexity","Perplexity",false,false,null,"desktop",["vendor","unknown","unknown","vendor","unknown","unknown","supported"]],
+    ["poe","Poe",false,false,null,"desktop",["unknown","unknown","vendor","unknown","unknown","unknown","supported"]],
+    ["superwhisper","Superwhisper",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
+    ["t3code","T3 Code",false,false,null,"desktop",["vendor","unknown","unknown","vendor","vendor","vendor","supported"]],
+    ["yuanbao","Tencent Yuanbao",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["warp","Warp",false,false,null,"desktop",["vendor","unknown","unknown","vendor","unknown","unknown","supported"]],
+    ["wispr-flow","Wispr Flow",false,false,null,"desktop",["vendor","unknown","absent","vendor","unknown","unknown","supported"]],
+    ["zed","Zed",false,false,null,"desktop",["unknown","unknown","absent","unknown","unknown","unknown","supported"]]
   ],
   [
-    ["codex","Codex",true,true,"yes","builtin"],
-    ["claude-code","Claude Code",true,true,"record","builtin"],
-    ["antigravity","Antigravity",true,true,"model","desktop"],
-    ["dsh","DeepSeek Harness",true,true,"balance","builtin"],
-    ["trae","Trae CN",true,true,"walletPlan","builtin"],
-    ["trae-intl","Trae Global",true,true,"dollarQuota","builtin"],
-    ["workbuddy","WorkBuddy",true,true,"credits","builtin"],
-    ["workbuddy-ai","WorkBuddy AI",true,true,"credits","builtin"],
-    ["codebuddy","WorkBuddy Code",true,true,"credits","builtin"],
-    ["grok-build","Grok Build",true,false,"yes","desktop"],
-    ["grok-bot","Grok Bot",true,false,"shared","desktop"],
-    ["doubao","Doubao",true,false,"member","builtin"],
-    ["minimax","MiniMax Code",true,false,"miniPlan","desktop"],
-    ["junie","JetBrains AI · Junie",true,true,"license","desktop"],
-    ["comate","Baidu Comate",true,false,"webCredits","desktop"],
-    ["qianwen","Qianwen",true,false,"activity","desktop"],
-    ["ima","Tencent ima",true,false,"activity","desktop"],
-    ["manus","Manus",true,false,"webCredits","desktop"],
-    ["hermes-desktop","Hermes Desktop",true,true,"models","desktop"],
-    ["cline","Cline Desktop",true,true,"cost","desktop"],
-    ["kilo","Kilo Desktop",true,true,"cost","desktop"],
-    ["copilot","GitHub Copilot",true,true,"cliUsage","none"],
-    ["qwen","Qwen Code",true,true,null,"none"],
-    ["kimi","Kimi / Kimi Code",true,true,null,"desktop"],
-    ["opencode","OpenCode",true,true,"models","desktop"],
-    ["openclaw","OpenClaw",true,true,"models","desktop"],
-    ["qoder","Qoder",true,false,"webCredits","desktop"],
-    ["kiro","Kiro",true,false,"planCredits","desktop"],
-    ["gemini","Gemini",true,false,"prompts","desktop"],
-    ["microsoft-copilot","Microsoft Copilot",true,false,"profile","desktop"],
-    ["claude-duet","Claude Duet",true,false,"claudePlan","desktop"],
-    ["aionui","AionUi",false,false,null,"desktop"],
-    ["amp","Amp",false,false,null,"desktop"],
-    ["anythingllm","AnythingLLM",false,false,null,"desktop"],
-    ["lm-studio-bionic","LM Studio Bionic",false,false,null,"desktop"],
-    ["boltai","BoltAI",false,false,null,"desktop"],
-    ["chatbox","Chatbox AI",false,false,null,"desktop"],
-    ["chatglm","ChatGLM",false,false,null,"desktop"],
-    ["chatwise","ChatWise",false,false,null,"desktop"],
-    ["cherry-studio","Cherry Studio",false,false,null,"desktop"],
-    ["devin","Devin Desktop",false,false,null,"desktop"],
-    ["goose","goose",false,false,null,"desktop"],
-    ["granola","Granola",false,false,null,"desktop"],
-    ["jan","Jan",false,false,null,"desktop"],
-    ["lm-studio","LM Studio",false,false,null,"desktop"],
-    ["lobehub","LobeHub",false,false,null,"desktop"],
-    ["macwhisper","MacWhisper",false,false,null,"desktop"],
-    ["vibe","Mistral Vibe",false,false,null,"desktop"],
-    ["msty","Msty Studio",false,false,null,"desktop"],
-    ["open-webui","Open WebUI Desktop",false,false,null,"desktop"],
-    ["openchamber","OpenChamber",false,false,null,"desktop"],
-    ["paseo","Paseo",false,false,null,"desktop"],
-    ["perplexity","Perplexity",false,false,null,"desktop"],
-    ["poe","Poe",false,false,null,"desktop"],
-    ["superwhisper","Superwhisper",false,false,null,"desktop"],
-    ["t3code","T3 Code",false,false,null,"desktop"],
-    ["yuanbao","Tencent Yuanbao",false,false,null,"desktop"],
-    ["warp","Warp",false,false,null,"desktop"],
-    ["wispr-flow","Wispr Flow",false,false,null,"desktop"],
-    ["zed","Zed",false,false,null,"desktop"]
+    ["codex","Codex",true,true,"yes","builtin",["supported","supported","absent","supported","supported","supported","supported"]],
+    ["claude-code","Claude Code",true,true,"record","builtin",["supported","supported","absent","supported","supported","supported","supported"]],
+    ["antigravity","Antigravity",true,true,"model","desktop",["supported","unknown","absent","supported","supported","supported","supported"]],
+    ["dsh","DeepSeek Harness",true,true,"balance","builtin",["unknown","unknown","absent","unknown","supported","supported","supported"]],
+    ["trae","Trae CN",true,true,"walletPlan","builtin",["supported","unknown","unknown","unknown","supported","supported","supported"]],
+    ["trae-intl","Trae Global",true,true,"dollarQuota","builtin",["supported","unknown","absent","supported","supported","supported","supported"]],
+    ["workbuddy","WorkBuddy",true,true,"credits","builtin",["vendor","unknown","unknown","vendor","supported","supported","supported"]],
+    ["workbuddy-ai","WorkBuddy AI",true,true,"credits","builtin",["unknown","unknown","unknown","unknown","supported","supported","supported"]],
+    ["codebuddy","WorkBuddy Code",true,true,"credits","builtin",["unknown","unknown","vendor","unknown","supported","supported","supported"]],
+    ["grok-build","Grok Build",true,true,"yes","desktop",["supported","unknown","absent","supported","supported","supported","supported"]],
+    ["grok-bot","Grok Bot",true,false,"shared","desktop",["supported","unknown","absent","supported","supported","unknown","supported"]],
+    ["doubao","Doubao",true,false,"member","builtin",["supported","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["minimax","MiniMax Code",true,false,"miniPlan","desktop",["supported","unknown","unknown","supported","unknown","unknown","supported"]],
+    ["junie","JetBrains AI · Junie",true,true,"license","desktop",["unknown","unknown","vendor","vendor","unknown","supported","supported"]],
+    ["comate","Baidu Comate",true,false,"webCredits","desktop",["unknown","unknown","supported","unknown","unknown","unknown","supported"]],
+    ["qianwen","Qianwen",true,false,"activity","desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["ima","Tencent ima",true,false,"activity","desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["manus","Manus",true,false,"webCredits","desktop",["unknown","unknown","supported","supported","unknown","unknown","supported"]],
+    ["hermes-desktop","Hermes Desktop",true,true,"models","desktop",["vendor","unknown","vendor","vendor","unknown","supported","supported"]],
+    ["cline","Cline Desktop",true,true,"cost","desktop",["unknown","unknown","absent","unknown","unknown","supported","supported"]],
+    ["kilo","Kilo Desktop",true,true,"cost","desktop",["vendor","unknown","absent","vendor","unknown","supported","supported"]],
+    ["copilot","GitHub Copilot",true,true,"cliUsage","none",["vendor","unknown","vendor","vendor","unknown","supported","unknown"]],
+    ["qwen","Qwen Code",true,true,null,"none",["unknown","unknown","unknown","unknown","unknown","supported","unknown"]],
+    ["kimi","Kimi / Kimi Code",true,true,null,"desktop",["vendor","unknown","vendor","vendor","unknown","supported","supported"]],
+    ["opencode","OpenCode",true,true,"models","desktop",["vendor","unknown","absent","vendor","unknown","supported","supported"]],
+    ["openclaw","OpenClaw",true,true,"models","desktop",["vendor","unknown","unknown","vendor","vendor","supported","supported"]],
+    ["qoder","Qoder",true,true,"webCredits","desktop",["unknown","unknown","unknown","supported","unknown","supported","supported"]],
+    ["kiro","Kiro",true,true,"planCredits","desktop",["unknown","unknown","supported","supported","supported","supported","supported"]],
+    ["gemini","Gemini",true,false,"prompts","desktop",["vendor","unknown","absent","vendor","unknown","unknown","supported"]],
+    ["microsoft-copilot","Microsoft Copilot",true,false,"profile","desktop",["vendor","unknown","unknown","vendor","unknown","unknown","supported"]],
+    ["claude-duet","Claude Duet",true,false,"claudePlan","desktop",["supported","supported","absent","supported","supported","unknown","supported"]],
+    ["aionui","AionUi",false,false,null,"desktop",["unknown","unknown","absent","unknown","unknown","unknown","supported"]],
+    ["amp","Amp",false,false,null,"desktop",["vendor","unknown","absent","unknown","unknown","vendor","supported"]],
+    ["anythingllm","AnythingLLM",false,false,null,"desktop",["unknown","unknown","unknown","unknown","absent","unknown","supported"]],
+    ["lm-studio-bionic","LM Studio Bionic",false,false,null,"desktop",["unknown","unknown","absent","unknown","unknown","unknown","supported"]],
+    ["boltai","BoltAI",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["chatbox","Chatbox AI",false,false,null,"desktop",["unknown","unknown","vendor","vendor","unknown","unknown","supported"]],
+    ["chatglm","ChatGLM",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["chatwise","ChatWise",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["cherry-studio","Cherry Studio",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","vendor","supported"]],
+    ["devin","Devin Desktop",false,false,null,"desktop",["vendor","unknown","unknown","vendor","unknown","vendor","supported"]],
+    ["goose","goose",true,true,null,"desktop",["absent","absent","absent","absent","unknown","supported","supported"]],
+    ["granola","Granola",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["jan","Jan",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
+    ["lm-studio","LM Studio",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
+    ["lobehub","LobeHub",false,false,null,"desktop",["unknown","unknown","vendor","vendor","unknown","vendor","supported"]],
+    ["macwhisper","MacWhisper",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
+    ["vibe","Mistral Vibe",true,true,null,"desktop",["vendor","unknown","absent","vendor","unknown","supported","supported"]],
+    ["msty","Msty Studio",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","vendor","supported"]],
+    ["open-webui","Open WebUI Desktop",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","vendor","supported"]],
+    ["openchamber","OpenChamber",false,false,null,"desktop",["vendor","unknown","vendor","vendor","vendor","vendor","supported"]],
+    ["paseo","Paseo",false,false,null,"desktop",["vendor","unknown","vendor","vendor","vendor","vendor","supported"]],
+    ["perplexity","Perplexity",false,false,null,"desktop",["vendor","unknown","unknown","vendor","unknown","unknown","supported"]],
+    ["poe","Poe",false,false,null,"desktop",["unknown","unknown","vendor","unknown","unknown","unknown","supported"]],
+    ["superwhisper","Superwhisper",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
+    ["t3code","T3 Code",false,false,null,"desktop",["vendor","unknown","unknown","vendor","vendor","vendor","supported"]],
+    ["yuanbao","Tencent Yuanbao",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
+    ["warp","Warp",false,false,null,"desktop",["vendor","unknown","unknown","vendor","unknown","unknown","supported"]],
+    ["wispr-flow","Wispr Flow",false,false,null,"desktop",["vendor","unknown","absent","vendor","unknown","unknown","supported"]],
+    ["zed","Zed",false,false,null,"desktop",["unknown","unknown","absent","unknown","unknown","unknown","supported"]]
   ],
   [
-    ["codex","Codex",true,true,null,"none"],
-    ["claude-code","Claude Code",true,true,null,"none"],
-    ["antigravity","Antigravity",true,true,null,"none"],
-    ["dsh","DeepSeek Harness",true,true,null,"none"],
-    ["trae","Trae CN",true,true,null,"none"],
-    ["trae-intl","Trae Global",true,true,null,"none"],
-    ["workbuddy","WorkBuddy",true,true,null,"none"],
-    ["workbuddy-ai","WorkBuddy AI",true,true,null,"none"],
-    ["codebuddy","WorkBuddy Code",true,true,null,"none"],
-    ["grok-build","Grok Build",true,false,"yes","none"],
-    ["grok-bot","Grok Bot",true,false,"shared","none"],
-    ["doubao","Doubao",true,false,"member","none"]
+    ["codex","Codex",true,true,null,"none",["unavailable","unavailable","absent","unavailable","supported","supported","unavailable"]],
+    ["claude-code","Claude Code",true,true,null,"none",["unavailable","unavailable","absent","unavailable","supported","supported","unavailable"]],
+    ["antigravity","Antigravity",true,true,null,"none",["unavailable","unknown","absent","unavailable","unavailable","supported","unavailable"]],
+    ["dsh","DeepSeek Harness",true,true,null,"none",["unknown","unknown","absent","unknown","unavailable","supported","unavailable"]],
+    ["trae","Trae CN",true,true,null,"none",["unavailable","unknown","unknown","unknown","supported","supported","unavailable"]],
+    ["trae-intl","Trae Global",true,true,null,"none",["unavailable","unknown","absent","unavailable","supported","supported","unavailable"]],
+    ["workbuddy","WorkBuddy",true,true,null,"none",["vendor","unknown","unknown","vendor","supported","supported","unavailable"]],
+    ["workbuddy-ai","WorkBuddy AI",true,true,null,"none",["unknown","unknown","unknown","unknown","supported","supported","unavailable"]],
+    ["codebuddy","WorkBuddy Code",true,true,null,"none",["unknown","unknown","vendor","unknown","supported","supported","unavailable"]],
+    ["grok-build","Grok Build",true,false,"yes","none",["supported","unknown","absent","unavailable","unavailable","unavailable","unavailable"]],
+    ["grok-bot","Grok Bot",true,false,"shared","none",["supported","unknown","absent","unavailable","unavailable","unknown","unavailable"]],
+    ["doubao","Doubao",true,false,"member","none",["supported","unknown","unknown","unknown","unknown","unknown","unavailable"]]
   ]
 ];
 // END public catalog
 const namesZh = {comate:"百度 Comate", qianwen:"千问", ima:"腾讯 ima", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
+const tokenScope = {
+  "goose": ["按天汇总本机用量账本中的 Token，旧版没有账本时不显示", "Daily tokens come from the local usage ledger. Older versions without a ledger have no trend"],
+  "grok-build": ["仅统计 Grok Build 在本机保存了 Token 数的已完成轮次，不含 Grok Bot", "Only completed Grok Build turns with local token counts are included. Grok Bot is excluded"],
+  "vibe": ["只统计在同一天开始和结束的本机会话，跨日会话不计入趋势", "Only local sessions that start and end on the same day count toward the trend"],
+  "kiro": ["Token 趋势仅统计 Kiro CLI 保存的实际用量，不含 IDE 积分", "Token trends use measured Kiro CLI usage only. IDE credits are excluded"],
+  "qoder": ["仅统计本机留有 Token 数的请求，部分托管模型只提供积分", "Only requests with local token counts are included. Some managed models report credits only"]
+};
+const vendorNotes = {
+  "codex": ["美元余额仅适用于符合条件的美国 ChatGPT 账号", "USD balances apply to eligible US ChatGPT accounts"],
+  "antigravity": ["美元预付余额需在 Workspace 管理控制台查看", "Prepaid USD balances are shown in the Workspace admin console"],
+  "workbuddy": ["限免模型的免费额度与重置时间可在 WorkBuddy 模型选择器查看", "WorkBuddy shows free quota and reset times for eligible models in its model picker"],
+  "junie": ["IDE 可查看额度恢复倒计时", "The IDE shows the reset countdown"],
+  "hermes-desktop": ["部分套餐可在 Nous 查看订阅积分和重置时间", "Eligible Nous plans show subscription credits and resets"],
+  "kilo": ["连接 ChatGPT 后可在 Kilo 命令行或 VS Code 查看额度和重置时间", "With ChatGPT linked, Kilo CLI and VS Code show limits and resets"],
+  "copilot": ["Visual Studio 可查月度余量，月度积分在每月首日 UTC 零点恢复", "Visual Studio shows monthly usage. Credits reset at 00:00 UTC on the first of each month"],
+  "kimi": ["会员页可查积分比例和刷新时间，额外用量包按人民币显示余额", "Membership settings show credit percentage and renewal time. Extra usage balances are shown in RMB"],
+  "opencode": ["OpenCode Go 可查各周期已用比例和重置时间", "OpenCode Go reports usage percentages and reset times"],
+  "openclaw": ["OpenClaw 可显示部分订阅的重置时间，管理员可分账号查看用量", "OpenClaw shows reset times for supported subscriptions. Admins can inspect separate accounts"],
+  "gemini": ["在 Gemini 设置中查看用量，达到上限后会提示恢复时间", "Check usage in Gemini settings. Reset times appear when you reach a limit"],
+  "microsoft-copilot": ["部分地区的 Premium 或 Pro 订阅可在设置中查看周限额，达到上限后会提示重置时间", "Eligible Premium and Pro plans show weekly limits in Settings and reset times when the limit is reached"],
+  "amp": ["企业版可查剩余额度，授权的工作区成员可按人和日期查看 Token", "Enterprise users can check quota. Authorized workspace members can view daily tokens by user"],
+  "anythingllm": ["仅指桌面版，Docker 版另有多用户功能", "Desktop only. Docker offers separate multi-user features"],
+  "devin": ["在 Devin Desktop 查看额度和重置时间。美元余额仅指迁移的加量包，按 Token 计费的团队可查每日 Token", "Check quota and resets in Devin Desktop. USD balances apply to migrated add-ons. Token-billed teams can check daily tokens"],
+  "lobehub": ["计划页可查重置时间，智能体统计可查每日 Token", "Check plan reset times and daily agent token charts"],
+  "vibe": ["Vibe Code 可查周期用量和重置时间。组织账单显示预付余额，企业分析接口提供每日 Token", "Vibe Code shows plan usage and resets. Organizations can check prepaid balances. Enterprise analytics reports daily tokens"],
+  "openchamber": ["统计页可查每日 Token。查看积分、余额和多账号用量需安装相应扩展", "Daily tokens appear in Stats. Credits, balances and account breakdowns require separate extensions"],
+  "paseo": ["查看额度、重置时间、积分、美元余额、多账号和每日 Token 图需安装相应扩展", "Quota, reset times, credits, USD balances, accounts and daily tokens require separate plugins"],
+  "perplexity": ["Pro 可在 Computer 用量表查看周余量和重置日期", "Pro shows the weekly allowance and reset date for Computer"],
+  "warp": ["Warp Scale 可查团队剩余额度", "Scale shows the remaining team allowance"],
+  "wispr-flow": ["免费版在桌面首页显示本周剩余字数，每周日太平洋时间零点重置", "The Free plan shows words left on the desktop home screen and resets Sunday at midnight Pacific time"],
+  "codebuddy": ["在官网个人主页按资源包查看剩余积分", "Check credits by package on the official account page"],
+  "chatbox": ["在许可证页面查看剩余点数和下次补充日期", "Check remaining points and the next reset on the license page"],
+  "poe": ["在 Poe 设置中查看套餐和剩余点数", "Check your plan and remaining points in Poe settings"],
+  "cherry-studio": ["在用量统计的每日热力图中选择 Token", "Select tokens on the daily activity heatmap in usage statistics"],
+  "msty": ["在 Msty Studio 的 Insights 中查看每日 Token", "View daily tokens in Msty Studio Insights"],
+  "aionui": ["仅预付模式提供账户余额", "Account balances apply to prepaid mode only"],
+  "t3code": ["在 Usage 查看各账号的额度、重置时间和每日 Token", "Open Usage for account limits, reset times and daily tokens"],
+  "open-webui": ["管理员可在 Analytics 中按时间查看 Token 用量", "Admins can view token usage over time in Analytics"]
+};
 // Keep client links on official homepages, including shared brand domains.
 const officialSites = {
   "minimax": "https://code.minimax.cn/",
@@ -534,70 +572,200 @@ function renderHistoryComparison() {
   document.getElementById("history-full").textContent = count(full.length) +
     (names ? t("，含 ", ", including ") + names : "");
 }
+// Keep each company together at its first appearance, without merging client capabilities.
+const clientFamilies = [
+  ["claude-code", "claude-duet"],
+  ["antigravity", "gemini"],
+  ["trae", "trae-intl", "doubao"],
+  ["workbuddy", "workbuddy-ai", "codebuddy", "ima", "yuanbao"],
+  ["grok-build", "grok-bot"],
+  ["qianwen", "qwen", "qoder"],
+  ["copilot", "microsoft-copilot"],
+  ["lm-studio", "lm-studio-bionic"]
+];
+const editionRows = catalogByEdition.map(rows => new Map(rows.map(row => [row[0], row])));
+const directory = new Map();
+for (const rows of editionRows) {
+  for (const [id, row] of rows) if (!directory.has(id)) directory.set(id, row);
+}
+const clientOrder = new Set();
+for (const id of directory.keys()) {
+  const family = clientFamilies.find(group => group.includes(id));
+  for (const member of family || [id]) if (directory.has(member)) clientOrder.add(member);
+}
+const clientNote = document.getElementById("client-note");
+let noteAnchor, anchorRect;
+let hideNoteTimer;
+function hideClientNote() {
+  clearTimeout(hideNoteTimer);
+  clientNote.hidePopover();
+}
+function leaveClientNote() {
+  clearTimeout(hideNoteTimer);
+  hideNoteTimer = setTimeout(hideClientNote, 140);
+}
+clientNote.onpointerenter = () => clearTimeout(hideNoteTimer);
+clientNote.onpointerleave = event => {
+  if (event.pointerType === "mouse") leaveClientNote();
+};
+clientNote.onbeforetoggle = event => {
+  if (event.newState === "closed") {
+    clearTimeout(hideNoteTimer);
+    noteAnchor?.removeAttribute("aria-describedby");
+    noteAnchor = null;
+  }
+};
+document.addEventListener("scroll", event => {
+  if (!noteAnchor || event.target === clientNote) return;
+  const current = noteAnchor.getBoundingClientRect();
+  if (current.top !== anchorRect.top || current.left !== anchorRect.left) hideClientNote();
+}, true);
+window.addEventListener("resize", hideClientNote);
+
+function bindNote(info, displayName, getDetail) {
+  info.popoverTargetElement = clientNote;
+  function showNote() {
+    clearTimeout(hideNoteTimer);
+    if (noteAnchor === info) return;
+    hideClientNote();
+    clientNote.querySelector("strong").textContent = displayName;
+    clientNote.querySelector("p").textContent = getDetail();
+    const rect = info.getBoundingClientRect();
+    clientNote.showPopover();
+    noteAnchor = info;
+    anchorRect = rect;
+    info.setAttribute("aria-describedby", clientNote.id);
+    const {width, height} = clientNote.getBoundingClientRect();
+    const x = Math.min(rect.left - 12, innerWidth - width - 10);
+    const y = rect.bottom + 5 + height <= innerHeight - 10 ? rect.bottom + 5 : rect.top - height - 5;
+    clientNote.style.left = Math.max(10, x) + "px";
+    clientNote.style.top = Math.max(10, y) + "px";
+  }
+  info.onpointerenter = event => {
+    if (event.pointerType === "mouse") showNote();
+  };
+  info.onpointerleave = event => {
+    if (event.pointerType === "mouse") leaveClientNote();
+  };
+  info.onfocus = () => { if (info.matches(":focus-visible")) showNote(); };
+  info.onblur = () => { if (noteAnchor === info) hideClientNote(); };
+  info.onclick = event => {
+    event.preventDefault();
+    if (event.pointerType === "touch" && noteAnchor === info) hideClientNote();
+    else showNote();
+  };
+}
+
 function renderCatalog() {
+  hideClientNote();
   const windows = platform === 2;
   const quotas = {
-    license: t("许可证与 AI 积分","License and AI credits"), yes: t("额度","Quota"), record: t("额度记录","Saved quota"), model: t("模型额度","Model quota"),
-    walletPlan: t("积分与订阅额度","Credits and plan quota"), dollarQuota: t("美元额度","USD allowance"),
-    balance: t("余额","Balance"), credits: t("积分","Credits"), shared: t("共享额度","Shared quota"),
-    member: t("会员额度","Member quota"), link: t("额度官网入口","Quota link"),
-    cost: t("记录费用","Recorded cost"), cliUsage: t("CLI 积分消耗","CLI credits used"),
-    miniPlan: t("中国站套餐额度","China plan quota"),
-    activity: t("前台时长与次数","Time and activations"),
-    models: t("模型与费用","Models and cost"), webCredits: t("官网积分","Web credits"),
-    planCredits: t("套餐积分","Plan credits"), prompts: t("缓存提问次数","Cached prompts"),
-    profile: t("账号记录","Local profile"), claudePlan: t("Claude 共享额度","Shared Claude quota")
+    license: t("许可证和 AI 积分余额，未单列套餐积分","License and AI credit balance without a separate plan breakdown"),
+    yes: t("剩余额度","Remaining quota"), record: t("自动显示 Claude 桌面版已记录的 5 小时和每周额度重置时间，无需配置命令行","Shows 5-hour and weekly reset times when recorded by Claude desktop. No CLI setup needed"),
+    model: t("按模型组查看额度，Token 按本机合计","Quota by model group. Token counts cover this device"),
+    walletPlan: t("钱包积分合计与订阅额度，未单列套餐积分","Wallet total and subscription allowance. Plan credits are not shown separately"),
+    dollarQuota: t("以美元计价的套餐额度","Plan allowance in USD"),
+    balance: t("可按账号和币种查看账户余额，Token 用量按本机合计","View account balances by account and currency. Token usage is totaled across this Mac"), credits: t("显示各资源包积分合计，未单列套餐积分","Combined credits across packages without a separate plan breakdown"),
+    shared: t("仅在套餐支持时显示与 Grok Build 共享的周额度","Shows the shared weekly Grok Build quota on eligible plans"),
+    member: t("会员额度","Membership quota"),
+    link: t("需前往官网查看额度","Check quota on the official site"),
+    cost: t("本机记录的费用","Costs recorded on this device"),
+    cliUsage: t("命令行消耗的积分","Credits spent in the CLI"),
+    miniPlan: t("中国站显示套餐额度，未订阅时的积分不计入本列","Shows China plan limits. Credits without a subscription are excluded"),
+    activity: t("今日前台使用时长和次数","Time and visits in the foreground today"),
+    models: t("使用的模型与费用","Models used and costs"),
+    webCredits: t("可单独查看套餐积分","Plan credits are shown separately"),
+    planCredits: t("套餐积分与重置时间","Plan credits and reset time"),
+    prompts: t("本机记录的提问次数","Prompts recorded on this device"),
+    profile: t("本机账号信息","Account details on this device"),
+    claudePlan: t("可查看 Claude 桌面版的历史账号和重置时间。仅同一账号和组织共享额度。预测反映整个套餐的消耗，无法确认 Duet 当前登录的账号","View Claude desktop account history and reset times. Quota is shared only for the same account and organization. Forecasts cover the whole plan. Duet sign-in is unverified")
   };
+  const key = document.getElementById("capability-key");
+  function capability(row, state) {
+    const cell = row.insertCell();
+    cell.className = state;
+    cell.setAttribute("aria-label", state === "unknown"
+      ? t("本版不支持，客户端是否提供尚未确认", "Not supported in this edition. Client feature unconfirmed.")
+      : key.querySelector("." + state).textContent);
+  }
   const items = catalogByEdition[platform];
-  const usage = [], traffic = [];
-  for (const [id, name, hasUsage, hasTokens, quota, speed] of items) {
-    const item = document.createElement("li");
+  const rows = document.createDocumentFragment();
+  for (const id of clientOrder) {
+    const [, name, , , , , baseline] = directory.get(id);
+    const selected = editionRows[platform].get(id);
+    // Unlisted clients have no support in this edition, even if another edition supports them.
+    const states = selected?.[6] ?? baseline.map(state => state === "supported" ? "unavailable" : state);
+    const item = document.createElement("tr");
     item.dataset.id = id;
-    item.dataset.speed = speed;
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    const label = document.createElement("div");
     const title = clientName(id, name);
     const icon = document.createElement("picture");
     const image = new Image(36, 36);
     image.alt = "";
-    const combined = !windows && id === "codex";
+    const combined = id === "codex";
     image.src = combined ? "./assets/openai.svg" : "./assets/" + id + ".png";
     icon.append(image);
-    item.append(icon);
-    if (!hasUsage) {
-      item.append(productLink(id, title));
-      traffic.push(item);
-      continue;
-    }
-    const label = document.createElement("strong");
+    const links = document.createElement("span");
+    label.append(icon, links);
+    heading.append(label);
+    item.append(heading);
     if (combined) {
-      label.append(productLink("chatgpt", "ChatGPT"), " / ", productLink("codex", "Codex"));
+      links.append(productLink("chatgpt", "ChatGPT"), " / ", productLink("codex", "Codex"));
     } else {
-      label.append(productLink(id, title));
+      links.append(productLink(id, title));
     }
-    const features = document.createElement("div");
-    function tag(text, type) {
-      const badge = document.createElement("span");
-      badge.className = type;
-      badge.textContent = text;
-      features.append(badge);
-    }
-    if (item.dataset.speed !== "none") {
-      tag(speed === "builtin" ? t("流量","Traffic") : t("桌面流量","Desktop traffic"), "speed");
-    }
-    if (!windows && (id==="codex" || id==="claude-code")) tag(t("额度预测","Forecast"), "quota");
-    if (quota) tag(quotas[quota], ["link", "profile", "prompts", "activity"].includes(quota) ? "external" : "quota");
-    if (hasTokens && id === "junie") tag(t("CLI Token 趋势","CLI token trends"), "history");
-    else if (hasTokens && id === "kimi") tag(t("Kimi Code Token 趋势","Kimi Code token trends"), "history");
-    else if (hasTokens) tag(combined ? t("Codex Token 趋势","Codex token trends") : t("Token 趋势","Token trends"), "history");
-    item.append(label, features);
-    usage.push(item);
+    const info = document.createElement("button");
+    info.type = "button";
+    info.className = "client-info";
+    const displayName = links.textContent;
+    info.setAttribute("aria-label", t("查看" + displayName + "说明", "About " + displayName));
+    bindNote(info, displayName, () => {
+      const notes = [];
+      const quota = selected?.[4];
+      if (!selected) {
+        notes.push(t("当前版本尚未接入此客户端", "This client is not supported in this edition yet"));
+      } else if (!selected[2]) {
+        notes.push(t("仅统计桌面应用的实时网速和今日上传、下载量", "Only live speeds and daily uploads and downloads for the desktop app are tracked"));
+      } else if (quota) {
+        notes.push(id === "qoder"
+          ? t("可查看个人和共享积分池，未按积分来源拆分", "Personal and shared balances are shown without a breakdown by credit source")
+          : quotas[quota]);
+      }
+      if (id === "dsh" && windows) notes.push(t("Windows 版暂不支持查看账户余额，Mac 版 Lite 和 Full 均支持", "Account balances are available in Lite and Full on Mac, but not yet on Windows"));
+      if (id === "codex") notes.push(t("个人套餐另购的积分不计入「剩余积分」", "Credits purchased separately on personal plans are excluded"));
+      if (states[0] === "absent") notes.push(t("短横线仅适用于离线使用本地模型时", "Dashes apply only when running local models offline"));
+      if (vendorNotes[id]) notes.push(t(...vendorNotes[id]));
+      if (selected?.[3]) {
+        const source = combined ? "Codex" : id === "junie" ? t("命令行","CLI") : id === "kimi" ? "Kimi Code" : "";
+        if (tokenScope[id]) notes.push(t(...tokenScope[id]));
+        else if (source) notes.push(t(`仅统计 ${source} 的 Token`, `Tokens from ${source} only`));
+        else if (windows || !quota) notes.push(t("可按天查看本机 Token 用量", "View daily token usage on this device"));
+      }
+      return notes.join(t("。", ". ")) + t("。", ".");
+    });
+    label.append(info);
+    for (const state of states) capability(item, state);
+    rows.append(item);
   }
-  const count=items.filter(([, , ,history])=>history).length;
-  document.querySelector("#coverage").textContent=windows
-    ? t("开发中 · "+usage.length+" 个客户端，其中 "+count+" 个支持本机 Token 趋势。网速为整机读数。","In development · "+usage.length+" clients, including "+count+" with local token history. Network speeds are system-wide.")
-    : t(usage.length+" 个用量客户端，其中 "+count+" 个支持本机 Token 趋势。流量包含实时网速和今日上传、下载。",usage.length+" usage clients, including "+count+" with local token history. Traffic includes live speeds and daily uploads and downloads.");
-  usageGrid.replaceChildren(...usage);
-  speedList.replaceChildren(...traffic);
-  document.getElementById("speed-group").hidden = !traffic.length;
+  const historyCount = items.filter(([, , , history]) => history).length;
+  const trafficCount = items.filter(([, , , , , speed]) => speed !== "none").length;
+  const creditsInfo = document.getElementById("credits-info");
+  bindNote(creditsInfo, creditsInfo.textContent, () => t(
+    "套餐自带积分中还可使用的点数。不含另购积分、活动赠送的积分或账户余额。只显示合计时，不算支持。",
+    "Points left from your plan only. Purchases, promotional bonuses and cash balances are excluded. A combined total alone doesn’t count."
+  ));
+  const accountsInfo = document.getElementById("accounts-info");
+  bindNote(accountsInfo, accountsInfo.textContent, () => windows
+    ? t("可切换账号，分别查看各账号的 Token 记录。", "Switch accounts to view each account’s token history.")
+    : t("可分别查看已识别账号的历史记录。仅有团队或家庭成员报表不计入多账号。", "View separate history for each recognized account. Team and family reports alone do not qualify."));
+  document.querySelector("#coverage").textContent = windows
+    ? t(`Windows 版开发中。已接入 ${items.length} 个客户端，${historyCount} 个支持 Token 趋势。仅支持整机网速。`,
+        `Windows is in development. Of ${items.length} supported clients, ${historyCount} show token trends. Network speeds are system-wide.`)
+    : t(`共 ${items.length} 个客户端，${historyCount} 个支持 Token 趋势，${trafficCount} 个支持独立流量统计。`,
+        `Of ${items.length} clients, ${historyCount} support token trends and ${trafficCount} show per-app traffic stats.`);
+  catalog.tBodies[0].replaceChildren(rows);
   platforms.forEach((button, i) => button.setAttribute("aria-pressed", i === platform));
 }
 platforms.forEach((button, i) => {
