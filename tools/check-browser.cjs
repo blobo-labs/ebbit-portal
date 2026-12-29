@@ -51,12 +51,21 @@ async function main() {
       page.on("requestfailed", r => { if (r.url().startsWith(base)) errors.push(r.url() + " " + r.failure()?.errorText); });
       page.on("response", r => { if (r.status() >= 400) errors.push(r.url()); });
       await page.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+      async function checkImages() {
+        // A new document can cancel the previous favicon request after the last img decodes.
+        await page.evaluate(async () => {
+          const icon = new Image();
+          icon.src = document.querySelector('link[rel="icon"]').href;
+          await Promise.all([...document.images, icon].map(img => img.decode()));
+        });
+        await page.waitForLoadState("networkidle");
+      }
       async function checkPage(path, lang) {
         assert.equal(page.url(), base + path);
         assert.equal(await page.locator("html").getAttribute("lang"), lang);
         const title = (await page.locator("h1").textContent()).trim();
         assert.match(title, lang === "en" ? /[a-zA-Z]{3}/ : /[一-龥]/);
-        await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())));
+        await checkImages();
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         console.log(width, path || "home", lang, "OK");
       }
@@ -74,7 +83,7 @@ async function main() {
           await checkPage(path, lang);
           await page.locator('footer a[href="./"]').click();
           assert.equal(page.url(), base);
-          await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())));
+          await checkImages();
         }
       }
       assert.deepEqual(errors, []);
