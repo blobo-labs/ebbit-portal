@@ -9,3 +9,7 @@ jobs:
       - uses: actions/checkout@v6
       - run: node tools/catalog.cjs
       - run: node tools/check-demo.cjs
+      - name: Check both languages, widths, release tables and demo controls
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --ignore-scripts --no-fund playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" bash tools/check-browser.sh

@@ -12,3 +12,12 @@ Ebbit 帮你集中查看多个 AI 客户端的额度和用量变化。
 4. 发布状态由页面文案单独管理。Windows 仍处于开发中。需要回退时恢复旧版本选择并重新生成。上述步骤不发布网站。
 
 Mac 快照由应用仓库使用 --app 对照实际签名包生成。核对可选服务开关后再选用快照。仅有流量能力的客户端允许使用内置或桌面识别方式，不应标注额度或本地历史。
+
+### 本地回归
+
+运行 `node tools/catalog.cjs` 和 `node tools/check-demo.cjs`。安装 Chrome 和 Python 3 后，可以继续运行以下检查。临时站点只监听本机，结束后清理，不部署网站。
+
+```sh
+npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.56.1
+bash tools/check-browser.sh
+```
