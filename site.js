@@ -572,27 +572,63 @@ function renderHistoryComparison() {
   document.getElementById("history-full").textContent = count(full.length) +
     (names ? t("，含 ", ", including ") + names : "");
 }
-// Keep each company together at its first appearance, without merging client capabilities.
+// Editorial order by vendor recognition among AI users. One row of IDs per vendor or project.
 const clientFamilies = [
-  ["claude-code", "claude-duet"],
+  ["codex"],
   ["antigravity", "gemini"],
-  ["trae", "trae-intl", "doubao"],
-  ["workbuddy", "workbuddy-ai", "codebuddy", "ima", "yuanbao"],
-  ["grok-build", "grok-bot"],
-  ["qianwen", "qwen", "qoder"],
   ["copilot", "microsoft-copilot"],
-  ["lm-studio", "lm-studio-bionic"]
+  ["claude-code", "claude-duet"],
+  ["kiro"],
+  ["workbuddy", "workbuddy-ai", "codebuddy", "ima", "yuanbao"],
+  ["qianwen", "qwen", "qoder"],
+  ["trae", "trae-intl", "doubao"],
+  ["comate"],
+  ["grok-build", "grok-bot"],
+  ["dsh"],
+  ["kimi"],
+  ["minimax"],
+  ["chatglm"],
+  ["perplexity"],
+  ["vibe"],
+  ["manus"],
+  ["junie"],
+  ["poe"],
+  ["devin"],
+  ["openclaw"],
+  ["opencode"],
+  ["cline"],
+  ["lm-studio", "lm-studio-bionic"],
+  ["open-webui"],
+  ["cherry-studio"],
+  ["hermes-desktop"],
+  ["amp"],
+  ["kilo"],
+  ["zed"],
+  ["warp"],
+  ["goose"],
+  ["lobehub"],
+  ["anythingllm"],
+  ["chatbox"],
+  ["jan"],
+  ["granola"],
+  ["wispr-flow"],
+  ["macwhisper"],
+  ["superwhisper"],
+  ["msty"],
+  ["boltai"],
+  ["chatwise"],
+  ["aionui"],
+  ["t3code"],
+  ["paseo"],
+  ["openchamber"]
 ];
 const editionRows = catalogByEdition.map(rows => new Map(rows.map(row => [row[0], row])));
 const directory = new Map();
 for (const rows of editionRows) {
   for (const [id, row] of rows) if (!directory.has(id)) directory.set(id, row);
 }
-const clientOrder = new Set();
-for (const id of directory.keys()) {
-  const family = clientFamilies.find(group => group.includes(id));
-  for (const member of family || [id]) if (directory.has(member)) clientOrder.add(member);
-}
+// Keep newly added clients visible until their group is placed.
+const clientOrder = new Set([...clientFamilies.flat().filter(id => directory.has(id)), ...directory.keys()]);
 const clientNote = document.getElementById("client-note");
 let noteAnchor, anchorRect;
 let hideNoteTimer;

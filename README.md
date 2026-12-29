@@ -36,6 +36,6 @@ bash tools/check-browser.sh
 
 ### 客户端排列和说明
 
-三版共用所有发布清单的并集。按首次出现的位置排列，同一厂商的产品按 site.js 的 clientFamilies 排在相邻行。每个客户端保留自己的官网、能力和说明。版本切换只改变展示状态、说明和统计，未接入的客户端不计入支持数量。
+三版共用所有发布清单的并集。按 AI 用户对厂商的熟悉程度手动排列，独立项目按品牌排列。site.js 中的 clientFamilies 每组对应一家厂商或一个独立项目，同组客户端相邻。尚未安排位置的新客户端自动排在末尾。每个客户端保留自己的官网、能力和说明。版本切换只改变展示状态、说明和统计，未接入的客户端不计入支持数量。
 
 跨品牌关系可对照 [GitHub 与 Microsoft](https://blog.github.com/news-insights/company-news/github-and-microsoft/)、[阿里巴巴与 Qoder](https://www.alibabagroup.com/en-US/document-2016703577908576256)、[腾讯云 WorkBuddy 与 CodeBuddy](https://cloud.tencent.com/document/product/1831/134367)、[字节跳动 TRAE 与豆包](https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity)及 [LM Studio Bionic](https://lmstudio.ai/docs/bionic)。

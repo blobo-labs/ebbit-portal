@@ -30,6 +30,9 @@ async function checkDemo(page) {
     firstColumn ??= column;
     assert.deepEqual(column, firstColumn);
     const ids = actual.map(row => row[0]);
+    assert.deepEqual(ids.slice(0, 8), [
+      "codex", "antigravity", "gemini", "copilot", "microsoft-copilot", "claude-code", "claude-duet", "kiro"
+    ]);
     for (const family of [
       ["claude-code","claude-duet"], ["antigravity","gemini"], ["trae","trae-intl","doubao"],
       ["workbuddy","workbuddy-ai","codebuddy","ima","yuanbao"], ["grok-build","grok-bot"],
