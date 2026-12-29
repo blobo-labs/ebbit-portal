@@ -34,7 +34,7 @@ async function checkDemo(page) {
       "codex", "antigravity", "gemini", "copilot", "microsoft-copilot", "claude-code", "claude-duet", "kiro"
     ]);
     for (const family of [
-      ["claude-code","claude-duet"], ["antigravity","gemini"], ["trae","trae-intl","doubao"],
+      ["muse","muse-code"], ["claude-code","claude-duet"], ["antigravity","gemini"], ["trae","trae-intl","doubao"],
       ["workbuddy","workbuddy-ai","codebuddy","ima","yuanbao"], ["grok-build","grok-bot"],
       ["qianwen","qwen","qoder"], ["copilot","microsoft-copilot"], ["lm-studio","lm-studio-bionic"]
     ]) {
@@ -92,7 +92,7 @@ async function checkDemo(page) {
     })));
     const totalsByFeature = headings.map((_, i) => actual.filter(([, cells]) => cells[i] === "supported").length);
     assert.deepEqual(totalsByFeature, {
-      lite: [9, 3, 3, 11, 13, 21, 58], full: [10, 3, 3, 11, 13, 23, 58], windows: [3, 0, 0, 0, 7, 9, 0]
+      lite: [9, 3, 3, 11, 13, 22, 59], full: [10, 3, 3, 11, 13, 24, 59], windows: [3, 0, 0, 0, 7, 9, 0]
     }[edition]);
     const supportedIDs = feature => actual.filter(([, cells]) =>
       cells[headings.indexOf(feature)] === "supported").map(([id]) => id).sort();
@@ -106,6 +106,9 @@ async function checkDemo(page) {
     assert.deepEqual(supportedIDs("tokens"), rows.filter(row => row.history).map(row => row.id).sort());
     assert.deepEqual(supportedIDs("traffic"), rows.filter(row => row.traffic !== "none").map(row => row.id).sort());
     const stateFor = id => actual.find(([client]) => client === id)[1];
+    const mac = windows ? "unavailable" : "supported";
+    assert.deepEqual(stateFor("muse"), ["vendor", "unknown", "absent", "vendor", "unknown", "unknown", mac]);
+    assert.deepEqual(stateFor("muse-code"), ["vendor", "unknown", "absent", "vendor", "unknown", mac, "unknown"]);
     for (const id of ["goose", "grok-build", "kiro", "qoder", "vibe"])
       assert.equal(stateFor(id)[5], windows ? "unavailable" : "supported", id);
     for (const id of ["codex", "claude-code", "antigravity", "grok-bot", "gemini"])
@@ -117,8 +120,8 @@ async function checkDemo(page) {
     assert.equal(stateFor("gemini")[4], "unknown");
     assert.deepEqual(actual.filter(([, cells]) => cells[4] === "vendor").map(([id]) => id).sort(),
       ["openchamber", "openclaw", "paseo", "t3code"]);
-    assert.equal(await page.locator("#catalog td.vendor").count(), 61);
-    assert.equal(await page.locator("#catalog td.unavailable").count(), [3, 0, 102][index]);
+    assert.equal(await page.locator("#catalog td.vendor").count(), 65);
+    assert.equal(await page.locator("#catalog td.unavailable").count(), [3, 0, 104][index]);
     assert.equal(stateFor("anythingllm")[4], "absent");
     assert.equal(stateFor("openchamber")[1], "unknown");
     assert.equal(stateFor("lobehub")[5], "vendor");
@@ -131,6 +134,7 @@ async function checkDemo(page) {
       assert.equal(stateFor(id)[headings.indexOf("reset")], windows ? "unavailable" : "supported");
     if (!windows) {
       for (const [id, pattern] of Object.entries({
+        muse: /每周额度|weekly allowance/, "muse-code": /子代理|subagents/,
         goose: /本机用量账本|local usage ledger/, "grok-build": /已完成轮次|completed Grok Build turns/,
         vibe: /跨日会话|same day/, kiro: /Kiro CLI/, qoder: /部分托管模型|Some managed models/
       })) {

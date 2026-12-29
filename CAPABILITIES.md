@@ -1,28 +1,28 @@
 # Ebbit 客户端能力核对记录
 
-2026 年 12 月 29 日，按[官网选用的版本](releases/selected.json)核对。Lite 1.10.78（201）与 Full 1.10.63（186）各 60 行，Windows WR2 开发版 12 行。合计 132 行、1,056 个判断。结论表示当前实现具备的展示能力，实际有无读数还取决于授权、套餐、登录、是否保留本机记录和厂商返回值。
+2026 年 12 月 30 日，按[官网选用的版本](releases/selected.json)核对。Lite 1.10.79（202）与 Full 1.10.64（187）各 62 行，Windows WR2 开发版 12 行。合计 136 行、1,088 个判断。结论表示当前实现具备的展示能力，实际有无读数还取决于授权、套餐、登录、是否保留本机记录和厂商返回值。
 
 | 版本 | 剩余额度 | 额度预测 | 剩余积分 | 账户余额 | 重置时间 | 多账号 | Token 趋势 | 流量 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lite | 9 | 3 | 3 | 1 | 11 | 13 | 21 | 58 |
-| Full | 10 | 3 | 3 | 1 | 11 | 13 | 23 | 58 |
+| Lite | 9 | 3 | 3 | 1 | 11 | 13 | 22 | 59 |
+| Full | 10 | 3 | 3 | 1 | 11 | 13 | 24 | 59 |
 | Windows | 3 | 0 | 0 | 0 | 0 | 7 | 9 | 0 |
 
 ## 页面实际显示
 
-三个版本共用 60 行，每版展示七项能力，共 420 格。账户余额保留在下方完整记录中，网页通过 DeepSeek Harness 的 ⓘ 说明各版差异。Windows 多出的 48 行只为对照，均无绿点。下表按页面显示计数，因此比只算正式清单的七项多 336 格。黄点表示另有 Ebbit 版本支持，灰点表示厂商或扩展提供，Ebbit 暂不支持。
+三个版本共用 62 行，每版展示七项能力，共 434 格。账户余额保留在下方完整记录中，网页通过 DeepSeek Harness 的 ⓘ 说明各版差异。Windows 多出的 50 行只为对照，均无绿点。下表按页面显示计数，因此比只算正式清单的七项多 350 格。黄点表示另有 Ebbit 版本支持，灰点表示厂商或扩展提供，Ebbit 暂不支持。
 
 | 版本 | 当前版支持 | 其他 Ebbit 版本支持 | 仅外部可查 | 指定模式下无此项 | 待核实 |
 |---|---:|---:|---:|---:|---:|
-| Lite | 118 | 3 | 61 | 39 | 199 |
-| Full | 121 | 0 | 61 | 39 | 199 |
-| Windows | 19 | 102 | 61 | 39 | 199 |
+| Lite | 120 | 3 | 65 | 41 | 205 |
+| Full | 123 | 0 | 65 | 41 | 205 |
+| Windows | 19 | 104 | 65 | 41 | 205 |
 
-三版共 1,260 格，涉及 420 个不同的客户端与能力组合。以下复核统计仍包含账户余额。原先三版同时标黄的 101 项中，75 项曾标为仅外部可查。随后两版 Mac 接入了 Claude Code 与 Claude Duet 的重置时间以及 Mistral Vibe 的本机 Token 趋势，目前 72 项仅外部可查。18 项成员统计、7 项套餐积分和 Cline 的剩余额度改为待核实。详见[逐项依据](VENDOR-REVIEW.md)。
+三版共 1,302 格，涉及 434 个不同的客户端与能力组合。以下复核统计仍包含账户余额。原先三版同时标黄的 101 项中，75 项曾标为仅外部可查。随后两版 Mac 接入了 Claude Code 与 Claude Duet 的重置时间以及 Mistral Vibe 的本机 Token 趋势，目前 72 项仅外部可查。18 项成员统计、7 项套餐积分和 Cline 的剩余额度改为待核实。详见[逐项依据](VENDOR-REVIEW.md)。
 
 ## 怎么读这张表
 
-- **Mac** 表示 Lite 和 Full 都支持。**三版** 包含 Windows。**Full** 或 **Full、Win** 表示只有指定版本支持。本记录按原始清单排列，前 12 行有 Windows 数据。网页按公司相邻排列，三版均展示全部 60 行。Windows 未收录的 48 行只用于对照，不计入已支持数量和上述核对总数。
+- **Mac** 表示 Lite 和 Full 都支持。**三版** 包含 Windows。**Full** 或 **Full、Win** 表示只有指定版本支持。本记录按原始清单排列，前 12 行有 Windows 数据。网页按公司相邻排列，三版均展示全部 62 行。Windows 未收录的 50 行只用于对照，不计入已支持数量和上述核对总数。
 - **外部** 表示在对应产品、服务商或指定扩展中能看到，三版 Ebbit 都没有接入。网页用灰点表示。
 - **–** 表示所列范围内没有这项功能。**?** 表示已确认 Ebbit 没有展示这项功能，未确认客户端本身是否具备。官网相应位置留空。不能从缺少数据反推产品没有某项功能。
 - **剩余额度** 指套餐剩余次数或可用比例。以美元等单位标示用量上限的方案按当期余量与上限核对，不作钱包余额。厂商明确显示同一限额的已用百分比时，可由 100% 减去该比例确定余量。
@@ -81,6 +81,8 @@
 | ChatWise | ? | ? | ? | ? | ? | ? | ? | Mac | 仅接入应用流量。自带模型供应商的计费情况取决于用户配置。 [官方资料](https://chatwise.app/) 自带密钥、可接多个模型和本地聊天记录均不能证明有独立的额度、余额或每日用量。 [套餐积分核对](https://chatwise.app/pricing) · 软件许可证价格及外部密钥不说明套餐点数。 |
 | Cherry Studio | ? | ? | ? | ? | ? | ? | 外部 | Mac | 仅接入应用流量。[客户端统计](https://github.com/CherryHQ/cherry-studio-docs/blob/main/pre-basic/settings/usage.md)可按天查看 Token。 按 API 密钥分组不等同于按实名账号分组。官方仓库中的社区功能请求未作为实现依据。 套餐积分核对 · 费用和密钥用量统计未证明有套餐点数。 |
 | Devin Desktop | 外部 | ? | ? | 外部 | 外部 | ? | 外部 | Mac | 仅接入应用流量。[桌面端用量表](https://docs.devin.ai/desktop/accounts/quota)提供剩余配额与重置时间。 [官方资料](https://docs.devin.ai/desktop/accounts/usage) 旧企业合同仍有提示积分，已迁移的加量积分可转为[美元余额](https://docs.devin.ai/desktop/accounts/quota)。[团队接口](https://docs.devin.ai/desktop/accounts/api-reference/get-consumption)可按用户和天查询，Token 字段仅适用于按 Token 计费的团队。 套餐积分核对 · 仅旧企业合同的月度提示积分，排除加量包和美元余额。 |
+| Muse | 外部 | ? | – | ? | 外部 | ? | ? | Mac | 本机识别。桌面版 20.1 仅计流量。[每周用量](https://www.meta.com/help/subscriptions/1021145227643680/)和[额外购买的 Token](https://www.meta.com/help/subscriptions/28153473374286914/)均不另算套餐积分。[网页额度和重置时间](https://github.com/Javis603/token-monitor/blob/main/docs/providers/muse.md)未用作本机 Token 记录。 |
+| Muse Code | 外部 | ? | – | ? | 外部 | ? | Mac | ? | [订阅说明](https://dev.meta.ai/docs/muse-code/subscriptions)提供 5 小时和周额度，muse usage 可查重置时间。未发现独立套餐积分。Mac 仅计[本机已完成模型调用](https://github.com/junhoyeo/tokscale/blob/main/crates/tokscale-core/src/sessions/muse.rs)，含子代理。不归入桌面 Muse 的流量。 |
 | goose | – | – | – | – | – | ? | Mac | Mac | Mac 按天汇总本机用量账本中的 Token，旧版没有账本时不显示。仅判断[本地模型模式](https://goose-docs.ai/docs/getting-started/installation/)，不涵盖外部付费服务。 [官方资料](https://goose-docs.ai/docs/tutorials/clawmetry/) 官方示例的 ClawMetry 说明有逐会话 Token，未据此推断本机按天汇总或账号归属。 套餐积分核对 · 仅限本机离线模型。 |
 | Granola | ? | ? | ? | ? | ? | ? | ? | Mac | 仅接入应用流量。免费套餐的历史保留期限不视为额度重置。 [官方资料](https://docs.granola.ai/analytics) 有权限的工作区可通过分析接口查看各成员的消息数等用量。该数据不是 Token 曲线。 [套餐积分核对](https://www.granola.ai/pricing) · 套餐和成员活动统计未确认可用点数。 |
 | Jan | – | – | – | – | – | ? | ? | Mac | 仅接入应用流量。仅判断[离线模型模式](https://docs.jan.ai/desktop/quickstart)，不涵盖云端服务。 [官方资料](https://docs.jan.ai/desktop/data-folder) 本地数据目录和单次推理统计不证明按账号或按天汇总。Jan Agent 的独立遥测不作为桌面版依据。 套餐积分核对 · 仅限本机离线模型。 |
@@ -105,10 +107,10 @@
 
 Mac 快照对应本机签名构建，包含 Claude Duet 的共享额度预测及历史账号更新。Windows 沿用原开发快照。版本选择不代表商店发布状态。
 
-1. **版本和清单。** 使用 Ebbit 的 `tools/catalog/catalog.py --public` 分别对照官网对应的 Mac 签名包和 Windows 开发版重新导出。三份结果与本仓库的快照逐字节相同。两版 Mac 的客户端数组与旧快照一致。签名、打包服务和清单只能验证集成范围，不证明真实账号可用。
-2. **Mac 的 120 行。** 在两个 Swift 测试目标中逐行检查 `MenuClient` 注册、`UsageClient.ids`、`ClientTrend.hasChart`、内置计量或可识别的桌面入口。再用两版的 `ClientLocations.scan()` 只扫本机应用目录，分别识别到上表标注的 19 项。其余流量项依赖有效的签名和网络扩展。未安装的应用没有在本轮逐款发起流量。另有 36 款与此前桌面签名核查重合，千问、腾讯 ima 和 Manus 的安装包核对见 Ebbit 的 `docs/desktop-activity.md`。
+1. **版本和清单。** 使用 Ebbit 的 `tools/catalog/catalog.py --public` 分别对照官网对应的 Mac 签名包和 Windows 开发版重新导出。三份结果与本仓库的快照逐字节相同。两版 Mac 均新增 Muse 和 Muse Code。签名、打包服务和清单只能验证集成范围，不证明真实账号可用。
+2. **Mac 的 124 行。** 在两个 Swift 测试目标中逐行检查 `MenuClient` 注册、`UsageClient.ids`、`ClientTrend.hasChart`、内置计量或可识别的桌面入口。再用两版的 `ClientLocations.scan()` 只扫本机应用目录，分别识别到上表标注的 20 项。其余流量项依赖有效的签名和网络扩展。未安装的应用没有在本轮逐款发起流量。另有 36 款与此前桌面签名核查重合，千问、腾讯 ima 和 Manus 的安装包核对见 Ebbit 的 `docs/desktop-activity.md`。
 3. **账户与重置。** 对照 Mac 的 `QuotaCard.swift`、`AccountArchive.swift`、`QuotaForecast.swift`、`AccountEntitlements.swift`、`DesktopAccountCard.swift` 和各客户端读取器。特别检查 `ClaudeDesktopLimits` 读取的重置时间及 `ClaudeAccounts` 合并历史百分比的行为、`TraeWeb` 的独立账户和重置字段、`WebPlan` 的 MiniMax 两种分支、`ManusCredits` 的定期刷新、`QoderQuota` 的个人池和 `KiroUsage` 的用户归属。多账号测试覆盖账号切换、历史保留和身份冲突，未逐一登录真实付费账号。
 4. **Windows 的 12 行。** 对照 `apps/windows/app/src/usage.rs`、`usage/view.rs`、`usage/accounts.rs`、`platform/tokens.rs` 和已登记的 12 个来源。按日记录可按账号筛选的有 Codex、Claude Code、两个 Trae 和三个 WorkBuddy 系列客户端。Antigravity 和 DeepSeek Harness 只有合计。两款 Grok 和豆包的到期检查只用于判断读数有效性。使用 macOS 上的 Rust 测试，未启动 Windows 桌面或验证线上授权。
-5. **回归。** Full 测试 469 项，跳过 11 项。Lite 测试 302 项，跳过 6 项，均无失败。跳过项为可选的本机样本、预览及集成测试。五款新增趋势使用合成会话验证，未与付费账单对账。Duet 使用合成缓存验证提前耗尽、失效时间和同一组织内切换两个账号。Lite 另测撤销授权时清除历史。网页检查覆盖两种语言、三个版本、桌面和手机宽度，逐行核对七个单元格及图标和链接。额外逐版检查各维度的完整支持名单，验证注册历史的条目未被无趋势提示拦截。
+5. **回归。** Full 测试 473 项，跳过 11 项。Lite 测试 306 项，跳过 6 项，均无失败。跳过项为可选的本机样本、预览及集成测试。Muse 桌面版已在两版核实安装识别、签名与流量归属规则。Muse Code 用合成会话验证主会话、子代理、重复事件及缓存计数，未与付费账单对账。Duet 使用合成缓存验证提前耗尽、失效时间和同一组织内切换两个账号。Lite 另测撤销授权时清除历史。网页检查覆盖两种语言、三个版本、桌面和手机宽度，逐行核对七个单元格及图标和链接。额外逐版检查各维度的完整支持名单，验证注册历史的条目未被无趋势提示拦截。
 
 完整数据中，250 格为当前版支持，34 格为其他版支持，150 格仅外部可查，95 格在指定范围内不适用，527 格尚待确认。按正式清单分别计数。

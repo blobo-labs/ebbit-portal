@@ -347,6 +347,8 @@ const catalogByEdition = [
     ["chatwise","ChatWise",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
     ["cherry-studio","Cherry Studio",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","vendor","supported"]],
     ["devin","Devin Desktop",false,false,null,"desktop",["vendor","unknown","unknown","vendor","unknown","vendor","supported"]],
+    ["muse","Muse",false,false,null,"desktop",["vendor","unknown","absent","vendor","unknown","unknown","supported"]],
+    ["muse-code","Muse Code",true,true,null,"none",["vendor","unknown","absent","vendor","unknown","supported","unknown"]],
     ["goose","goose",true,true,null,"desktop",["absent","absent","absent","absent","unknown","supported","supported"]],
     ["granola","Granola",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
     ["jan","Jan",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
@@ -409,6 +411,8 @@ const catalogByEdition = [
     ["chatwise","ChatWise",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
     ["cherry-studio","Cherry Studio",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","vendor","supported"]],
     ["devin","Devin Desktop",false,false,null,"desktop",["vendor","unknown","unknown","vendor","unknown","vendor","supported"]],
+    ["muse","Muse",false,false,null,"desktop",["vendor","unknown","absent","vendor","unknown","unknown","supported"]],
+    ["muse-code","Muse Code",true,true,null,"none",["vendor","unknown","absent","vendor","unknown","supported","unknown"]],
     ["goose","goose",true,true,null,"desktop",["absent","absent","absent","absent","unknown","supported","supported"]],
     ["granola","Granola",false,false,null,"desktop",["unknown","unknown","unknown","unknown","unknown","unknown","supported"]],
     ["jan","Jan",false,false,null,"desktop",["absent","absent","absent","absent","unknown","unknown","supported"]],
@@ -447,6 +451,7 @@ const catalogByEdition = [
 // END public catalog
 const namesZh = {comate:"百度 Comate", qianwen:"千问", ima:"腾讯 ima", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
 const tokenScope = {
+  "muse-code": ["按天汇总本机主会话和子代理记录的 Token，不含 Muse 桌面聊天", "Daily tokens include local sessions and subagents, excluding Muse desktop chats"],
   "goose": ["按天汇总本机用量账本中的 Token，旧版没有账本时不显示", "Daily tokens come from the local usage ledger. Older versions without a ledger have no trend"],
   "grok-build": ["仅统计 Grok Build 在本机保存了 Token 数的已完成轮次，不含 Grok Bot", "Only completed Grok Build turns with local token counts are included. Grok Bot is excluded"],
   "vibe": ["只统计在同一天开始和结束的本机会话，跨日会话不计入趋势", "Only local sessions that start and end on the same day count toward the trend"],
@@ -454,6 +459,8 @@ const tokenScope = {
   "qoder": ["仅统计本机留有 Token 数的请求，部分托管模型只提供积分", "Only requests with local token counts are included. Some managed models report credits only"]
 };
 const vendorNotes = {
+  "muse": ["每周额度和重置时间可在 Muse 内查看，另购的 Token 不计入套餐积分", "Check your weekly allowance and reset time in Muse. Extra tokens are separate from plan credits"],
+  "muse-code": ["订阅用户可用 muse usage 查看 5 小时和每周额度及重置时间", "Subscribers can run muse usage to see five-hour and weekly limits and reset times"],
   "codex": ["美元余额仅适用于符合条件的美国 ChatGPT 账号", "USD balances apply to eligible US ChatGPT accounts"],
   "antigravity": ["美元预付余额需在 Workspace 管理控制台查看", "Prepaid USD balances are shown in the Workspace admin console"],
   "workbuddy": ["限免模型的免费额度与重置时间可在 WorkBuddy 模型选择器查看", "WorkBuddy shows free quota and reset times for eligible models in its model picker"],
@@ -529,6 +536,8 @@ const officialSites = {
   "macwhisper": "https://www.macwhisper.com/",
   "microsoft-copilot": "https://copilot.com/",
   "msty": "https://msty.ai/",
+  "muse": "https://ai.meta.com/muse/",
+  "muse-code": "https://dev.meta.ai/docs/muse-code",
   "open-webui": "https://openwebui.com/",
   "openchamber": "https://openchamber.dev/",
   "openclaw": "https://openclaw.ai/",
@@ -579,6 +588,7 @@ const clientFamilies = [
   ["copilot", "microsoft-copilot"],
   ["claude-code", "claude-duet"],
   ["kiro"],
+  ["muse", "muse-code"],
   ["workbuddy", "workbuddy-ai", "codebuddy", "ima", "yuanbao"],
   ["qianwen", "qwen", "qoder"],
   ["trae", "trae-intl", "doubao"],

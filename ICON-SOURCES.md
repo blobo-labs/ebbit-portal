@@ -1,6 +1,6 @@
 # 桌面客户端图标与产品链接
 
-核对日期为 2026-12-28（北京时间）。应用名称、标志及图标的权利归各自权利人。资源仅用于识别对应产品。Mac 包图标来自版本所列的应用资源。发布前请核对各厂商的品牌使用条件。
+Meta 两项核对日期为 2026-12-30，其他项为 2026-12-28（北京时间）。应用名称、标志及图标的权利归各自权利人。资源仅用于识别对应产品。Mac 包图标来自版本所列的应用资源。发布前请核对各厂商的品牌使用条件。
 
 ## 桌面应用图标
 
@@ -25,6 +25,7 @@
 | [Cline Desktop](https://cline.bot/) | `cline.png` | [0.0.52](https://github.com/cline/cline/releases/tag/desktop-v0.0.52) · Cline.app · bot.cline.app |
 | [Devin Desktop](https://devin.ai/) | `devin.png` | [3.18.13](https://devin.ai/download) · Devin.app · com.exafunction.windsurf |
 | [Gemini](https://gemini.google.com/) | `gemini.png` | [1.159.5.1849](https://gemini.google/release-notes/) · Gemini.app · com.google.GeminiMacOS |
+| [Muse](https://ai.meta.com/muse/) | `muse.png` | Muse.app 20.1 · com.meta.endo · AppIcon.icns |
 | [goose](https://goose-docs.ai/) | `goose.png` | [1.64.0](https://github.com/aaif-goose/goose/releases/tag/v1.64.0) · Goose.app · com.electron.goose |
 | [Granola](https://www.granola.ai/) | `granola.png` | [7.971.5](https://api.granola.ai/v1/check-for-update/latest-mac.yml) · Granola.app · com.granola.app |
 | [Hermes Desktop](https://hermesagent.com/) | `hermes-desktop.png` | [1.1.1](https://hermes-assets.nousresearch.com/releases/darwin/stable/stable-mac.yml) · Hermes Agent.app · com.nousresearch.hermes-bundled |
@@ -54,6 +55,8 @@
 | [Zed](https://zed.dev/) | `zed.png` | [1.33.0](https://zed.dev/download) · Zed.app · dev.zed.Zed |
 
 ## 命令行及编辑器扩展图标
+
+[Muse Code](https://dev.meta.ai/docs/muse-code) 的 `muse-code.png` 来自 Meta 开发者文档的站点图标。
 
 GitHub Copilot 的 `copilot.png` 和 Qwen Code 的 `qwen.png` 沿用 Ebbit 内置图标。[授权与来源](assets/icons-license.txt)随资源保留。这两项仅展示用量。
 
