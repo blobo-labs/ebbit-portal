@@ -1,14 +1,14 @@
 {
   "versions": {
-    "lite": "1.10.79-202",
-    "full": "1.10.64-187",
-    "windows": "WR2-dev-143f165"
+    "lite": "1.10.91-214",
+    "full": "1.10.76-199",
+    "windows": "WR2-dev-2e446e7"
   },
   "columns": ["quota", "forecast", "credits", "balance", "reset", "accounts", "tokens", "traffic", "tasks"],
   "clients": {
     "codex":             ["mac", "mac", "-", "vendor", "mac", "all", "all", "mac", "mac"],
-    "claude-code":       ["mac", "mac", "-", "?", "mac", "all", "all", "mac", "mac"],
-    "antigravity":       ["mac", "?", "-", "vendor", "mac", "mac", "all", "mac", "mac"],
+    "claude-code":       ["all", "mac", "-", "?", "all", "all", "all", "mac", "mac"],
+    "antigravity":       ["mac", "mac", "-", "vendor", "mac", "mac", "all", "mac", "mac"],
     "dsh":               ["?", "?", "-", "mac", "?", "mac", "all", "mac", "mac"],
     "trae":              ["mac", "?", "?", "?", "?", "all", "full+win", "mac", "?"],
     "trae-intl":         ["mac", "?", "-", "?", "mac", "all", "full+win", "mac", "?"],
@@ -27,14 +27,14 @@
     "hermes-desktop":    ["vendor", "?", "vendor", "?", "vendor", "?", "mac", "mac", "mac"],
     "cline":             ["?", "?", "-", "?", "?", "?", "mac", "mac", "mac"],
     "kilo":              ["vendor", "?", "-", "?", "vendor", "?", "mac", "mac", "mac"],
-    "copilot":           ["vendor", "?", "vendor", "?", "vendor", "?", "mac", "?", "mac"],
+    "copilot":           ["mac", "mac", "mac", "?", "mac", "mac", "mac", "mac", "mac"],
     "qwen":              ["?", "?", "?", "?", "?", "?", "mac", "?", "mac"],
     "kimi":              ["vendor", "?", "vendor", "vendor", "vendor", "?", "mac", "mac", "mac"],
     "opencode":          ["vendor", "?", "-", "vendor", "vendor", "?", "mac", "mac", "mac"],
     "openclaw":          ["vendor", "?", "?", "vendor", "vendor", "vendor", "mac", "mac", "mac"],
     "qoder":             ["?", "?", "?", "?", "mac", "?", "mac", "mac", "?"],
     "kiro":              ["?", "?", "mac", "?", "mac", "mac", "mac", "mac", "mac"],
-    "gemini":            ["vendor", "?", "-", "?", "vendor", "?", "?", "mac", "?"],
+    "gemini":            ["mac", "mac", "-", "?", "mac", "mac", "mac", "mac", "mac"],
     "microsoft-copilot": ["vendor", "?", "?", "?", "vendor", "?", "?", "mac", "?"],
     "claude-duet":       ["mac", "mac", "-", "?", "mac", "mac", "?", "mac", "?"],
     "aionui":            ["?", "?", "-", "vendor", "?", "?", "?", "mac", "?"],

@@ -77,6 +77,7 @@ async function checkDemo(page) {
     await note.waitFor({state:"visible", timeout:2000});
     const bounds = await note.boundingBox();
     assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= page.viewportSize().width);
+    assert.ok(bounds.y + bounds.height <= page.viewportSize().height, "Gemini note fits viewport");
     await note.hover();
     await page.mouse.move(1, 1);
     await note.waitFor({state:"hidden", timeout:2000});
@@ -87,7 +88,7 @@ async function checkDemo(page) {
     await page.keyboard.press("Escape");
     assert.ok(!await note.isVisible());
     const questions = ["codex", "claude-code", "workbuddy", "codebuddy", "workbuddy-ai", "kimi"];
-    const tasks = [...questions, "antigravity", "dsh", "kiro", "junie", "cline", "copilot", "qwen",
+    const tasks = [...questions, "gemini", "antigravity", "dsh", "kiro", "junie", "cline", "copilot", "qwen",
       "opencode", "kilo", "openclaw", "hermes-desktop"];
     const clientNotes = await page.locator("#catalog .client-info").evaluateAll(buttons => buttons.map(button => {
       button.click();
@@ -103,26 +104,33 @@ async function checkDemo(page) {
         assert.match(detail, /Docker/);
         assert.doesNotMatch(detail, /离线|offline/);
       }
-      assert.equal(/执行中|is running/.test(detail), !windows && tasks.includes(id), id);
+      if (id === "gemini" && !windows) {
+        assert.match(detail, /Gemini\.app 普通聊天.*蓝色.*生成中.*绿色.*已完成.*正常结束.*10 秒|regular chats in Gemini\.app.*blue.*generating.*green.*finished.*green for 10 seconds.*ends normally/);
+        assert.match(detail, /不读取聊天正文|without reading chat text/);
+      } else {
+        assert.equal(/执行中|is running/.test(detail), !windows && tasks.includes(id), id);
+        assert.doesNotMatch(detail, /Gemini\.app 普通聊天|regular chats in Gemini\.app/);
+      }
       assert.equal(/等待回复|needs a reply/.test(detail), !windows && questions.includes(id), id);
       if (!windows && id === "copilot") assert.match(detail, /任务状态仅限 GitHub Copilot CLI|Task status covers GitHub Copilot CLI only/);
     }
     const totalsByFeature = headings.map((_, i) => actual.filter(([, cells]) => cells[i] === "supported").length);
     assert.deepEqual(totalsByFeature, {
-      lite: [9, 3, 3, 11, 13, 22, 59, 17], full: [10, 3, 3, 11, 13, 24, 59, 17], windows: [3, 0, 0, 0, 7, 9, 0, 0]
+      lite: [11, 6, 4, 13, 15, 23, 60, 18], full: [12, 6, 4, 13, 15, 25, 60, 18], windows: [4, 0, 0, 1, 7, 9, 0, 0]
     }[edition]);
     const supportedIDs = feature => actual.filter(([, cells]) =>
       cells[headings.indexOf(feature)] === "supported").map(([id]) => id).sort();
     assert.deepEqual(supportedIDs("tasks"), windows ? [] : tasks.sort());
-    const credits = ["comate", "manus", "kiro"];
+    const credits = ["copilot", "comate", "manus", "kiro"];
     assert.deepEqual(supportedIDs("credits"), windows ? [] : credits.sort());
-    const quotas = ["grok-build", "grok-bot"];
-    if (!windows) quotas.push("codex", "claude-code", "antigravity", "trae", "trae-intl", "minimax", "claude-duet");
+    const quotas = ["claude-code", "grok-build", "grok-bot"];
+    if (!windows) quotas.push("copilot", "codex", "antigravity", "gemini", "trae", "trae-intl", "minimax", "claude-duet");
     if (edition !== "lite") quotas.push("doubao");
     assert.deepEqual(supportedIDs("quota"), quotas.sort());
-    assert.deepEqual(supportedIDs("forecast"), windows ? [] : ["claude-code", "claude-duet", "codex"]);
+    assert.deepEqual(supportedIDs("forecast"), windows ? [] : ["antigravity", "claude-code", "claude-duet", "codex", "copilot", "gemini"]);
     assert.deepEqual(supportedIDs("tokens"), rows.filter(row => row.history).map(row => row.id).sort());
-    assert.deepEqual(supportedIDs("traffic"), rows.filter(row => row.traffic !== "none").map(row => row.id).sort());
+    const traffic = rows.filter(row => row.traffic !== "none").map(row => row.id);
+    assert.deepEqual(supportedIDs("traffic"), traffic.sort());
     const stateFor = id => actual.find(([client]) => client === id)[1];
     const mac = windows ? "unavailable" : "supported";
     assert.deepEqual(stateFor("muse"), ["vendor", "unknown", "absent", "vendor", "unknown", "unknown", mac, "unknown"]);
@@ -133,13 +141,13 @@ async function checkDemo(page) {
       assert.equal(stateFor(id)[2], "absent");
     for (const id of ["trae", "minimax", "workbuddy", "workbuddy-ai", "qoder", "devin", "perplexity"])
       assert.equal(stateFor(id)[2], "unknown");
-    for (const id of ["junie", "codebuddy", "copilot"]) assert.equal(stateFor(id)[2], "vendor");
+    for (const id of ["junie", "codebuddy"]) assert.equal(stateFor(id)[2], "vendor");
     assert.equal(stateFor("cline")[0], "unknown");
-    assert.equal(stateFor("gemini")[4], "unknown");
+    assert.deepEqual(stateFor("gemini"), [mac, mac, "absent", mac, mac, mac, mac, mac]);
     assert.deepEqual(actual.filter(([, cells]) => cells[4] === "vendor").map(([id]) => id).sort(),
       ["openchamber", "openclaw", "paseo", "t3code"]);
-    assert.equal(await page.locator("#catalog td.vendor").count(), 65);
-    assert.equal(await page.locator("#catalog td.unavailable").count(), [3, 0, 121][index]);
+    assert.equal(await page.locator("#catalog td.vendor").count(), 60);
+    assert.equal(await page.locator("#catalog td.unavailable").count(), [3, 0, 132][index]);
     assert.equal(stateFor("anythingllm")[4], "absent");
     assert.equal(stateFor("openchamber")[1], "unknown");
     assert.equal(stateFor("lobehub")[5], "vendor");
@@ -148,10 +156,19 @@ async function checkDemo(page) {
     assert.equal(stateFor("trae")[3], "unknown");
     for (const feature of ["forecast", "accounts"])
       assert.equal(stateFor("claude-duet")[headings.indexOf(feature)], windows ? "unavailable" : "supported");
-    for (const id of ["claude-code", "claude-duet"])
-      assert.equal(stateFor(id)[headings.indexOf("reset")], windows ? "unavailable" : "supported");
+    assert.deepEqual(stateFor("claude-code"), ["supported", mac, "absent", "supported", "supported", "supported", mac, mac]);
+    await page.locator('#catalog [data-id="claude-code"] .client-info').click();
+    await note.waitFor({state:"visible", timeout:2000});
+    const claudeNote = await note.locator("p").textContent();
+    assert.match(claudeNote, windows
+      ? /本机统计.*状态栏脚本.*剩余额度及重置时间|local tracking.*status line script.*remaining quota and reset times/
+      : /Claude 桌面版.*重置时间.*状态栏|reset times.*Claude desktop.*status line/);
+    assert.match(claudeNote, /不含 Claude 桌面聊天|excluding Claude desktop chats/);
+    await page.keyboard.press("Escape");
     if (!windows) {
       for (const [id, pattern] of Object.entries({
+        copilot: /桌面版.*官方 Copilot CLI.*VS Code 内置 Copilot 运行时.*不含编辑器共享进程.*独立窗口登录 GitHub.*每分钟自动刷新.*账号.*重置时间.*积分.*30 分钟.*CLI 和 VS Code|desktop app.*signed Copilot CLI.*VS Code’s bundled Copilot runtime.*Shared editor processes are excluded.*Sign in to GitHub.*separate window.*refreshes.*account.*reset times.*every minute.*credits.*30 minutes.*CLI and VS Code/,
+        antigravity: /按模型组.*预测|model group.*forecasts/, gemini: /5 小时.*切换.*提问次数.*Gemini CLI.*不含桌面或网页|five-hour.*Switching.*Prompts.*Gemini CLI.*excluding desktop and web/,
         muse: /每周额度|weekly allowance/, "muse-code": /子代理|subagents/,
         goose: /本机用量账本|local usage ledger/, "grok-build": /已完成轮次|completed Grok Build turns/,
         vibe: /跨日会话|same day/, kiro: /Kiro CLI/, qoder: /部分托管模型|Some managed models/
@@ -168,11 +185,11 @@ async function checkDemo(page) {
       assert.match(duetNote, /无法确认 Duet|Duet sign-in is unverified/);
       await page.keyboard.press("Escape");
     }
-    assert.deepEqual(supportedIDs("reset"), windows ? [] : [
-      "codex", "claude-code", "claude-duet", "antigravity", "trae-intl", "grok-build", "grok-bot", "minimax", "manus", "qoder", "kiro"
+    assert.deepEqual(supportedIDs("reset"), windows ? ["claude-code"] : [
+      "copilot", "codex", "claude-code", "claude-duet", "antigravity", "gemini", "trae-intl", "grok-build", "grok-bot", "minimax", "manus", "qoder", "kiro"
     ].sort());
     const accounts = ["codex", "claude-code", "trae", "trae-intl", "workbuddy", "workbuddy-ai", "codebuddy"];
-    if (!windows) accounts.push("claude-duet", "antigravity", "dsh", "grok-build", "grok-bot", "kiro");
+    if (!windows) accounts.push("copilot", "claude-duet", "antigravity", "gemini", "dsh", "grok-build", "grok-bot", "kiro");
     assert.deepEqual(supportedIDs("accounts"), accounts.sort());
     assert.ok(await page.locator("#catalog td").evaluateAll(cells => cells.every(cell => {
       if (cell.className === "unknown") return getComputedStyle(cell, "::before").content === "none" && cell.hasAttribute("aria-label");
@@ -200,7 +217,7 @@ async function checkDemo(page) {
     const totals = await page.locator("#coverage").textContent();
     assert.deepEqual(totals.match(/\d+/g).map(Number),
       [rows.length, rows.filter(x => x.history).length,
-        ...(windows ? [] : [rows.filter(x => x.traffic !== "none").length, tasks.length])]);
+        ...(windows ? [] : [traffic.length, tasks.length])]);
     await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())));
   }
   for (const i of [1, 2, 3, 0]) {

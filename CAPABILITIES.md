@@ -1,12 +1,12 @@
 # Ebbit 客户端能力核对记录
 
-2026 年 12 月 30 日，按[官网选用的版本](releases/selected.json)核对。Lite 1.10.79（202）与 Full 1.10.64（187）各 62 行，Windows WR2 开发版 12 行。合计 136 行、1,224 个判断。结论表示当前实现具备的展示能力，实际有无读数还取决于授权、套餐、登录、是否保留本机记录和厂商返回值。
+2026 年 12 月 30 日，按[官网选用的版本](releases/selected.json)核对。Lite 1.10.91（214）与 Full 1.10.76（199）各 62 行，Windows WR2 开发版（2e446e7）12 行。合计 136 行、1,224 个判断。结论表示当前实现具备的展示能力，实际有无读数还取决于授权、套餐、登录、是否保留本机记录和厂商返回值。
 
 | 版本 | 剩余额度 | 额度预测 | 剩余积分 | 账户余额 | 重置时间 | 多账号 | Token 趋势 | 流量 | 任务状态 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lite | 9 | 3 | 3 | 1 | 11 | 13 | 22 | 59 | 17 |
-| Full | 10 | 3 | 3 | 1 | 11 | 13 | 24 | 59 | 17 |
-| Windows | 3 | 0 | 0 | 0 | 0 | 7 | 9 | 0 | 0 |
+| Lite | 11 | 6 | 4 | 1 | 13 | 15 | 23 | 60 | 18 |
+| Full | 12 | 6 | 4 | 1 | 13 | 15 | 25 | 60 | 18 |
+| Windows | 4 | 0 | 0 | 1 | 0 | 7 | 9 | 0 | 0 |
 
 ## 页面实际显示
 
@@ -14,11 +14,11 @@
 
 | 版本 | 当前版支持 | 其他 Ebbit 版本支持 | 仅外部可查 | 指定模式下无此项 | 待核实 |
 |---|---:|---:|---:|---:|---:|
-| Lite | 137 | 3 | 65 | 41 | 250 |
-| Full | 140 | 0 | 65 | 41 | 250 |
-| Windows | 19 | 121 | 65 | 41 | 250 |
+| Lite | 150 | 3 | 60 | 41 | 242 |
+| Full | 153 | 0 | 60 | 41 | 242 |
+| Windows | 21 | 132 | 60 | 41 | 242 |
 
-三版共 1,488 格，涉及 496 个不同的客户端与能力组合。以下复核统计仍包含账户余额。原先三版同时标黄的 101 项中，75 项曾标为仅外部可查。随后两版 Mac 接入了 Claude Code 与 Claude Duet 的重置时间以及 Mistral Vibe 的本机 Token 趋势，目前 72 项仅外部可查。18 项成员统计、7 项套餐积分和 Cline 的剩余额度改为待核实。详见[逐项依据](VENDOR-REVIEW.md)。
+三版共 1,488 格，涉及 496 个不同的客户端与能力组合。以下复核统计仍包含账户余额。原先三版同时标黄的 101 项中，75 项曾标为仅外部可查。随后两版 Mac 接入了 Claude Code 与 Claude Duet 的重置时间以及 Mistral Vibe 的本机 Token 趋势，本次接入 Gemini 的剩余额度和重置时间后，按当前 62 个客户端的原八列统计，加入 GitHub Copilot 后 71 项仅外部可查。原有 18 项成员统计中，Gemini 现依据可识别的网页登录历史支持多账号。GitHub Copilot 也可按账号短码区分同步记录。其余 16 项、7 项套餐积分和 Cline 的剩余额度仍待核实。详见[逐项依据](VENDOR-REVIEW.md)。
 
 ## 怎么读这张表
 
@@ -34,9 +34,10 @@
 
 ## 菜单栏任务状态
 
-依据 Ebbit 源码 2e446e7 中的 `MenuTaskRoot.providers`、`MenuTaskRoot.limitation(for:)` 和 `docs/menu-task-status.md` 核对。Lite 和 Full 的 17 个来源相同，Windows 暂未接入。只监测已选在菜单栏显示且能读取本机记录的客户端。蓝色表示执行中，绿色表示本轮正常结束，最多显示 10 秒。取消和失败不计为正常结束。
+依据所选 Mac 构建对应源码中的 `MenuTaskRoot.providers`、`MenuTaskRoot.limitation(for:)` 和 `docs/menu-task-status.md` 核对。Lite 和 Full 的 18 个来源相同，Windows 暂未接入。只监测已选在菜单栏显示且能读取本机记录的客户端。蓝色表示执行中，绿色表示本轮正常结束，最多显示 10 秒。检测到明确取消或失败时不提示完成。
 
 - Codex、Claude Code、WorkBuddy、WorkBuddy AI、WorkBuddy Code 和 Kimi Code 还可用琥珀色提示等待回复。Kimi Code 也可提示等待审批。普通 ChatGPT、Claude 和 Kimi 聊天不计入。
+- Gemini.app 普通聊天生成回复时显示蓝色，回复流正常结束后显示绿色 10 秒。只解析本机诊断日志的状态标记，不读取聊天正文。若客户端在用户点停止后仍记录正常结束，无法单独识别此次停止。网页版和 Gemini CLI 不在此提示范围内。
 - DeepSeek Harness、Antigravity、Kiro IDE、Junie CLI、Cline CLI、GitHub Copilot CLI、Qwen Code、OpenCode、Kilo Code、OpenClaw 和 Hermes Desktop 只提示执行中和正常结束。Claude Duet、Trae 等其余客户端未接入，未核实厂商自身的提示能力。
 
 ## 逐项结果
@@ -48,8 +49,8 @@
 | 客户端 | 剩余额度 | 预测 | 剩余积分 | 账户余额 | 重置 | 多账号 | Token | 流量 | 任务状态 | 核对依据与限制 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | ChatGPT / Codex | Mac | Mac | – | 外部 | Mac | 三版 | 三版 | Mac | Mac | 本机识别。Mac 按套餐显示限额。Windows 只统计 Codex Token。[部分套餐可另购积分](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits)，此项在 Ebbit 内不可见，未将积分当作现金。 [官方资料](https://help.openai.com/en/articles/20001508-using-your-chatgpt-balance) 符合条件的美国账号可在 ChatGPT 网页查看美元余额，与另购的用量积分独立。 套餐积分核对 · 常规个人订阅先用套餐额度，超出后可另购积分。这里不含企业共享积分和旧版 Codex 席位。 |
-| Claude Code | Mac | Mac | – | ? | Mac | 三版 | 三版 | Mac | Mac | 本机识别。Lite 和 Full 可直接读取 Claude 桌面版缓存中未过期的 5 小时和每周重置时间，Lite 需已有缓存授权。两版均通过本机 TokenScanner 读取周重置时间，缺少记录时不推算时间。[Claude 用量](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)可看重置倒计时，[付费计划](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)可另购用量积分。 [官方资料](https://support.claude.com/en/articles/14246112-buy-usage-bundles) 预购包显示可用信用额，美元标价不能证明另有现金钱包。 套餐积分核对 · 常规个人套餐按使用窗口计。另购用量积分与部分套餐附带的 API 额度均不属于 Claude Code 套餐点数。 |
-| Antigravity | Mac | ? | – | 外部 | Mac | Mac | 三版 | Mac | Mac | 本机识别。额度按 CLI 身份，模型组有重置时间。Token 为设备合计。[厂商另列 AI 积分](https://antigravity.google/docs/plans/)。 [官方资料](https://antigravity.google/docs/workspace/) 仅 Google Workspace 管理员的按量付费页面明确显示美元预付余额。 套餐积分核对 · 个人 Pro、Ultra 用完模型额度后可使用另购或一次性活动积分。 |
+| Claude Code | 三版 | Mac | – | ? | 三版 | 三版 | 三版 | Mac | Mac | 本机识别。Lite 和 Full 可直接读取 Claude 桌面版缓存中未过期的 5 小时和每周重置时间，Lite 需已有缓存授权。两版均通过本机 TokenScanner 读取周重置时间，缺少记录时不推算时间。三版均可接入 [Claude Code 状态栏](https://code.claude.com/docs/en/statusline)。Windows 需开启本机统计并配置脚本，今日视图按有效窗口显示剩余百分比和重置时间，未接入预测。[Claude 用量](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)可看重置倒计时，[付费计划](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)可另购用量积分。 [官方资料](https://support.claude.com/en/articles/14246112-buy-usage-bundles) 预购包显示可用信用额，美元标价不能证明另有现金钱包。 套餐积分核对 · 常规个人套餐按使用窗口计。另购用量积分与部分套餐附带的 API 额度均不属于 Claude Code 套餐点数。 |
+| Antigravity | Mac | Mac | – | 外部 | Mac | Mac | 三版 | Mac | Mac | 本机识别。[官方 CLI](https://antigravity.google/docs/cli/commands/usage/) 额度按账号和模型组分别预测。实测一组周额度和重置时间，多组及 5 小时窗口用样本验证。Token 为设备合计。[厂商另列 AI 积分](https://antigravity.google/docs/plans/)。 [官方资料](https://antigravity.google/docs/workspace/) 仅 Google Workspace 管理员的按量付费页面明确显示美元预付余额。 套餐积分核对 · 个人 Pro、Ultra 用完模型额度后可使用另购或一次性活动积分。 |
 | DeepSeek Harness | ? | ? | – | Mac | ? | Mac | 三版 | Mac | Mac | 本机识别。钱包归属账号并可保留历史。各币种分开，Token 仅本机合计。 [官方资料](https://www.deepseek.com/en/harness/terms-of-use/) 默认模型从[开放平台钱包](https://api-docs.deepseek.com/api/get-user-balance/)付费。充值与赠送都是货币，未见独立点数、可恢复的套餐窗口或耗尽时间预测。 套餐积分核对 · 默认按量付费模式从货币钱包扣款。 |
 | Trae CN | Mac | ? | ? | ? | ? | 三版 | Full、Win | Mac | ? | 本机识别。钱包和套餐分开。订阅结束不表示额度重置。仅 Full 和 Windows 统计项目 Token。 [官方资料](https://docs.trae.cn/ide_subscription-management) 区分个人订阅、积分到期和限时活动。活动截止或升级重算不等于账号下次重置时刻。 [套餐积分核对](https://docs.trae.cn/ide_plans-and-billing) · 会员套餐含积分。TraeCreditsParser 的钱包读取总余额，未拆出当期会员积分。 |
 | Trae Global | Mac | ? | – | ? | Mac | 三版 | Full、Win | Mac | ? | 本机识别。网页按可核实身份保留记录，显示美元余量与重置时间。Full 另有 IDE 记录，不合并。 [官方资料](https://www.trae.ai/pricing) 国际版套餐以美元计价。未据此推断可用积分、独立现金钱包或消耗速度预测。 套餐积分核对 · 当前个人套餐按美元计量可用额度。 |
@@ -68,14 +69,14 @@
 | Hermes Desktop | 外部 | ? | 外部 | ? | 外部 | ? | Mac | Mac | Mac | 会话记录提供本机 Token 和成本。启用 [Nous Portal](https://portal.nousresearch.com/docs/billing-usage-and-api-keys) 时可另查余额。 [官方命令表](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/reference/slash-commands.md)列出支持的上游额度。Nous 的部分套餐提供使用窗口和重置时间，团队管理员可分用户查看。 套餐积分核对 · 仅限 Nous 账单列有 Subscription Credits 的方案，单列剩余值，不含 Top-up Credits。 |
 | Cline Desktop | ? | ? | – | ? | ? | ? | Mac | Mac | Mac | 本机历史与已记费用。[ClinePass](https://docs.cline.bot/getting-started/clinepass) 和 [Cline 积分](https://docs.cline.bot/getting-started/cline-provider) 按套餐区分。 ClinePass 的窗口长度不能证明页面显示确切重置时刻。新账号限制和既有套餐应分开看。 套餐积分核对 · ClinePass 按使用窗口限额，按量付费的 Cline 积分另算。 |
 | Kilo Desktop | 外部 | ? | – | ? | 外部 | ? | Mac | Mac | Mac | 本机记录费用不代表 [Kilo 可用积分](https://kilo.ai/docs/getting-started/adding-credits)。 [官方资料](https://kilo.ai/docs/ai-providers/openai-chatgpt-plus-pro) 连接 ChatGPT 时，CLI 和 VS Code 可查各周期用量百分比及重置时间。[团队分析](https://kilo.ai/docs/collaborate/teams/analytics)可按成员看用量。 [套餐积分核对](https://kilo.ai/pricing/kilo-pass) · Kilo Pass 以美元列示每月可用金额及奖金，未按独立点数计算。 |
-| GitHub Copilot | 外部 | ? | 外部 | ? | 外部 | ? | Mac | ? | Mac | Ebbit 统计 CLI 和 VS Code 会话。[用量页](https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/monitor-ai-usage)可查消耗量。编辑器流量无法单独归给插件。 [官方资料](https://learn.microsoft.com/en-us/visualstudio/ide/copilot-usage-and-models) Visual Studio 显示当月剩余量，按量计费的单位是 AI Credits，免费版另有补全限额。[月度积分恢复时刻](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing)固定为每月首日 UTC 零点。[企业账单](https://docs.github.com/en/billing/how-tos/products/view-productlicense-use)支持分用户核对。 套餐积分核对 · 个人套餐含每月 GitHub AI Credits，Ebbit 只显示 CLI 已消耗的积分。 |
+| GitHub Copilot | Mac | Mac | Mac | ? | Mac | Mac | Mac | Mac | Mac | 两版均已识别 GitHub Copilot 桌面版 1.8.0。网速和今日流量合计该应用、[GitHub 官方 CLI](https://github.com/github/copilot-cli) 和 [VS Code 内置运行时](https://github.com/microsoft/vscode/blob/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/src/vs/platform/agentHost/node/copilot/copilotRuntimePaths.ts#L88-L100) 的独立连接。核对 CLI 1.0.129 arm64 及 VS Code 1.151.1 arm64、x64 双层签名和包内位置，排除其他 SDK 宿主和共享编辑器进程。桌面版共享运行时需要核实来源应用或直接启动它的 GitHub Copilot 签名主进程。桌面版共享运行时需要核实来源应用或直接启动它的 GitHub Copilot 签名主进程。Lite 已实测记录到 Copilot 上下行流量，尚未逐一验证三个来源的字节数。在独立 WebKit 窗口登录 GitHub，按账号读取 [Copilot 设置页用量](https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/monitor-ai-usage)，展开时每分钟刷新。仅在能核实套餐总额和消耗时显示剩余积分。组织预算和已用量不充当套餐余额。连续同周期采样支持预测，切换账号保留历史。Lite 已实测 Free 账号的代码补全和套餐内积分剩余比例。付费账号仅用 WebKit 页面样本测试。 |
 | Qwen Code | ? | ? | ? | ? | ? | ? | Mac | ? | Mac | Qwen Code 读取本机项目会话。独立命令行工具没有可用于此项的应用签名规则。 [官方资料](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/commands.md) 日、月 Token 统计已单列。命令行的会话、上下文和多种登录方式都不能证明可查多账号权益或独立网络流量。 [套餐积分核对](https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/thinks-like-a-programmer/) · 旧 OAuth 免费用量与当前订阅分开，未确认订阅点数余量。 |
 | Kimi / Kimi Code | 外部 | ? | 外部 | 外部 | 外部 | ? | Mac | Mac | Mac | [Kimi Code 可查套餐余量](https://www.kimi.com/en/help/kimi-code/faq)。Ebbit 的 Token 仅含 Kimi Code 记录。 [官方资料](https://www.kimi.com/en/help/membership/membership-pricing) Kimi 显示剩余积分比例与下次刷新时间，Kimi Code 限额在控制台查看。[额外用量包](https://www.kimi.com/en/help/membership/membership-extra-usage)按人民币显示余额。 套餐积分核对 · 会员功能共享月积分池，可查剩余比例。Kimi Code 的滚动限额另算。 |
 | OpenCode | 外部 | ? | – | 外部 | 外部 | ? | Mac | Mac | Mac | 读取本地消息库，保留模型和费用。[OpenCode Go](https://opencode.ai/console/go) 可有[美元预付余额](https://opencode.ai/docs/console/billing/)。 [官方资料](https://opencode.ai/docs/console/api/usage-export/) 工作区账单导出按成员、服务账号与日期区分。[Go 用量接口](https://opencode.ai/docs/console/go/)返回各窗口已用百分比和重置时刻，可据此确定余量。 套餐积分核对 · Go 以周期限额和使用比例计，额外支出扣预付钱包。 |
 | OpenClaw | 外部 | ? | ? | 外部 | 外部 | 外部 | Mac | Mac | Mac | Ebbit 使用本地会话记录。[厂商用量读取器](https://docs.openclaw.ai/concepts/usage-tracking)可按上游分别报告限额和分币种余额。 支持的订阅有窗口重置时间。管理员可展开提供商查看不同账号，多个密钥可能对应同一个账户。 套餐积分核对 · 上游可返回积分，未确认能分离当期套餐点数与另购积分。 |
 | Qoder | ? | ? | ? | ? | Mac | ? | Mac | Mac | ? | Mac 仅统计本机留有 Token 数的请求，部分托管模型只提供积分。个人与共享池不算多账号。个人池返回下一次重置时间时可显示。 [官方资料](https://docs.qoder.com/account/teams/openapi/usage) 组织用量接口按成员返回积分消耗。虽然端点标题提到 Token，返回字段是积分、费用等，未推算成 Token 数。[CLI 配额](https://docs.qoder.com/cli/sdk/cost-usage)以积分计，未重复标记。 [套餐积分核对](https://docs.qoder.com/Credits) · 厂商区分套餐、购买和奖励。QoderQuota 按个人和共享池读 quotaSummary，未按来源拆分。 |
 | Kiro | ? | ? | Mac | ? | Mac | Mac | Mac | Mac | Mac | Mac Token 趋势仅统计 Kiro CLI 保存的实际用量，不含 IDE 积分。本机识别。按用户区分套餐积分，显示有效重置时间，不从积分换算 Token。 [官方资料](https://kiro.dev/docs/enterprise/monitor-and-track/dashboard/) 当前仪表盘使用积分。早期按请求付费的截图不足以认定当前另有请求配额，按日生成的成员报告也不能证明有 Token 曲线。 [套餐积分核对](https://kiro.dev/pricing/) · KiroUsage 读取 CREDIT 周期上限和已用量，遇到混入奖励的记录跳过。 |
-| Gemini | 外部 | ? | – | ? | 外部 | ? | ? | Mac | ? | 本机识别。最近账号和提问次数不能推出 Token。[Gemini 用量限制](https://support.google.com/gemini/answer/16275805?hl=en)可显示用量，达到限制时提示刷新时间。 [官方资料](https://support.google.com/googleone/answer/16287445) [Gemini 的额外用量](https://support.google.com/gemini/answer/14517446)可使用 Google AI 积分。Google One 活动页显示可用积分及家庭成员各自的积分消耗。 套餐积分核对 · 按个人 Google AI Pro、Ultra 的 Gemini 应用用量核对。额外购买和一次性赠送不计。 |
+| Gemini | Mac | Mac | – | ? | Mac | Mac | Mac | Mac | Mac | Gemini.app 普通聊天支持生成中和已完成提示，详见[菜单栏任务状态](#菜单栏任务状态)。Token 趋势只含 [Gemini CLI 主会话及子代理](https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/services/chatRecordingService.ts)的本机计数，不含桌面和网页聊天。独立网页登录，按 5 小时和周额度预测。仅为可识别的账号保存上次读数。提问次数不换算为 Token。用 WebKit 样本验证解析，未实测付费账号登录。[Gemini 用量限制](https://support.google.com/gemini/answer/16275805?hl=en)可显示用量，达到限制时提示刷新时间。 [官方资料](https://support.google.com/googleone/answer/16287445) [Gemini 的额外用量](https://support.google.com/gemini/answer/14517446)可使用 Google AI 积分。Google One 活动页显示可用积分及家庭成员各自的积分消耗。 套餐积分核对 · 按个人 Google AI Pro、Ultra 的 Gemini 应用用量核对。额外购买和一次性赠送不计。 |
 | Microsoft Copilot | 外部 | ? | ? | ? | 外部 | ? | ? | Mac | ? | 本机识别。只展示最近账号。部分地区和套餐的[微软用量页面](https://support.microsoft.com/en-gb/microsoft-365-copilot/understand-copilot-credits-microsoft-365)另有每周限额、重置通知及积分。 [官方资料](https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/usage-reports-overview) Microsoft 365 Copilot 成本报表 API 可按用户查询消耗，仅适用于相应租户和权限，不表示个人版可同时查看多个登录。 [套餐积分核对](https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions) · 微软同时描述按月分配和可选增购，当前个人版表未明确可单查套餐剩余点数。 |
 | Claude Duet | Mac | Mac | – | ? | Mac | Mac | ? | Mac | ? | 本机识别。Lite 和 Full 通过 ClaudeAccounts 的 desktopOnly 路径显示 Claude 桌面版记录的 5 小时和每周重置时间。按桌面版账号和组织保存独立历史，只有近期、未过期且有重置时间的共享额度可预测。仅同账号、同组织适用，不确认 Duet 的登录身份。 [官方资料](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) Duet 的周限额与 Claude 共享。同一账号的[Claude 用量页](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)可查该窗口的恢复时间，不是 Duet 单独的计时器。 [套餐积分核对](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans) · 个人版共享 Claude 使用窗口，单独购买的用量积分不计。 |
 | AionUi | ? | ? | – | 外部 | ? | ? | ? | Mac | ? | 仅接入应用流量。[预付模式](https://www.aionui.com/terms)另有余额。 官方条款将预付金额与自带密钥区分。按 Token 扣费不代表有逐日 Token 历史。 套餐积分核对 · 预付模式按货币余额扣费，自带密钥的上游权益不计。 |
@@ -112,12 +113,12 @@
 
 ## 如何核对
 
-Mac 快照对应本机签名构建，包含 Claude Duet 的共享额度预测及历史账号更新。Windows 沿用原开发快照。版本选择不代表商店发布状态。
+Mac 快照对应本机签名构建，包含 Gemini 官网额度、历史账号及 Antigravity 模型组预测。Windows 使用开发版 2e446e7。版本选择不代表商店发布状态。
 
-1. **版本和清单。** 使用 Ebbit 的 `tools/catalog/catalog.py --public` 分别对照官网对应的 Mac 签名包和 Windows 开发版重新导出。三份结果与本仓库的快照逐字节相同。两版 Mac 均新增 Muse 和 Muse Code。签名、打包服务和清单只能验证集成范围，不证明真实账号可用。
+1. **版本和清单。** 使用 Ebbit 的 `tools/catalog/catalog.py --public` 分别对照官网对应的 Mac 签名包和 Windows 开发版重新导出。三份结果与本仓库的快照逐字节相同。两版 Mac 均包含 Gemini CLI 本地历史。签名、打包服务和清单只能验证集成范围，不证明真实账号可用。
 2. **Mac 的 124 行。** 在两个 Swift 测试目标中逐行检查 `MenuClient` 注册、`UsageClient.ids`、`ClientTrend.hasChart`、内置计量或可识别的桌面入口。再用两版的 `ClientLocations.scan()` 只扫本机应用目录，分别识别到上表标注的 20 项。其余流量项依赖有效的签名和网络扩展。未安装的应用没有在本轮逐款发起流量。另有 36 款与此前桌面签名核查重合，千问、腾讯 ima 和 Manus 的安装包核对见 Ebbit 的 `docs/desktop-activity.md`。
 3. **账户与重置。** 对照 Mac 的 `QuotaCard.swift`、`AccountArchive.swift`、`QuotaForecast.swift`、`AccountEntitlements.swift`、`DesktopAccountCard.swift` 和各客户端读取器。特别检查 `ClaudeDesktopLimits` 读取的重置时间及 `ClaudeAccounts` 合并历史百分比的行为、`TraeWeb` 的独立账户和重置字段、`WebPlan` 的 MiniMax 两种分支、`ManusCredits` 的定期刷新、`QoderQuota` 的个人池和 `KiroUsage` 的用户归属。多账号测试覆盖账号切换、历史保留和身份冲突，未逐一登录真实付费账号。
-4. **Windows 的 12 行。** 对照 `apps/windows/app/src/usage.rs`、`usage/view.rs`、`usage/accounts.rs`、`platform/tokens.rs` 和已登记的 12 个来源。按日记录可按账号筛选的有 Codex、Claude Code、两个 Trae 和三个 WorkBuddy 系列客户端。Antigravity 和 DeepSeek Harness 只有合计。两款 Grok 和豆包的到期检查只用于判断读数有效性。使用 macOS 上的 Rust 测试，未启动 Windows 桌面或验证线上授权。
-5. **回归。** Full 测试 473 项，跳过 11 项。Lite 测试 306 项，跳过 6 项，均无失败。跳过项为可选的本机样本、预览及集成测试。Muse 桌面版已在两版核实安装识别、签名与流量归属规则。Muse Code 用合成会话验证主会话、子代理、重复事件及缓存计数，未与付费账单对账。Duet 使用合成缓存验证提前耗尽、失效时间和同一组织内切换两个账号。Lite 另测撤销授权时清除历史。网页检查覆盖两种语言、三个版本、桌面和手机宽度，逐行核对七个单元格及图标和链接。额外逐版检查各维度的完整支持名单，验证注册历史的条目未被无趋势提示拦截。
+4. **Windows 的 12 行。** 对照 `apps/windows/app/src/usage.rs`、`usage/view.rs`、`usage/accounts.rs`、`platform/tokens.rs` 和已登记的 12 个来源。按日记录可按账号筛选的有 Codex、Claude Code、两个 Trae 和三个 WorkBuddy 系列客户端。Antigravity 和 DeepSeek Harness 只有合计。两款 Grok 和豆包的到期检查只用于判断读数有效性。该版原始导出未标注 Claude Code 状态栏。依据 `usage/claude.rs`、`usage/view.rs` 和 `ui/paint/surfaces.rs`，官网生成器仅对该开发版补充说明键。状态栏脚本及 Windows 额度过期与账号匹配测试通过。使用 macOS 上的 Rust 测试，未启动 Windows 桌面或验证线上授权。
+5. **此前的应用回归。** Full 测试 482 项，跳过 11 项。Lite 测试 315 项，跳过 6 项，均无失败。跳过项为可选的本机样本、预览及集成测试。Muse 桌面版已在两版核实安装识别、签名与流量归属规则。Gemini CLI 用合成 JSON 和 JSONL 验证本地跨日、子代理、缓存口径及跨目录去重，未实测真实 CLI 会话。Muse Code 用合成会话验证主会话、子代理、重复事件及缓存计数，未与付费账单对账。Duet 使用合成缓存验证提前耗尽、失效时间和同一组织内切换两个账号。Lite 另测撤销授权时清除历史。网页检查覆盖两种语言、三个版本、桌面和手机宽度，逐行核对七个单元格及图标和链接。额外逐版检查各维度的完整支持名单，验证注册历史的条目未被无趋势提示拦截。
 
-完整数据中，250 格为当前版支持，34 格为其他版支持，150 格仅外部可查，95 格在指定范围内不适用，527 格尚待确认。按正式清单分别计数。
+完整数据中，326 格为当前版支持，40 格为其他版支持，147 格仅外部可查，99 格在指定范围内不适用，612 格尚待确认。按原始清单行数计数。

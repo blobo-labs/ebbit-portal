@@ -9,8 +9,8 @@ const demoClients = [
     {label:"Business · F681", seat:"standard", recorded:"10:46", limits:[["5h",94,"12/27 15:30"],["week",23,"12/28 08:00"]], days:[90,142,109,195,256,119,24]}
   ]},
   {id:"claude-code", name:"Claude", source:"Claude Code", accounts:[
-    {label:"Pro · 75DE", recorded:"14:27", limits:[["5h",62,"12/27 18:00"],["week",48,"12/29 09:00"]], days:[113,185,135,72,94,148,215]},
-    {label:"Max · 09A4", recorded:"11:54", limits:[["5h",88,"12/27 15:45"],["week",71,"12/31 10:00"]], days:[58,36,102,32,61,95,49]},
+    {label:"Pro · 75DE", recorded:"14:27", limits:[["5h",38],["week",48]], days:[113,185,135,72,94,148,215]},
+    {label:"Max · 09A4", recorded:"11:54", limits:[["5h",88],["week",71]], days:[58,36,102,32,61,95,49]},
     {label:"Free · 6CA0", limits:[], days:[8,2,0,7,2,5,3]}
   ]}
 ];
@@ -123,20 +123,20 @@ function render() {
       const group=document.createElement("article");
       group.tabIndex=-1;
       const fresh=i===0;
-      const status=fresh ? `<button class="forecast" popovertarget="usage-note">${t("预计够用","On track")} ⓘ</button>`
+      const status=fresh ? `<button class="forecast" popovertarget="usage-note">${index===0?t("预计够用","On track"):t("约剩 45 分钟","~45 min left")} ⓘ</button>`
         : account.recorded ? `<span class="stale">◷ ${t("待更新","Awaiting update")}</span>` : t("暂无额度记录","No quota recorded");
       const mark=account.label.startsWith("Plus")?"P+":account.label[0];
-      const stamp=account.recorded?(fresh?t("数据采集于 ","Read at "):t("上次更新 ","As of "))+account.recorded:"";
+      const stamp=account.recorded?(fresh?t("更新于 ","Updated "):t("上次更新 ","Last updated "))+account.recorded:"";
       group.innerHTML=line(`<i>${mark}</i><b>${account.label}</b>`,status)
         +line(t("今日 ","Today ")+"<b>"+formatCount(account.days.at(-1)*1000)+"</b> Token",stamp);
       if(fresh) group.querySelector("button").onclick=()=>{
         document.querySelector("#usage-note").textContent=index===0
           ? t("每周额度 · 按近期消耗速度，预计 12/30 09:00 重置时剩余 58%。","Weekly quota · At this pace, about 58% will remain at reset on Dec 30 at 09:00.")
-          : t("5 小时额度 · 按近期消耗速度，预计 18:00 重置时剩余 20%。","5-hour quota · At this pace, about 20% will remain at the 18:00 reset.");
+          : t("5 小时额度 · 按近期消耗速度，预计还能用约 45 分钟。重置时间请查看 Claude 的用量设置。","5-hour quota · About 45 minutes left at this pace. Check Claude’s Usage settings for the reset time.");
       };
       for(const [type,left,reset] of account.limits){
         const period=type==="week"?t("每周","Weekly"):t("5 小时","5 hr");
-        group.insertAdjacentHTML("beforeend",`<div class="limit">${line(period,"<b>"+t("剩余 "+left+"%",left+"% left")+"</b>"+reset+t(" 重置"," reset"))}
+        group.insertAdjacentHTML("beforeend",`<div class="limit">${line(period,"<b>"+t("剩余 "+left+"%",left+"% left")+"</b>"+(reset ? reset+t(" 重置"," reset") : ""))}
           <span class="track"><i style="width:${left}%"></i></span></div>`);
       }
       card.append(group);
@@ -308,7 +308,7 @@ const catalogByEdition = [
   [
     ["codex","Codex",true,true,"yes","builtin",["supported","supported","absent","supported","supported","supported","supported","supported"]],
     ["claude-code","Claude Code",true,true,"record","builtin",["supported","supported","absent","supported","supported","supported","supported","supported"]],
-    ["antigravity","Antigravity",true,true,"model","desktop",["supported","unknown","absent","supported","supported","supported","supported","supported"]],
+    ["antigravity","Antigravity",true,true,"model","desktop",["supported","supported","absent","supported","supported","supported","supported","supported"]],
     ["dsh","DeepSeek Harness",true,true,"balance","builtin",["unknown","unknown","absent","unknown","supported","supported","supported","supported"]],
     ["trae","Trae CN",true,false,"walletPlan","builtin",["supported","unknown","unknown","unknown","supported","unavailable","supported","unknown"]],
     ["trae-intl","Trae Global",true,false,"dollarQuota","builtin",["supported","unknown","absent","supported","supported","unavailable","supported","unknown"]],
@@ -327,14 +327,14 @@ const catalogByEdition = [
     ["hermes-desktop","Hermes Desktop",true,true,"models","desktop",["vendor","unknown","vendor","vendor","unknown","supported","supported","supported"]],
     ["cline","Cline Desktop",true,true,"cost","desktop",["unknown","unknown","absent","unknown","unknown","supported","supported","supported"]],
     ["kilo","Kilo Desktop",true,true,"cost","desktop",["vendor","unknown","absent","vendor","unknown","supported","supported","supported"]],
-    ["copilot","GitHub Copilot",true,true,"cliUsage","none",["vendor","unknown","vendor","vendor","unknown","supported","unknown","supported"]],
+    ["copilot","GitHub Copilot",true,true,"copilotPlan","builtin",["supported","supported","supported","supported","supported","supported","supported","supported"]],
     ["qwen","Qwen Code",true,true,null,"none",["unknown","unknown","unknown","unknown","unknown","supported","unknown","supported"]],
     ["kimi","Kimi / Kimi Code",true,true,null,"desktop",["vendor","unknown","vendor","vendor","unknown","supported","supported","supported"]],
     ["opencode","OpenCode",true,true,"models","desktop",["vendor","unknown","absent","vendor","unknown","supported","supported","supported"]],
     ["openclaw","OpenClaw",true,true,"models","desktop",["vendor","unknown","unknown","vendor","vendor","supported","supported","supported"]],
     ["qoder","Qoder",true,true,"webCredits","desktop",["unknown","unknown","unknown","supported","unknown","supported","supported","unknown"]],
     ["kiro","Kiro",true,true,"planCredits","desktop",["unknown","unknown","supported","supported","supported","supported","supported","supported"]],
-    ["gemini","Gemini",true,false,"prompts","desktop",["vendor","unknown","absent","vendor","unknown","unknown","supported","unknown"]],
+    ["gemini","Gemini",true,true,"geminiPlan","desktop",["supported","supported","absent","supported","supported","supported","supported","supported"]],
     ["microsoft-copilot","Microsoft Copilot",true,false,"profile","desktop",["vendor","unknown","unknown","vendor","unknown","unknown","supported","unknown"]],
     ["claude-duet","Claude Duet",true,false,"claudePlan","desktop",["supported","supported","absent","supported","supported","unknown","supported","unknown"]],
     ["aionui","AionUi",false,false,null,"desktop",["unknown","unknown","absent","unknown","unknown","unknown","supported","unknown"]],
@@ -372,7 +372,7 @@ const catalogByEdition = [
   [
     ["codex","Codex",true,true,"yes","builtin",["supported","supported","absent","supported","supported","supported","supported","supported"]],
     ["claude-code","Claude Code",true,true,"record","builtin",["supported","supported","absent","supported","supported","supported","supported","supported"]],
-    ["antigravity","Antigravity",true,true,"model","desktop",["supported","unknown","absent","supported","supported","supported","supported","supported"]],
+    ["antigravity","Antigravity",true,true,"model","desktop",["supported","supported","absent","supported","supported","supported","supported","supported"]],
     ["dsh","DeepSeek Harness",true,true,"balance","builtin",["unknown","unknown","absent","unknown","supported","supported","supported","supported"]],
     ["trae","Trae CN",true,true,"walletPlan","builtin",["supported","unknown","unknown","unknown","supported","supported","supported","unknown"]],
     ["trae-intl","Trae Global",true,true,"dollarQuota","builtin",["supported","unknown","absent","supported","supported","supported","supported","unknown"]],
@@ -391,14 +391,14 @@ const catalogByEdition = [
     ["hermes-desktop","Hermes Desktop",true,true,"models","desktop",["vendor","unknown","vendor","vendor","unknown","supported","supported","supported"]],
     ["cline","Cline Desktop",true,true,"cost","desktop",["unknown","unknown","absent","unknown","unknown","supported","supported","supported"]],
     ["kilo","Kilo Desktop",true,true,"cost","desktop",["vendor","unknown","absent","vendor","unknown","supported","supported","supported"]],
-    ["copilot","GitHub Copilot",true,true,"cliUsage","none",["vendor","unknown","vendor","vendor","unknown","supported","unknown","supported"]],
+    ["copilot","GitHub Copilot",true,true,"copilotPlan","builtin",["supported","supported","supported","supported","supported","supported","supported","supported"]],
     ["qwen","Qwen Code",true,true,null,"none",["unknown","unknown","unknown","unknown","unknown","supported","unknown","supported"]],
     ["kimi","Kimi / Kimi Code",true,true,null,"desktop",["vendor","unknown","vendor","vendor","unknown","supported","supported","supported"]],
     ["opencode","OpenCode",true,true,"models","desktop",["vendor","unknown","absent","vendor","unknown","supported","supported","supported"]],
     ["openclaw","OpenClaw",true,true,"models","desktop",["vendor","unknown","unknown","vendor","vendor","supported","supported","supported"]],
     ["qoder","Qoder",true,true,"webCredits","desktop",["unknown","unknown","unknown","supported","unknown","supported","supported","unknown"]],
     ["kiro","Kiro",true,true,"planCredits","desktop",["unknown","unknown","supported","supported","supported","supported","supported","supported"]],
-    ["gemini","Gemini",true,false,"prompts","desktop",["vendor","unknown","absent","vendor","unknown","unknown","supported","unknown"]],
+    ["gemini","Gemini",true,true,"geminiPlan","desktop",["supported","supported","absent","supported","supported","supported","supported","supported"]],
     ["microsoft-copilot","Microsoft Copilot",true,false,"profile","desktop",["vendor","unknown","unknown","vendor","unknown","unknown","supported","unknown"]],
     ["claude-duet","Claude Duet",true,false,"claudePlan","desktop",["supported","supported","absent","supported","supported","unknown","supported","unknown"]],
     ["aionui","AionUi",false,false,null,"desktop",["unknown","unknown","absent","unknown","unknown","unknown","supported","unknown"]],
@@ -435,8 +435,8 @@ const catalogByEdition = [
   ],
   [
     ["codex","Codex",true,true,null,"none",["unavailable","unavailable","absent","unavailable","supported","supported","unavailable","unavailable"]],
-    ["claude-code","Claude Code",true,true,null,"none",["unavailable","unavailable","absent","unavailable","supported","supported","unavailable","unavailable"]],
-    ["antigravity","Antigravity",true,true,null,"none",["unavailable","unknown","absent","unavailable","unavailable","supported","unavailable","unavailable"]],
+    ["claude-code","Claude Code",true,true,"claudeStatus","none",["supported","unavailable","absent","supported","supported","supported","unavailable","unavailable"]],
+    ["antigravity","Antigravity",true,true,null,"none",["unavailable","unavailable","absent","unavailable","unavailable","supported","unavailable","unavailable"]],
     ["dsh","DeepSeek Harness",true,true,null,"none",["unknown","unknown","absent","unknown","unavailable","supported","unavailable","unavailable"]],
     ["trae","Trae CN",true,true,null,"none",["unavailable","unknown","unknown","unknown","supported","supported","unavailable","unknown"]],
     ["trae-intl","Trae Global",true,true,null,"none",["unavailable","unknown","absent","unavailable","supported","supported","unavailable","unknown"]],
@@ -451,6 +451,8 @@ const catalogByEdition = [
 // END public catalog
 const namesZh = {comate:"百度 Comate", qianwen:"千问", ima:"腾讯 ima", doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
 const tokenScope = {
+  "claude-code": ["Token 趋势仅统计本机 Claude Code 会话，不含 Claude 桌面聊天", "Token trends cover local Claude Code sessions only, excluding Claude desktop chats"],
+  "gemini": ["Token 趋势仅统计本机 Gemini CLI 会话和子代理，不含桌面或网页聊天", "Token trends cover local Gemini CLI sessions and subagents only, excluding desktop and web chats"],
   "muse-code": ["按天汇总本机主会话和子代理记录的 Token，不含 Muse 桌面聊天", "Daily tokens include local sessions and subagents, excluding Muse desktop chats"],
   "goose": ["按天汇总本机用量账本中的 Token，旧版没有账本时不显示", "Daily tokens come from the local usage ledger. Older versions without a ledger have no trend"],
   "grok-build": ["仅统计 Grok Build 在本机保存了 Token 数的已完成轮次，不含 Grok Bot", "Only completed Grok Build turns with local token counts are included. Grok Bot is excluded"],
@@ -467,11 +469,9 @@ const vendorNotes = {
   "junie": ["IDE 可查看额度恢复倒计时", "The IDE shows the reset countdown"],
   "hermes-desktop": ["部分套餐可在 Nous 查看订阅积分和重置时间", "Eligible Nous plans show subscription credits and resets"],
   "kilo": ["连接 ChatGPT 后可在 Kilo 命令行或 VS Code 查看额度和重置时间", "With ChatGPT linked, Kilo CLI and VS Code show limits and resets"],
-  "copilot": ["Visual Studio 可查月度余量，月度积分在每月首日 UTC 零点恢复", "Visual Studio shows monthly usage. Credits reset at 00:00 UTC on the first of each month"],
   "kimi": ["会员页可查积分比例和刷新时间，额外用量包按人民币显示余额", "Membership settings show credit percentage and renewal time. Extra usage balances are shown in RMB"],
   "opencode": ["OpenCode Go 可查各周期已用比例和重置时间", "OpenCode Go reports usage percentages and reset times"],
   "openclaw": ["OpenClaw 可显示部分订阅的重置时间，管理员可分账号查看用量", "OpenClaw shows reset times for supported subscriptions. Admins can inspect separate accounts"],
-  "gemini": ["在 Gemini 设置中查看用量，达到上限后会提示恢复时间", "Check usage in Gemini settings. Reset times appear when you reach a limit"],
   "microsoft-copilot": ["部分地区的 Premium 或 Pro 订阅可在设置中查看周限额，达到上限后会提示重置时间", "Eligible Premium and Pro plans show weekly limits in Settings and reset times when the limit is reached"],
   "amp": ["企业版可查剩余额度，授权的工作区成员可按人和日期查看 Token", "Enterprise users can check quota. Authorized workspace members can view daily tokens by user"],
   "anythingllm": ["仅指桌面版，Docker 版另有多用户功能", "Desktop only. Docker offers separate multi-user features"],
@@ -709,6 +709,10 @@ const taskSource = {
 };
 const taskQuestions = new Set(["codex", "claude-code", "workbuddy", "workbuddy-ai", "codebuddy", "kimi"]);
 function taskNote(id) {
+  if (id === "gemini") return t(
+    "Gemini.app 普通聊天时，菜单栏蓝色表示「生成中」，绿色表示「已完成」。回复流正常结束后，绿色持续 10 秒。仅使用本机诊断日志中的状态标记，不读取聊天正文",
+    "For regular chats in Gemini.app, blue means generating and green means finished. The menu bar icon stays green for 10 seconds when the reply stream ends normally. Ebbit checks local diagnostic markers without reading chat text"
+  );
   const source = taskSource[id];
   const scope = source ? t(`任务状态仅限 ${source}。`, `Task status covers ${source} only. `) : "";
   if (!taskQuestions.has(id)) return scope + t("菜单栏仅提示执行中和本轮已结束", "The menu bar only shows when a task is running or a turn has finished");
@@ -721,8 +725,10 @@ function renderCatalog() {
   const windows = platform === 2;
   const quotas = {
     license: t("许可证和 AI 积分余额，未单列套餐积分","License and AI credit balance without a separate plan breakdown"),
-    yes: t("剩余额度","Remaining quota"), record: t("自动显示 Claude 桌面版已记录的 5 小时和每周额度重置时间，无需配置命令行","Shows 5-hour and weekly reset times when recorded by Claude desktop. No CLI setup needed"),
-    model: t("按模型组查看额度，Token 按本机合计","Quota by model group. Token counts cover this device"),
+    yes: t("剩余额度","Remaining quota"),
+    record: t("可直接查看 Claude 桌面版记录的 5 小时和每周剩余额度及重置时间，也可通过 Claude Code 状态栏补充记录","View remaining quota and reset times for the 5-hour and weekly limits recorded by Claude desktop. The Claude Code status line can supply additional readings"),
+    claudeStatus: t("开启本机统计并配置 Claude Code 状态栏脚本后，当天的用量卡片可显示 5 小时和每周剩余额度及重置时间，具体取决于套餐","Enable local tracking and set up the Claude Code status line script. Today’s usage card shows remaining quota and reset times for the 5-hour and weekly limits your plan reports"),
+    model: t("通过官方 CLI 按模型组查看额度、重置时间和耗尽预测，Token 按本机合计","The official CLI provides quotas and resets by model group. Ebbit forecasts each group separately and totals tokens on this device"),
     walletPlan: t("钱包积分合计与订阅额度，未单列套餐积分","Wallet total and subscription allowance. Plan credits are not shown separately"),
     dollarQuota: t("以美元计价的套餐额度","Plan allowance in USD"),
     balance: t("可按账号和币种查看账户余额，Token 用量按本机合计","View account balances by account and currency. Token usage is totaled across this Mac"), credits: t("显示各资源包积分合计，未单列套餐积分","Combined credits across packages without a separate plan breakdown"),
@@ -730,12 +736,13 @@ function renderCatalog() {
     member: t("会员额度","Membership quota"),
     link: t("需前往官网查看额度","Check quota on the official site"),
     cost: t("本机记录的费用","Costs recorded on this device"),
-    cliUsage: t("命令行消耗的积分","Credits spent in the CLI"),
+    copilotPlan: t("流量合计 GitHub Copilot 桌面版、官方 Copilot CLI 和 VS Code 内置 Copilot 运行时可确认的连接，不含编辑器共享进程。在独立窗口登录 GitHub 后，卡片每分钟自动刷新当前账号的额度和重置时间。仅显示可核实的套餐积分。预测需要至少 30 分钟的用量变化。Token 合计本机 CLI 和 VS Code 请求","Traffic includes verified connections from the GitHub Copilot desktop app, signed Copilot CLI and VS Code’s bundled Copilot runtime. Shared editor processes are excluded. Sign in to GitHub in a separate window. The card refreshes the current account’s quota and reset times every minute. Only verified plan credits appear. Forecasts need 30 minutes of usage changes. Tokens include CLI and VS Code requests"),
     miniPlan: t("中国站显示套餐额度，未订阅时的积分不计入本列","Shows China plan limits. Credits without a subscription are excluded"),
     activity: t("今日前台使用时长和次数","Time and visits in the foreground today"),
     models: t("使用的模型与费用","Models used and costs"),
     webCredits: t("可单独查看套餐积分","Plan credits are shown separately"),
     planCredits: t("套餐积分与重置时间","Plan credits and reset time"),
+    geminiPlan: t("独立登录 Gemini 官网后，按账号查看 5 小时和每周额度。官网返回重置时间时可预测消耗。切换后保留已识别账号的上次记录。桌面提问次数单独统计","Sign in separately to see five-hour and weekly Gemini limits. Forecasts need a reset time. Switching retains readings for recognized accounts. Prompts from the desktop cache are counted separately"),
     prompts: t("本机记录的提问次数","Prompts recorded on this device"),
     profile: t("本机账号信息","Account details on this device"),
     claudePlan: t("可查看 Claude 桌面版的历史账号和重置时间。仅同一账号和组织共享额度。预测反映整个套餐的消耗，无法确认 Duet 当前登录的账号","View Claude desktop account history and reset times. Quota is shared only for the same account and organization. Forecasts cover the whole plan. Duet sign-in is unverified")

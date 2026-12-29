@@ -25,6 +25,7 @@ const coverage = new Map([
 ]);
 const present = new Map();
 const brands = new Map();
+const totals = {supported: 0, unavailable: 0, vendor: 0, absent: 0, unknown: 0};
 function capabilities(row, edition) {
   const codes = audit.clients[row.id];
   assert.equal(codes?.length, audit.columns.length, row.id);
@@ -37,6 +38,7 @@ function capabilities(row, edition) {
     if (code === "vendor") return "vendor";
     return code === "?" ? "unknown" : "unavailable";
   });
+  for (const state of states) totals[state]++;
   const has = feature => states[audit.columns.indexOf(feature)] === "supported";
   const context = edition + " " + row.id;
   assert(["mac", "?"].includes(codes[audit.columns.indexOf("tasks")]), context + " task status");
@@ -44,12 +46,12 @@ function capabilities(row, edition) {
   assert.equal(has("traffic"), row.traffic !== "none", context);
   assert.equal(has("balance"), row.note === "balance", context);
   // Only separately reported plan credits qualify. Some readers expose a combined balance.
-  const planCredits = row.note === "planCredits" ||
+  const planCredits = row.note === "planCredits" || row.note === "copilotPlan" ||
     (row.note === "webCredits" && ["manus", "comate"].includes(row.id));
   assert.equal(has("credits"), planCredits, context);
-  assert.equal(has("quota"), ["yes", "record", "model", "walletPlan", "dollarQuota", "shared",
-    "member", "miniPlan", "claudePlan"].includes(row.note), context);
-  assert.equal(has("forecast"), edition !== "windows" && ["codex", "claude-code", "claude-duet"].includes(row.id), context);
+  assert.equal(has("quota"), ["yes", "record", "claudeStatus", "model", "walletPlan", "dollarQuota", "shared",
+    "member", "miniPlan", "claudePlan", "geminiPlan", "copilotPlan"].includes(row.note), context);
+  assert.equal(has("forecast"), edition !== "windows" && ["codex", "claude-code", "claude-duet", "gemini", "antigravity", "copilot"].includes(row.id), context);
   assert(!has("forecast") || has("quota"), context);
   // Qoder shows the personal pool reset even though its balance can include add-ons.
   assert(!has("reset") || has("quota") || has("credits") || (row.id === "qoder" && row.note === "webCredits"), context);
@@ -69,6 +71,10 @@ function table(edition) {
   const ids = new Set();
   const lines = data.clients.map(row => {
     keys(row, ["id", "name", "icon", "usage", "history", "note", "traffic"]);
+    // This Windows export predates a note key for the optional Claude Code status line.
+    if (edition === "windows" && version === "WR2-dev-2e446e7" && row.id === "claude-code" && row.note === null) {
+      row = {...row, note: "claudeStatus"};
+    }
     const {id, name, icon, usage, history, note, traffic} = row;
     assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     assert(!ids.has(id), id);
@@ -94,6 +100,8 @@ const a = source.indexOf(start), b = source.indexOf(end);
 assert(a >= 0 && b > a);
 const generated = "const catalogByEdition = [\n"+editions.map(table).join(",\n")+"\n];\n";
 keys(audit.clients, [...present.keys()]);
+const summary = read("CAPABILITIES.md").split("\n").find(line => line.startsWith("完整数据中"));
+assert.deepEqual(summary?.match(/\d+(?= 格)/g)?.map(Number), Object.values(totals), "Audit summary must include all nine columns");
 for (const [id, codes] of Object.entries(audit.clients)) {
   for (const code of codes) {
     for (const edition of coverage.get(code)) assert(present.get(id).has(edition), id + " missing in " + edition);

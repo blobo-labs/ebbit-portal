@@ -1,0 +1,565 @@
+{
+  "schema": 1,
+  "edition": "full",
+  "version": "1.10.70-193",
+  "clients": [
+    {
+      "id": "codex",
+      "name": "Codex",
+      "icon": "codex",
+      "usage": true,
+      "history": true,
+      "note": "yes",
+      "traffic": "builtin"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "icon": "claude-code",
+      "usage": true,
+      "history": true,
+      "note": "record",
+      "traffic": "builtin"
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "icon": "antigravity",
+      "usage": true,
+      "history": true,
+      "note": "model",
+      "traffic": "desktop"
+    },
+    {
+      "id": "dsh",
+      "name": "DeepSeek Harness",
+      "icon": "dsh",
+      "usage": true,
+      "history": true,
+      "note": "balance",
+      "traffic": "builtin"
+    },
+    {
+      "id": "trae",
+      "name": "Trae CN",
+      "icon": "trae",
+      "usage": true,
+      "history": true,
+      "note": "walletPlan",
+      "traffic": "builtin"
+    },
+    {
+      "id": "trae-intl",
+      "name": "Trae Global",
+      "icon": "trae-intl",
+      "usage": true,
+      "history": true,
+      "note": "dollarQuota",
+      "traffic": "builtin"
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "icon": "workbuddy",
+      "usage": true,
+      "history": true,
+      "note": "credits",
+      "traffic": "builtin"
+    },
+    {
+      "id": "workbuddy-ai",
+      "name": "WorkBuddy AI",
+      "icon": "workbuddy-ai",
+      "usage": true,
+      "history": true,
+      "note": "credits",
+      "traffic": "builtin"
+    },
+    {
+      "id": "codebuddy",
+      "name": "WorkBuddy Code",
+      "icon": "codebuddy",
+      "usage": true,
+      "history": true,
+      "note": "credits",
+      "traffic": "builtin"
+    },
+    {
+      "id": "grok-build",
+      "name": "Grok Build",
+      "icon": "grok-build",
+      "usage": true,
+      "history": true,
+      "note": "yes",
+      "traffic": "desktop"
+    },
+    {
+      "id": "grok-bot",
+      "name": "Grok Bot",
+      "icon": "grok-bot",
+      "usage": true,
+      "history": false,
+      "note": "shared",
+      "traffic": "desktop"
+    },
+    {
+      "id": "doubao",
+      "name": "Doubao",
+      "icon": "doubao",
+      "usage": true,
+      "history": false,
+      "note": "member",
+      "traffic": "builtin"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax Code",
+      "icon": "minimax",
+      "usage": true,
+      "history": false,
+      "note": "miniPlan",
+      "traffic": "desktop"
+    },
+    {
+      "id": "junie",
+      "name": "JetBrains AI · Junie",
+      "icon": "junie",
+      "usage": true,
+      "history": true,
+      "note": "license",
+      "traffic": "desktop"
+    },
+    {
+      "id": "comate",
+      "name": "Baidu Comate",
+      "icon": "comate",
+      "usage": true,
+      "history": false,
+      "note": "webCredits",
+      "traffic": "desktop"
+    },
+    {
+      "id": "qianwen",
+      "name": "Qianwen",
+      "icon": "qianwen",
+      "usage": true,
+      "history": false,
+      "note": "activity",
+      "traffic": "desktop"
+    },
+    {
+      "id": "ima",
+      "name": "Tencent ima",
+      "icon": "ima",
+      "usage": true,
+      "history": false,
+      "note": "activity",
+      "traffic": "desktop"
+    },
+    {
+      "id": "manus",
+      "name": "Manus",
+      "icon": "manus",
+      "usage": true,
+      "history": false,
+      "note": "webCredits",
+      "traffic": "desktop"
+    },
+    {
+      "id": "hermes-desktop",
+      "name": "Hermes Desktop",
+      "icon": "hermes-desktop",
+      "usage": true,
+      "history": true,
+      "note": "models",
+      "traffic": "desktop"
+    },
+    {
+      "id": "cline",
+      "name": "Cline Desktop",
+      "icon": "cline",
+      "usage": true,
+      "history": true,
+      "note": "cost",
+      "traffic": "desktop"
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo Desktop",
+      "icon": "kilo",
+      "usage": true,
+      "history": true,
+      "note": "cost",
+      "traffic": "desktop"
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "icon": "copilot",
+      "usage": true,
+      "history": true,
+      "note": "copilotPlan",
+      "traffic": "builtin"
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen Code",
+      "icon": "qwen",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi / Kimi Code",
+      "icon": "kimi",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "icon": "opencode",
+      "usage": true,
+      "history": true,
+      "note": "models",
+      "traffic": "desktop"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "icon": "openclaw",
+      "usage": true,
+      "history": true,
+      "note": "models",
+      "traffic": "desktop"
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder",
+      "icon": "qoder",
+      "usage": true,
+      "history": true,
+      "note": "webCredits",
+      "traffic": "desktop"
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "icon": "kiro",
+      "usage": true,
+      "history": true,
+      "note": "planCredits",
+      "traffic": "desktop"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "icon": "gemini",
+      "usage": true,
+      "history": true,
+      "note": "geminiPlan",
+      "traffic": "desktop"
+    },
+    {
+      "id": "microsoft-copilot",
+      "name": "Microsoft Copilot",
+      "icon": "microsoft-copilot",
+      "usage": true,
+      "history": false,
+      "note": "profile",
+      "traffic": "desktop"
+    },
+    {
+      "id": "claude-duet",
+      "name": "Claude Duet",
+      "icon": "claude-duet",
+      "usage": true,
+      "history": false,
+      "note": "claudePlan",
+      "traffic": "desktop"
+    },
+    {
+      "id": "aionui",
+      "name": "AionUi",
+      "icon": "aionui",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "amp",
+      "name": "Amp",
+      "icon": "amp",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "anythingllm",
+      "name": "AnythingLLM",
+      "icon": "anythingllm",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "lm-studio-bionic",
+      "name": "LM Studio Bionic",
+      "icon": "lm-studio-bionic",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "boltai",
+      "name": "BoltAI",
+      "icon": "boltai",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "chatbox",
+      "name": "Chatbox AI",
+      "icon": "chatbox",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "chatglm",
+      "name": "ChatGLM",
+      "icon": "chatglm",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "chatwise",
+      "name": "ChatWise",
+      "icon": "chatwise",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "cherry-studio",
+      "name": "Cherry Studio",
+      "icon": "cherry-studio",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "devin",
+      "name": "Devin Desktop",
+      "icon": "devin",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "muse",
+      "name": "Muse",
+      "icon": "muse",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "muse-code",
+      "name": "Muse Code",
+      "icon": "muse-code",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "none"
+    },
+    {
+      "id": "goose",
+      "name": "goose",
+      "icon": "goose",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "granola",
+      "name": "Granola",
+      "icon": "granola",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "jan",
+      "name": "Jan",
+      "icon": "jan",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "icon": "lm-studio",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "lobehub",
+      "name": "LobeHub",
+      "icon": "lobehub",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "macwhisper",
+      "name": "MacWhisper",
+      "icon": "macwhisper",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "vibe",
+      "name": "Mistral Vibe",
+      "icon": "vibe",
+      "usage": true,
+      "history": true,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "msty",
+      "name": "Msty Studio",
+      "icon": "msty",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI Desktop",
+      "icon": "open-webui",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "openchamber",
+      "name": "OpenChamber",
+      "icon": "openchamber",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "paseo",
+      "name": "Paseo",
+      "icon": "paseo",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "icon": "perplexity",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "poe",
+      "name": "Poe",
+      "icon": "poe",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "superwhisper",
+      "name": "Superwhisper",
+      "icon": "superwhisper",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "t3code",
+      "name": "T3 Code",
+      "icon": "t3code",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "yuanbao",
+      "name": "Tencent Yuanbao",
+      "icon": "yuanbao",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "icon": "warp",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "wispr-flow",
+      "name": "Wispr Flow",
+      "icon": "wispr-flow",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "icon": "zed",
+      "usage": false,
+      "history": false,
+      "note": null,
+      "traffic": "desktop"
+    }
+  ]
+}

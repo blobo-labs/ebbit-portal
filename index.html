@@ -7,7 +7,7 @@
 <meta name="description" content="查看 Codex、Claude 等客户端的多账号额度、Token 趋势和今日流量。体验 Ebbit 的交互演示，对比 Mac 版 Lite 和 Full。Windows 版开发中。">
 <link rel="icon" href="./assets/ebbit-icon.png">
 <link rel="stylesheet" href="./style.css?v=20261230k">
-<script defer src="./site.js?v=20261230k"></script>
+<script defer src="./site.js?v=20261230p"></script>
 </head>
 <body id="top">
 <header class="wrap">
@@ -29,7 +29,7 @@
 <div class="intro">
 <div class="eyebrow" data-en="Ebbit for macOS">macOS 菜单栏工具</div>
 <h1><span data-en="Will your AI">AI 额度，</span><br><em data-en="quota last?">还够用吗？</em></h1>
-<p data-en="See what’s left in each Codex and Claude account, when it resets, and how fast you’re using it. Follow token usage and network traffic from your menu bar.">在菜单栏查看 Codex、Claude 各账号的剩余额度和重置时间，按近期消耗速度预估额度能用多久。随时查看本机 Token 趋势和今日流量。</p>
+<p data-en="Check how much quota each Codex and Claude account has left and how long it may last. Follow token usage and network traffic from your menu bar.">在菜单栏查看 Codex 和 Claude 各账号的剩余额度，按近期消耗速度预估额度能用多久。随时查看本机 Token 趋势和今日流量。</p>
 <div class="links"><a href="#support" class="primary"><span data-en="Explore clients">查看支持的客户端</span> ↓</a><a href="#compare"><span data-en="Compare editions">对比版本</span> →</a></div>
 </div>
 <div class="demo">
@@ -67,7 +67,7 @@
 </div>
 <section id="features" class="wrap"><h2 data-en="Features">功能介绍</h2><div class="feature-grid">
 <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15V4m-3 3 3-3 3 3m5 2v11m-3-3 3 3 3-3M20 4v16"/></svg><h3 data-en="Live speeds and daily traffic">实时网速与今日流量</h3><p data-en="Follow upload and download speeds for each client in the menu bar. Expand a client to see today’s traffic.">在菜单栏分别查看各客户端的上传和下载速度。展开卡片，查看今天累计用了多少流量。</p></article>
-<article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20v-2a6 6 0 0 1 12 0v2M9 10a4 4 0 1 0 0-8 4 4 0 1 0 0 8M16 3a4 4 0 0 1 0 7m1 3q5 1 5 7"/></svg><h3 data-en="Quota forecasts by account">多账号额度预测</h3><p data-en="Compare account balances and reset times in Codex and Claude. Select a forecast to see which limit you may reach first.">对比 Codex 和 Claude 各账号的额度与重置时间。点击预测状态，了解哪个周期可能提前用完。</p></article>
+<article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20v-2a6 6 0 0 1 12 0v2M9 10a4 4 0 1 0 0-8 4 4 0 1 0 0 8M16 3a4 4 0 0 1 0 7m1 3q5 1 5 7"/></svg><h3 data-en="Quota forecasts by account">多账号额度预测</h3><p data-en="Compare your Codex and Claude accounts. Check the next Codex reset and see how long your Claude quota may last.">对比 Codex 和 Claude 各账号的剩余额度。查看 Codex 下次何时重置，或按近期使用速度估算 Claude 额度还能用多久。</p></article>
 <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m6 4V5m6 11V9"/></svg><h3 data-en="Token trends">Token 趋势</h3><p data-en="Filter by account and date range to compare input, output and cache hit rates. Select a bar for details.">按账号和时间范围查看输入、输出与缓存命中率。点选图表中的柱形，查看对应时段的明细。</p></article>
 <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v14H2zM8 22h8m-4-4v4M5 11h3l2-4 4 8 2-4h3"/></svg><h3 data-en="System monitor">系统监控</h3><p data-en="Check CPU, GPU, memory and storage use. Open memory or disk details to see usage by app or drive.">查看 CPU、GPU、内存和磁盘占用。展开内存或磁盘详情，找出占用较大的应用或磁盘。</p></article>
 <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><h3 data-en="App management">应用管理</h3><p data-en="Review apps and related files before uninstalling. Switch to Startup to choose what opens when you sign in.">在「软件卸载」里核对应用和关联文件，在「开机管理」里选择哪些应用随登录启动。</p></article>
@@ -91,7 +91,7 @@
 <span class="absent"><span data-en="Unavailable in this client">客户端无此功能</span></span>
 <span id="unverified" data-en="Blank = unverified">空白表示待核实</span>
 </div>
-<p id="availability" data-en="Availability depends on your plan, sign-in status and permissions.">实际可用功能取决于套餐、登录状态和授权。</p>
+<p id="availability" data-en="Availability depends on your plan, sign-in and permissions.">实际可用功能取决于套餐、登录状态和授权。</p>
 <div id="client-note" popover="auto" role="tooltip" aria-labelledby="client-note-title">
 <strong id="client-note-title"></strong>
 <p></p>
@@ -116,7 +116,7 @@
 <section id="compare" class="wrap section">
 <div id="full">
 <h2 id="edition-title" data-en="Lite or Full for Mac?">Mac 上选 Lite 还是 Full？</h2>
-<p data-en="Both include quota forecasts, traffic monitoring and widgets. Lite uses folders you authorize. Full can also read local Trae token history and check WorkBuddy credits.">两个版本都能查看额度预测、监控流量和添加小组件。Lite 在你授权的目录内读取记录。需要统计 Trae 本机 Token 或查询 WorkBuddy 积分时，可以选 Full。</p>
+<p data-en="Both include quota forecasts, network traffic stats and widgets. Lite uses folders you authorize. Full can also read local Trae token history and check WorkBuddy credits.">两个版本都可以查看额度预测和流量统计，也都支持小组件。Lite 在你授权的目录内读取记录。需要统计 Trae 本机 Token 或查询 WorkBuddy 积分时，可以选 Full。</p>
 </div>
 <table aria-labelledby="edition-title">
 <thead><tr><th scope="col" data-en="Feature">功能</th><th scope="col">Lite</th><th scope="col">Full</th></tr></thead>
@@ -141,7 +141,7 @@
 <details><summary data-en="Where can I download Ebbit?">在哪里可以下载 Ebbit？</summary>
 <p data-en="Downloads aren’t open yet. The Mac editions require macOS 15 or later. The Windows edition is in development.">目前暂未开放下载。Mac 版需要 macOS 15 或更高版本，Windows 版正在开发中。</p></details>
 <details><summary data-en="Should I choose Lite or Full?">Lite 和 Full 怎么选？</summary>
-<p data-en="Lite covers everyday tasks like checking Codex and Claude quotas, following token trends and tracking network traffic. Choose Full if you also want Trae token trends or WorkBuddy credit balances.">平时看 Codex 和 Claude 的剩余额度、Token 趋势和网络流量，选 Lite 就够了。如果还想看 Trae 的 Token 趋势或 WorkBuddy 的积分余额，可以选 Full。</p></details>
+<p data-en="Lite covers everyday tasks like checking Codex and Claude quotas, viewing token trends and checking network traffic. Choose Full if you also want Trae token trends or WorkBuddy credit balances.">平时看 Codex 和 Claude 的剩余额度、Token 趋势和网络流量，选 Lite 就够了。如果还想看 Trae 的 Token 趋势或 WorkBuddy 的积分余额，可以选 Full。</p></details>
 <details><summary data-en="Can I check several accounts without switching between them?">有多个账号，查看用量时需要来回切换登录吗？</summary>
 <p data-en="No. Expand Codex or Claude to compare accounts you’ve used on this Mac. In Token trends, choose one account or view the total. This won’t change which account you’re signed in to.">不用。展开 Codex 或 Claude，就能对比这台 Mac 上用过的多个账号。打开「Token 趋势」可查看合计或单个账号的用量，不会切换当前登录的账号。</p></details>
 <details><summary data-en="Does “On track” mean my quota will definitely last?">显示「预计够用」，就一定能用到重置吗？</summary>
@@ -149,7 +149,7 @@
 <details><summary data-en="Why has my quota dropped while my token chart looks the same?">为什么额度减少了，Token 趋势却没变？</summary>
 <p data-en="Your quota can include activity on other devices, while the local chart covers this Mac. Different models and tasks can also use different amounts of credit for the same number of tokens.">账号额度可能包含其他设备上的消耗，本机 Token 趋势只反映这台 Mac 上的用量。即使 Token 数相同，使用不同模型或执行不同任务，扣除的积分也可能不同。</p></details>
 <details><summary data-en="Why can’t I see usage for an app I’ve installed?">已经安装了客户端，为什么看不到用量？</summary>
-<p data-en="Choose your edition under Supported AI clients and check what’s available for your app. Some apps only show network traffic. If your app supports usage tracking, open its card in Ebbit, follow any sign-in or access prompts, then refresh after your next conversation.">先在「支持的 AI 客户端」里选好版本，看看该客户端支持哪些数据。有些应用只能查看网络流量。如果支持用量统计，展开客户端卡片，按提示登录或授权，完成一次对话后再刷新。</p></details>
+<p data-en="Choose your edition under Supported AI clients and check what’s available for your app. Some apps only show network traffic. If your app supports usage stats, open its card in Ebbit, follow any sign-in or access prompts, then refresh after your next conversation.">先在「支持的 AI 客户端」里选好版本，看看该客户端支持哪些数据。有些应用只能查看网络流量。如果支持用量统计，展开客户端卡片，按提示登录或授权，完成一次对话后再刷新。</p></details>
 <details><summary data-en="Why does an app use data when I’m not chatting?">没有在聊天，为什么还有流量？</summary>
 <p data-en="An app can download updates or sync files in the background. That traffic counts toward today’s total, even if you haven’t used any AI credits.">客户端可能在后台下载更新或同步文件。这些上传和下载也会计入今日流量，有流量不代表消耗了 AI 额度。</p></details>
 <details><summary data-en="Does Ebbit upload my conversations?">Ebbit 会上传我的对话吗？</summary>

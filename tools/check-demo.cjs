@@ -19,7 +19,10 @@ for (const client of clients) {
   for (const account of client.accounts) {
     const key = [client.id, account.label.split(" · ")[0], account.seat].filter(Boolean).join("/");
     assert.deepEqual(account.limits.map(([type]) => type), windows[key], key);
-    for (const [, left] of account.limits) assert(left >= 0 && left <= 100, key);
+    for (const [, left, reset] of account.limits) {
+      assert(left >= 0 && left <= 100, key);
+      assert.equal(Boolean(reset), client.id === "codex", key + " reset availability");
+    }
     assert.equal(account.days.length, 7);
   }
 }
