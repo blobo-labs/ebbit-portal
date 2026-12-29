@@ -61,6 +61,7 @@ async function main() {
         await page.waitForLoadState("networkidle");
       }
       async function checkPage(path, lang) {
+        await page.waitForURL(base + path, { waitUntil: "load" });
         assert.equal(page.url(), base + path);
         assert.equal(await page.locator("html").getAttribute("lang"), lang);
         const title = (await page.locator("h1").textContent()).trim();
@@ -82,7 +83,9 @@ async function main() {
           await link.click();
           await checkPage(path, lang);
           await page.locator('footer a[href="./"]').click();
+          await page.waitForURL(base, { waitUntil: "load" });
           assert.equal(page.url(), base);
+          assert.equal(await page.locator("html").getAttribute("lang"), lang);
           await checkImages();
         }
       }
