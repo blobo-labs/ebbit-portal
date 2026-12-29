@@ -39,6 +39,7 @@ function capabilities(row, edition) {
   });
   const has = feature => states[audit.columns.indexOf(feature)] === "supported";
   const context = edition + " " + row.id;
+  assert(["mac", "?"].includes(codes[audit.columns.indexOf("tasks")]), context + " task status");
   assert.equal(has("tokens"), row.history, context);
   assert.equal(has("traffic"), row.traffic !== "none", context);
   assert.equal(has("balance"), row.note === "balance", context);
@@ -101,7 +102,7 @@ for (const [id, codes] of Object.entries(audit.clients)) {
 // The report and the public matrix must agree on every status, including unknowns.
 const labelsByCode = {all:"三版", mac:"Mac", full:"Full", "full+win":"Full、Win", vendor:"外部", "-":"–", "?":"?"};
 const report = read("CAPABILITIES.md").split("\n").filter(line => line.startsWith("| "))
-  .map(line => line.slice(2,-2).split(" | ")).filter(row => row.length === 10 && row[0] !== "客户端");
+  .map(line => line.slice(2,-2).split(" | ")).filter(row => row.length === audit.columns.length + 2 && row[0] !== "客户端");
 const localNames = {codex:"ChatGPT / Codex", comate:"百度 Comate", qianwen:"千问", ima:"腾讯 ima",
   doubao:"豆包", yuanbao:"腾讯元宝", chatglm:"智谱清言"};
 const clients = Object.entries(audit.clients);

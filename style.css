@@ -166,7 +166,7 @@ h2 { font-size:clamp(30px,3.4vw,46px); line-height:1.21; letter-spacing:-.04em; 
 }
 @media(max-width:480px) {
   #capability-key { display:grid; grid-template-columns:fit-content(41%) fit-content(52%); text-align:left; font-size:12px; gap:6px 16px }
-  html:lang(zh) #coverage { word-break:keep-all; max-width:19em; text-wrap:wrap }
+  html:lang(zh) #coverage { word-break:keep-all; max-width:23em; text-wrap:balance; margin-inline:auto }
   #capability-key > span { gap:3px }
   #capability-key .vendor { grid-column:1 / -1; justify-content:center }
 }
@@ -232,14 +232,19 @@ h2 { font-size:clamp(30px,3.4vw,46px); line-height:1.21; letter-spacing:-.04em; 
   #catalog thead th:not(:first-child) { padding-inline:1px }
   .feature-info { flex-direction:column; gap:1px }
   .feature-info::after { align-self:center }
-  html:lang(zh) #catalog th[data-feature="credits"] { width:40px }
-  html:lang(zh) #credits-info { width:38px; flex-direction:row; gap:1px }
-  html:lang(zh) #credits-info::after { align-self:flex-start; width:10px; height:10px; font-size:9px; line-height:10px }
+  html:lang(zh) :is(#credits-info,#tasks-info) { max-width:2em }
   #catalog th[data-feature="tokens"] { letter-spacing:-.3px }
   #availability { font-size:12px }
   #coverage { font-size:14px }
+}
+@media(max-width:1000px) {
+  html:lang(en) .feature-info { flex-direction:column; gap:1px }
+  html:lang(en) .feature-info::after { align-self:center }
+  html:lang(en) #catalog thead th { font-size:12px }
+}
+@media(max-width:730px) {
   html:lang(en) .catalog-scroll { overflow:auto; max-height:75svh }
-  html:lang(en) #catalog { min-width:640px }
+  html:lang(en) #catalog { min-width:680px }
   html:lang(en) #catalog th:first-child { position:sticky; left:0; width:23%; background:white; border-right:1px solid var(--rule) }
   html:lang(en) #catalog thead th:first-child { z-index:2; background:#f8f6f3 }
 }

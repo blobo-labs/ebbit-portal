@@ -22,7 +22,7 @@ async function checkDemo(page) {
     });
     const headings = await page.locator("#catalog thead th[data-feature]").evaluateAll(items =>
       items.map(item => item.dataset.feature));
-    assert.deepEqual(headings, ["quota", "forecast", "credits", "reset", "accounts", "tokens", "traffic"]);
+    assert.deepEqual(headings, ["quota", "forecast", "credits", "reset", "accounts", "tokens", "traffic", "tasks"]);
     const actual = await page.locator("#catalog tbody tr").evaluateAll(items => items.map(el =>
       [el.dataset.id, [...el.querySelectorAll("td")].map(cell => cell.className),
         el.querySelector("img").getAttribute("src")]));
@@ -46,6 +46,13 @@ async function checkDemo(page) {
     assert.equal(await page.locator("#catalog .client-info").count(), clients.length);
     const info = page.locator('#catalog [data-id="gemini"] .client-info');
     const note = page.locator("#client-note");
+    const tasksInfo = page.locator("#tasks-info");
+    await tasksInfo.click();
+    await note.waitFor({state:"visible", timeout:2000});
+    assert.equal(await note.locator("strong").textContent(), await tasksInfo.textContent());
+    assert.match(await note.locator("p").textContent(), windows
+      ? /Windows.*Lite.*Full/ : /菜单栏.*执行中.*结束.*回复|menu bar.*running.*ended.*input/);
+    await page.keyboard.press("Escape");
     const creditsInfo = page.locator("#credits-info");
     await creditsInfo.hover();
     await note.waitFor({state:"visible", timeout:2000});
@@ -79,23 +86,34 @@ async function checkDemo(page) {
     assert.match(await note.locator("p").textContent(), windows ? /尚未接入|not supported/ : /提问次数|Prompts/);
     await page.keyboard.press("Escape");
     assert.ok(!await note.isVisible());
-    assert.ok(await page.locator("#catalog .client-info").evaluateAll(buttons => buttons.every(button => {
+    const questions = ["codex", "claude-code", "workbuddy", "codebuddy", "workbuddy-ai", "kimi"];
+    const tasks = [...questions, "antigravity", "dsh", "kiro", "junie", "cline", "copilot", "qwen",
+      "opencode", "kilo", "openclaw", "hermes-desktop"];
+    const clientNotes = await page.locator("#catalog .client-info").evaluateAll(buttons => buttons.map(button => {
       button.click();
       const pop = document.querySelector("#client-note");
-      const detail = pop.querySelector("p").textContent;
-      const id = button.closest("tr").dataset.id;
-      if (id === "codex" && !/美国|US ChatGPT/.test(detail)) return false;
-      if (id === "anythingllm" && (!/Docker/.test(detail) || /离线|offline/.test(detail))) return false;
-      const valid = pop.matches(":popover-open") && pop.querySelector("p").textContent.length > 1;
+      const detail = pop.matches(":popover-open") ? pop.querySelector("p").textContent : "";
       pop.hidePopover();
-      return valid;
-    })));
+      return [button.closest("tr").dataset.id, detail];
+    }));
+    for (const [id, detail] of clientNotes) {
+      assert.ok(detail.length > 1, id);
+      if (id === "codex") assert.match(detail, /美国|US ChatGPT/);
+      if (id === "anythingllm") {
+        assert.match(detail, /Docker/);
+        assert.doesNotMatch(detail, /离线|offline/);
+      }
+      assert.equal(/执行中|is running/.test(detail), !windows && tasks.includes(id), id);
+      assert.equal(/等待回复|needs a reply/.test(detail), !windows && questions.includes(id), id);
+      if (!windows && id === "copilot") assert.match(detail, /任务状态仅限 GitHub Copilot CLI|Task status covers GitHub Copilot CLI only/);
+    }
     const totalsByFeature = headings.map((_, i) => actual.filter(([, cells]) => cells[i] === "supported").length);
     assert.deepEqual(totalsByFeature, {
-      lite: [9, 3, 3, 11, 13, 22, 59], full: [10, 3, 3, 11, 13, 24, 59], windows: [3, 0, 0, 0, 7, 9, 0]
+      lite: [9, 3, 3, 11, 13, 22, 59, 17], full: [10, 3, 3, 11, 13, 24, 59, 17], windows: [3, 0, 0, 0, 7, 9, 0, 0]
     }[edition]);
     const supportedIDs = feature => actual.filter(([, cells]) =>
       cells[headings.indexOf(feature)] === "supported").map(([id]) => id).sort();
+    assert.deepEqual(supportedIDs("tasks"), windows ? [] : tasks.sort());
     const credits = ["comate", "manus", "kiro"];
     assert.deepEqual(supportedIDs("credits"), windows ? [] : credits.sort());
     const quotas = ["grok-build", "grok-bot"];
@@ -107,8 +125,8 @@ async function checkDemo(page) {
     assert.deepEqual(supportedIDs("traffic"), rows.filter(row => row.traffic !== "none").map(row => row.id).sort());
     const stateFor = id => actual.find(([client]) => client === id)[1];
     const mac = windows ? "unavailable" : "supported";
-    assert.deepEqual(stateFor("muse"), ["vendor", "unknown", "absent", "vendor", "unknown", "unknown", mac]);
-    assert.deepEqual(stateFor("muse-code"), ["vendor", "unknown", "absent", "vendor", "unknown", mac, "unknown"]);
+    assert.deepEqual(stateFor("muse"), ["vendor", "unknown", "absent", "vendor", "unknown", "unknown", mac, "unknown"]);
+    assert.deepEqual(stateFor("muse-code"), ["vendor", "unknown", "absent", "vendor", "unknown", mac, "unknown", "unknown"]);
     for (const id of ["goose", "grok-build", "kiro", "qoder", "vibe"])
       assert.equal(stateFor(id)[5], windows ? "unavailable" : "supported", id);
     for (const id of ["codex", "claude-code", "antigravity", "grok-bot", "gemini"])
@@ -121,7 +139,7 @@ async function checkDemo(page) {
     assert.deepEqual(actual.filter(([, cells]) => cells[4] === "vendor").map(([id]) => id).sort(),
       ["openchamber", "openclaw", "paseo", "t3code"]);
     assert.equal(await page.locator("#catalog td.vendor").count(), 65);
-    assert.equal(await page.locator("#catalog td.unavailable").count(), [3, 0, 104][index]);
+    assert.equal(await page.locator("#catalog td.unavailable").count(), [3, 0, 121][index]);
     assert.equal(stateFor("anythingllm")[4], "absent");
     assert.equal(stateFor("openchamber")[1], "unknown");
     assert.equal(stateFor("lobehub")[5], "vendor");
@@ -168,7 +186,7 @@ async function checkDemo(page) {
         dot.backgroundColor === getComputedStyle(legend, "::before").backgroundColor &&
         cell.getAttribute("aria-label") === legend.textContent;
     })));
-    assert.equal(await page.locator("#catalog thead th:visible").count(), 8);
+    assert.equal(await page.locator("#catalog thead th:visible").count(), 9);
     assert.ok(await page.locator(".catalog-scroll").evaluate(box => {
       if (box.getBoundingClientRect().right > innerWidth + 1) return false;
       box.scrollLeft = box.scrollWidth;
@@ -182,7 +200,7 @@ async function checkDemo(page) {
     const totals = await page.locator("#coverage").textContent();
     assert.deepEqual(totals.match(/\d+/g).map(Number),
       [rows.length, rows.filter(x => x.history).length,
-        ...(windows ? [] : [rows.filter(x => x.traffic !== "none").length])]);
+        ...(windows ? [] : [rows.filter(x => x.traffic !== "none").length, tasks.length])]);
     await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())));
   }
   for (const i of [1, 2, 3, 0]) {
